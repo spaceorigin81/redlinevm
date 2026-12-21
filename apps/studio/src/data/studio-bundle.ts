@@ -109,7 +109,7 @@ export interface StudioBundle {
 }
 
 export const STUDIO_BUNDLE: StudioBundle = {
-  "generatedAtUtc": "2026-12-21T17:02:02.607Z",
+  "generatedAtUtc": "2026-12-21T17:06:52.582Z",
   "docs": {
     "itt_base": {
       "docId": "itt_base",
@@ -1198,11 +1198,11 @@ export const STUDIO_BUNDLE: StudioBundle = {
     ]
   },
   "ablationSummary": {
-    "runFilesFound": 18,
+    "runFilesFound": 16,
     "activeCriteriaCount": 40,
     "pendingBlindPeerCount": 20,
     "caseStudyDisclaimer": "2-deal case study across ITT Inc. and Autodesk, Inc. — NOT a general legal benchmark.",
-    "message": "Scored 18 run file(s) across 6 cell(s).",
+    "message": "Scored 16 run file(s) across 4 cell(s).",
     "cells": [
       {
         "cell": "plainText__gateOff",
@@ -1287,48 +1287,6 @@ export const STUDIO_BUNDLE: StudioBundle = {
         "labAaZeroHallucinationPassRatePct": 100,
         "totalInputTokens": 36270,
         "totalOutputTokens": 12277
-      },
-      {
-        "cell": "irys_web",
-        "modelVersions": [
-          "irys-web-trial-FILL_VERSION_OR_DATE"
-        ],
-        "runFiles": 1,
-        "trials": 1,
-        "dealRuns": 1,
-        "gradedResponses": 1,
-        "correct": 0,
-        "abstained": 1,
-        "wrong": 0,
-        "gateRejected": 0,
-        "repairs": 0,
-        "materialHallucinations": 0,
-        "accuracyPct": 0,
-        "answeredAccuracyPct": 0,
-        "labAaZeroHallucinationPassRatePct": 100,
-        "totalInputTokens": 0,
-        "totalOutputTokens": 0
-      },
-      {
-        "cell": "frontier_chat",
-        "modelVersions": [
-          "FILL_EXACT_MODEL_ID"
-        ],
-        "runFiles": 1,
-        "trials": 1,
-        "dealRuns": 1,
-        "gradedResponses": 1,
-        "correct": 0,
-        "abstained": 1,
-        "wrong": 0,
-        "gateRejected": 0,
-        "repairs": 0,
-        "materialHallucinations": 0,
-        "accuracyPct": 0,
-        "answeredAccuracyPct": 0,
-        "labAaZeroHallucinationPassRatePct": 100,
-        "totalInputTokens": 0,
-        "totalOutputTokens": 0
       }
     ]
   },
