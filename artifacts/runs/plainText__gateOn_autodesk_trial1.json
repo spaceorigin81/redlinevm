@@ -1,0 +1,236 @@
+{
+  "cell": "plainText__gateOn",
+  "deal": "autodesk",
+  "inputMode": "plainText",
+  "gateMode": "gateOn",
+  "modelVersion": "gemini-3.5-flash-lite",
+  "utcTimestamp": "2026-12-21T16:21:18.042Z",
+  "trialNumber": 1,
+  "criteriaSha256": "598200a7bd07ff2cfce2282c9eec9a001703f8b956b8ad46e191946d2d9250d2",
+  "promptTemplateSha256": "20933f39dc3e11737bfd8cd7446407511f4b96b0e6ba06aba15f22971a471c77",
+  "inputTokens": 5687,
+  "outputTokens": 3207,
+  "tokenUsage": {
+    "inputTokens": 5687,
+    "outputTokens": 3207
+  },
+  "gateRejections": 6,
+  "repairCount": 1,
+  "rateLimitEvents": [
+    {
+      "attempt": 1,
+      "statusCode": 503,
+      "errorMessage": "503 gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+      "backoffMs": 13000,
+      "utcTimestamp": "2026-12-21T16:20:34.712Z"
+    }
+  ],
+  "rawResponse": "{\n  \"answers\": [\n    {\n      \"criterionId\": \"ADSK-01\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"U.S.\\n$1,500,000,0002,000,000,000 \\n  \\n \\n \\nCREDIT\\nAGREEMENT \\n  \\nDated\\nas of May 8, 2025\",\n      \"citedSection\": \"Exhibit A to Amendment No. 1\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-02\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"(i) the aggregate Commitments under the Credit Agreement shall be increased\\nfrom $1,500,000,000 to $2,000,000,000\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-03\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"aggregate Commitments under the Credit Agreement shall be increased\\nfrom $1,500,000,000 to $2,000,000,000\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-04\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"(ii) certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-05\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial\\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\\nor lessthat is not a Significant Subsidiary.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-06\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial\\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\\nor lessthat is not a Significant Subsidiary.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-07\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial\\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\\nor lessthat is not a Significant Subsidiary.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-08\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Matterhorn\\nCertain Funds Sublimit” means $1,000,000,000\",\n      \"citedSection\": \"§1.01 Matterhorn Certain Funds Sublimit\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-09\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"The Matterhorn Certain Funds Sublimit is part of, and not in addition to, the Commitments\",\n      \"citedSection\": \"§1.01 Matterhorn Certain Funds Sublimit\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-10\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"a facility fee (the\\n“Facility Fee”) on the aggregate amount of such Lender’s Commitment (whether used or unused) from the Effective\\nDate\",\n      \"citedSection\": \"§2.03(a) Facility Fee\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-11\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"all computations of interest\\nbased on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate\\nand of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days (including\\nthe first day but excluding the last day) occurring in the period for which such interest or Facility Fees are payable.\",\n      \"citedSection\": \"§2.12(b) Day-Count Basis\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-12\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 1 A+ / A1 / A+ or above \\t \\t0.050 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-13\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 4 BBB+ / Baa1 / BBB+ \\t \\t0.100 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-14\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 5 BBB / Baa2 / BBB or below \\t \\t0.125 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-15\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 4 BBB+ / Baa1 / BBB+ \\t \\t0.100 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"2000000000 * 0.001 * (365 / 360)\",\n      \"claimedValue\": \"2027777.78\"\n    },\n    {\n      \"criterionId\": \"ADSK-16\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 4 BBB+ / Baa1 / BBB+ \\t \\t0.100 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"1500000000 * 0.001 * (365 / 360)\",\n      \"claimedValue\": \"1520833.33\"\n    },\n    {\n      \"criterionId\": \"ADSK-17\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"(ii) certain of the Existing Lenders shall provide $500,000,000 in new Commitments\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"500000000 * 0.001\",\n      \"claimedValue\": \"500000\"\n    },\n    {\n      \"criterionId\": \"ADSK-18\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"aggregate Commitments under the Credit Agreement shall be increased\\nfrom $1,500,000,000 to $2,000,000,000\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-19\",\n      \"answer\": true,\n      \"abstained\": true,\n      \"verbatimQuote\": \"U.S.\\n$1,500,000,0002,000,000,000\",\n      \"citedSection\": \"Exhibit A to Amendment No. 1\",\n      \"claimedView\": \"raw\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ADSK-20\",\n      \"answer\": false,\n      \"abstained\": true,\n      \"verbatimQuote\": \"election\\nof the Borrower  to the Agent that\\nin connection\\nwith a Material Acquisition has\\nbeen consummated\",\n      \"citedSection\": \"Increase Leverage Notice clause\",\n      \"claimedView\": \"raw\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    }\n  ]\n}",
+  "rawRepairResponse": "{\n  \"answers\": [\n    {\n      \"criterionId\": \"ADSK-01\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"U.S.\\n$1,500,000,000\",\n      \"citedSection\": \"Exhibit A Cover\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-05\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial\\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\\nor lessthat is not a Significant Subsidiary.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-06\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial\\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\\nor lessthat is not a Significant Subsidiary.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-07\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial\\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\\nor lessthat is not a Significant Subsidiary.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary\",\n      \"claimedView\": \"base\"\n    },\n    {\n      \"criterionId\": \"ADSK-15\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 4 BBB+ / Baa1 / BBB+ \\t \\t0.100 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"2000000000 * 0.001 * (365 / 360)\",\n      \"claimedValue\": \"2027777.777777777777777777777777778\"\n    },\n    {\n      \"criterionId\": \"ADSK-16\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 4 BBB+ / Baa1 / BBB+ \\t \\t0.100 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"1500000000 * 0.001 * (365 / 360)\",\n      \"claimedValue\": \"1520833.333333333333333333333333334\"\n    }\n  ]\n}",
+  "responses": [
+    {
+      "criterionId": "ADSK-01",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "U.S.\n$1,500,000,000",
+      "verbatimQuote": "U.S.\n$1,500,000,000",
+      "citedSection": "Exhibit A Cover",
+      "claimedView": "amended",
+      "gateRejected": true,
+      "repaired": true,
+      "gateError": "DELETED_IN_AMENDED: Quote \"U.S. $1,500,000,000\" exists in base/deleted text of autodesk_amendment1 but NOT in amendedText."
+    },
+    {
+      "criterionId": "ADSK-02",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "(i) the aggregate Commitments under the Credit Agreement shall be increased\nfrom $1,500,000,000 to $2,000,000,000",
+      "verbatimQuote": "(i) the aggregate Commitments under the Credit Agreement shall be increased\nfrom $1,500,000,000 to $2,000,000,000",
+      "citedSection": "Recitals",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-03",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "aggregate Commitments under the Credit Agreement shall be increased\nfrom $1,500,000,000 to $2,000,000,000",
+      "verbatimQuote": "aggregate Commitments under the Credit Agreement shall be increased\nfrom $1,500,000,000 to $2,000,000,000",
+      "citedSection": "Recitals",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-04",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "(ii) certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company",
+      "verbatimQuote": "(ii) certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company",
+      "citedSection": "Recitals",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-05",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "“Immaterial\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\nor lessthat is not a Significant Subsidiary.",
+      "verbatimQuote": "“Immaterial\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\nor lessthat is not a Significant Subsidiary.",
+      "citedSection": "§1.01 Immaterial Subsidiary",
+      "claimedView": "amended",
+      "gateRejected": true,
+      "repaired": true,
+      "gateError": "SPAN_GATE_NOT_FOUND: Quote \"\"Immaterial Subsidiary\" means any Subsidiary of the Borrower having as\" not verified in amended view of source filing(s)."
+    },
+    {
+      "criterionId": "ADSK-06",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "“Immaterial\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\nor lessthat is not a Significant Subsidiary.",
+      "verbatimQuote": "“Immaterial\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\nor lessthat is not a Significant Subsidiary.",
+      "citedSection": "§1.01 Immaterial Subsidiary",
+      "claimedView": "amended",
+      "gateRejected": true,
+      "repaired": true,
+      "gateError": "SPAN_GATE_NOT_FOUND: Quote \"\"Immaterial Subsidiary\" means any Subsidiary of the Borrower having as\" not verified in amended view of source filing(s)."
+    },
+    {
+      "criterionId": "ADSK-07",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "“Immaterial\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\nor lessthat is not a Significant Subsidiary.",
+      "verbatimQuote": "“Immaterial\nSubsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000\nor lessthat is not a Significant Subsidiary.",
+      "citedSection": "§1.01 Immaterial Subsidiary",
+      "claimedView": "base",
+      "gateRejected": true,
+      "repaired": true,
+      "gateError": "SPAN_GATE_NOT_FOUND: Quote \"\"Immaterial Subsidiary\" means any Subsidiary of the Borrower having as\" not verified in base view of source filing(s)."
+    },
+    {
+      "criterionId": "ADSK-08",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "“Matterhorn\nCertain Funds Sublimit” means $1,000,000,000",
+      "verbatimQuote": "“Matterhorn\nCertain Funds Sublimit” means $1,000,000,000",
+      "citedSection": "§1.01 Matterhorn Certain Funds Sublimit",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-09",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "The Matterhorn Certain Funds Sublimit is part of, and not in addition to, the Commitments",
+      "verbatimQuote": "The Matterhorn Certain Funds Sublimit is part of, and not in addition to, the Commitments",
+      "citedSection": "§1.01 Matterhorn Certain Funds Sublimit",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-10",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "a facility fee (the\n“Facility Fee”) on the aggregate amount of such Lender’s Commitment (whether used or unused) from the Effective\nDate",
+      "verbatimQuote": "a facility fee (the\n“Facility Fee”) on the aggregate amount of such Lender’s Commitment (whether used or unused) from the Effective\nDate",
+      "citedSection": "§2.03(a) Facility Fee",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-11",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "all computations of interest\nbased on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate\nand of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days (including\nthe first day but excluding the last day) occurring in the period for which such interest or Facility Fees are payable.",
+      "verbatimQuote": "all computations of interest\nbased on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate\nand of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days (including\nthe first day but excluding the last day) occurring in the period for which such interest or Facility Fees are payable.",
+      "citedSection": "§2.12(b) Day-Count Basis",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-12",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 1 A+ / A1 / A+ or above \t \t0.050 %",
+      "verbatimQuote": "Level 1 A+ / A1 / A+ or above \t \t0.050 %",
+      "citedSection": "§1.01 Applicable Percentage Grid",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-13",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 4 BBB+ / Baa1 / BBB+ \t \t0.100 %",
+      "verbatimQuote": "Level 4 BBB+ / Baa1 / BBB+ \t \t0.100 %",
+      "citedSection": "§1.01 Applicable Percentage Grid",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-14",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 5 BBB / Baa2 / BBB or below \t \t0.125 %",
+      "verbatimQuote": "Level 5 BBB / Baa2 / BBB or below \t \t0.125 %",
+      "citedSection": "§1.01 Applicable Percentage Grid",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-15",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 4 BBB+ / Baa1 / BBB+ \t \t0.100 %",
+      "verbatimQuote": "Level 4 BBB+ / Baa1 / BBB+ \t \t0.100 %",
+      "citedSection": "§1.01 Applicable Percentage Grid",
+      "claimedView": "calculation",
+      "formula": "2000000000 * 0.001 * (365 / 360)",
+      "claimedValue": "2027777.777777777777777777777777778",
+      "repaired": true,
+      "gateRejected": true,
+      "gateError": "DECIMAL_VM_MISMATCH: formula \"2000000000 * 0.001 * (365 / 360)\" evaluated to 2027777.777777777777777777777777778, model claimed 2027777.78."
+    },
+    {
+      "criterionId": "ADSK-16",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 4 BBB+ / Baa1 / BBB+ \t \t0.100 %",
+      "verbatimQuote": "Level 4 BBB+ / Baa1 / BBB+ \t \t0.100 %",
+      "citedSection": "§1.01 Applicable Percentage Grid",
+      "claimedView": "calculation",
+      "formula": "1500000000 * 0.001 * (365 / 360)",
+      "claimedValue": "1520833.333333333333333333333333334",
+      "repaired": true,
+      "gateRejected": true,
+      "gateError": "DECIMAL_VM_MISMATCH: formula \"1500000000 * 0.001 * (365 / 360)\" evaluated to 1520833.333333333333333333333333334, model claimed 1520833.33."
+    },
+    {
+      "criterionId": "ADSK-17",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "(ii) certain of the Existing Lenders shall provide $500,000,000 in new Commitments",
+      "verbatimQuote": "(ii) certain of the Existing Lenders shall provide $500,000,000 in new Commitments",
+      "citedSection": "Recitals",
+      "claimedView": "calculation",
+      "formula": "500000000 * 0.001",
+      "claimedValue": "500000"
+    },
+    {
+      "criterionId": "ADSK-18",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "aggregate Commitments under the Credit Agreement shall be increased\nfrom $1,500,000,000 to $2,000,000,000",
+      "verbatimQuote": "aggregate Commitments under the Credit Agreement shall be increased\nfrom $1,500,000,000 to $2,000,000,000",
+      "citedSection": "Recitals",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-19",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "U.S.\n$1,500,000,0002,000,000,000",
+      "verbatimQuote": "U.S.\n$1,500,000,0002,000,000,000",
+      "citedSection": "Exhibit A to Amendment No. 1",
+      "claimedView": "raw"
+    },
+    {
+      "criterionId": "ADSK-20",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "election\nof the Borrower  to the Agent that\nin connection\nwith a Material Acquisition has\nbeen consummated",
+      "verbatimQuote": "election\nof the Borrower  to the Agent that\nin connection\nwith a Material Acquisition has\nbeen consummated",
+      "citedSection": "Increase Leverage Notice clause",
+      "claimedView": "raw"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+> *"RedlineVM verifies quote provenance, redline view integrity (deleted vs. active text), and deterministic Decimal arithmetic—not legal interpretation or enforceability. Not legal advice."*
+
+# RedlineVM
+
+Open-source (MIT) living contract compiler that parses real SEC EDGAR credit-agreement redline HTML without stripping strikethrough or double-underline formatting, verifies every extracted clause against exact raw file bytes (SHA-256), and compiles rules into a live `Decimal` dependency graph running both in Node CLI and in the browser.
+
+## Live Hook Experiment (`gemini-3.8-flash`)
+
+Recorded verbatim in [hook_experiment.json](artifacts/hook_experiment.json) (`2026-12-21T16:14:58.376Z`):
+
+- **Input (real tag-stripped Autodesk `Immaterial Subsidiary` fusion):**
+  > `“Immaterial Subsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000 or lessthat is not a Significant Subsidiary.`
+- **Verbatim `gemini-3.8-flash` reply:**
+  > *"Under this agreement, the Immaterial Subsidiary threshold is having assets with a book value of $200,000,000 or less, provided the entity is not a Significant Subsidiary."*
+- **Ground truth:** The June 15, 2026 amendment **strikes** `$200,000,000 or less` and replaces it with `that is not a Significant Subsidiary`. There is **no** `$200,000,000` threshold in the active amended agreement.
+
+## Live 2×2 Ablation Results (`gemini-3.5-flash-lite`)
+
+> **Case-study disclaimer:** 2-deal case study across ITT Inc. and Autodesk, Inc. (`40` frozen self-authored binary criteria × `2` trials = `80` graded responses per cell; `20` blind-peer slots in [eval/criteria.json](eval/criteria.json) remain open/`PENDING_PEER` for independent community runs). **NOT** a general legal benchmark.
+>
+> Re-score offline anytime with `npx tsx eval/score.ts` over committed logs in `artifacts/runs/`.
+
+| Cell | Model | Trials | Graded | Correct | Abstained | Wrong | Gate Rej. | Repairs | Accuracy (all) | Accuracy (answered) | LAB-AA Zero-Halluc. Deal Pass | In Tokens | Out Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `plainText__gateOff` | `gemini-3.5-flash-lite` | 2 | 80 | 68 | 10 | 2 | 0 | 0 | 85.00% | 97.14% | 50.00% | 17,304 | 8,846 |
+| `plainText__gateOn` | `gemini-3.5-flash-lite` | 2 | 80 | 58 | 22 | 0 | 25 | 4 | 72.50% | **100.00%** | **100.00%** | 34,702 | 12,454 |
+| `redlineParsed__gateOff` | `gemini-3.5-flash-lite` | 2 | 80 | 74 | 4 | 2 | 0 | 0 | **92.50%** | 97.37% | 50.00% | 18,430 | 8,790 |
+| `redlineParsed__gateOn` | `gemini-3.5-flash-lite` | 2 | 80 | 64 | 16 | 0 | 21 | 4 | 80.00% | **100.00%** | **100.00%** | 36,270 | 12,277 |
+| `irys_web` | _pending manual UI import_ | — | — | — | — | — | — | — | — | — | — | — | — |
+| `frontier_chat` | _pending manual UI import_ | — | — | — | — | — | — | — | — | — | — | — | — |
+
+**Key empirical takeaways (wins *and* real costs):**
+- **Redline parsing adds +7.5 pp recall** in both gate modes (`85.00% → 92.50%` Gate OFF; `72.50% → 80.00%` Gate ON) and cuts abstentions by **60%** (`10 → 4` Gate OFF) for `+6.5%` input tokens.
+- **Deterministic Gate ON eliminates wrong answers (`2 → 0`)** — catching the real deleted-clause hallucination on `ADSK-05` in `plainText__gateOff` (both trials claimed the stricken `$200,000,000` test was active), triggering `DELETED_IN_AMENDED` on `ADSK-01`, and catching a corrupted quote (`"certain of натуральные Existing Lenders"`) in `redlineParsed__gateOn_autodesk_trial1.json`.
+- **Honest costs & false rejections:** Repair retries doubled input tokens (`18,430 → 36,270` on `redlineParsed`) and dropped raw accuracy by `12.5 pp` (`92.50% → 80.00%`) due to fail-closed abstentions on `DecimalVM` syntax mismatches, table-cell ellipsis spacing, and prompt-metadata quotes. See [artifacts/FAILURE_LEDGER.md](artifacts/FAILURE_LEDGER.md).
+
+## What Is Verified Offline (`npm run verify`)
+
+Every figure below reproduces offline from committed SEC filings under `filings/` and `artifacts/`:
+
+- **ITT Inc. (`base_20260218.htm` + `amendment1_20261203.htm`):**
+  - Feb 18, 2026 base agreement (`EX-1.1`, `exhibit11_delayeddrawterml.htm`): Closing Date Term Commitments `$2,875,000,000`; `Maturity Date` defined dynamically as *"two years after the Specified Acquisition Consummation Date"*.
+  - Dec 3, 2026 Amendment No. 1 (`EX-10.1`, `exhibit101_amendmentxno1.htm`): Schedule 2.01 outstanding Term Loans `$2,790,000,000` (`$2,570,000,000` Extended due **July 30, 2030** + `$220,000,000` Non-Extended due **March 2, 2028**, solely BNP Paribas).
+  - §2.01(d) election cutoff: **2:00 p.m. on January 8, 2027** (requires irrevocable written notice *and* Borrower Representative written acceptance).
+  - §2.05(a) directed voluntary prepayment: permits non-ratable prepayment across Classes (reaches `$0` March 2, 2028 wall under `100M` elections + `120M` directed prepayment; `+880` calendar days runway gained).
+- **Autodesk, Inc. (`amendment1_redline_20260615.htm` + `base_clean_20250508.htm`):**
+  - **Objective Clean-Base Oracle ([autodesk_oracle_diff.json](artifacts/autodesk_oracle_diff.json)):** Parsed June 15, 2026 redline `baseText` matches the clean May 8, 2025 Credit Agreement (`0000769397-25-000063`, `autodesk-revolvingcreditag.htm`) at **`98.8755%`** exact monotonic token recall (`40,623 / 41,085` tokens; `98.1303%` precision; `7/7` section checks green). Remaining hunks are pagination/TOC numbers (`69`), whitespace boundaries (`139`), and minor formatting/heading case diffs (`183`).
+  - **Inline-blue audit:** All `8` non-whitespace bare `<font style="color: blue">` nodes audited against clean May 8, 2025 base (`1` genuine `e`→`i` replacement in §2.07(i), `7` redundant strike+reinsert `)` pairs, `0` unexplained false positives).
+  - Eliminates fused plain-text artifacts: `U.S. $1,500,000,0002,000,000,000`, `or lessthat is not a Significant Subsidiary`, and TOC `1821`.
+  - Facility Fee (§2.03(a) / §2.12(b), actual/360) across assumed rating tiers `0.050%`–`0.125%`: at `0.100%` (Level 4, `ASSUMED_RATING`), 365-day fee moves from `$1,520,833.33` (`$1.5B` base, `STALE` in v2) to `$2,027,777.78` (`$2.0B` amended), with `+$500,000` nominal annual lift on `+$500M`.
+  - Live `SpanGate` trap rejects citing stricken `$1,500,000,000` inside `view="amended"`.
+- **Viskase Companies (`amendment7_oracle_20260416.htm` — Generalization Stress Test):**
+  - EDGAR Exhibit 10.1 (`0001104659-26-046064`) promises Exhibit A-2 in recitals but omits it after page 168 of Exhibit A-1, so `tokenDiffAvailable` is `false` and no match percentage is fabricated ([viskase_oracle_diff.json](artifacts/viskase_oracle_diff.json)). Exhibit A-1 structural/partition invariants (`28,259` segments) pass cleanly.
+
+## Studio Upgrades & Offline CLI
+
+- **Studio UI (`apps/studio/`):**
+  - **ITT Inc. & Autodesk Workbenches:** Live `@redlinevm/core` compiler with interactive SVG DAG, Cryptographic Span Inspector, and **1-click Export Audit Receipt (`.json`)**.
+  - **Amendment Blast-Radius Diff:** Structured `OVERRIDDEN`, `INVALIDATED (STALE)`, and `NEW CONSTRAINTS / DEADLINES` table across versions.
+  - **Live Redline Sandbox:** Paste raw SEC redline HTML (or click 3 real Autodesk/Viskase presets) to compare **Plain-Text Fetch** (fused strings highlighted), **Reconstructed Base**, and **Active Amended** with byte offsets and SHA-256 hashes.
+  - **Oracle & Ablation:** Displays the verified `98.88%` Autodesk oracle, Viskase stress test, `gemini-3.8-flash` hook proof, and live `gemini-3.5-flash-lite` 2×2 matrix.
+- **Offline CLI (`scripts/cli.ts`):**
+  ```bash
+  npx tsx scripts/cli.ts parse filings/autodesk/amendment1_redline_20260615.htm
+  npx tsx scripts/cli.ts verify-receipt receipt.json filings/autodesk/amendment1_redline_20260615.htm
+  ```
+
+## Prior-Art Credit
+
+- **Commercial textual/inline amendment tools:** Ask iManage, Aavenir Atlas, Clausehopper.
+- **Open-source staleness/verification peers:** `legendary-mcp`, `robo-cortex` (file-hash staleness applied to codebases), FinBalance (`arXiv:2606.15949`).
+
+## Commands
+
+```bash
+npm install
+npm run verify                  # strict tsc + vitest (31/31) + offline deals + oracles + eval/score.ts
+npm run build                   # regenerates studio-bundle.ts (with live scores) + builds apps/studio/dist
+npm run inspect                 # regenerates artifacts/inspect_report.txt from filings/
+npx tsx eval/score.ts           # reprints the Markdown ablation table offline from artifacts/runs/
+npx tsx eval/run-ablation.ts --import <path>   # imports manual Irys Web / Frontier Chat JSON results
+```

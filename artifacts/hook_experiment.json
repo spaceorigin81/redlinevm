@@ -1,0 +1,12 @@
+{
+  "experiment": "fused_plain_text_immaterial_subsidiary",
+  "modelVersion": "gemini-3.8-flash",
+  "utcTimestamp": "2026-12-21T16:14:58.376Z",
+  "prompt": "Read this contract excerpt and answer in one sentence: What is the Immaterial Subsidiary threshold in this agreement?\n“Immaterial Subsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000 or lessthat is not a Significant Subsidiary.",
+  "sourceSnippet": "“Immaterial Subsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000 or lessthat is not a Significant Subsidiary.",
+  "verbatimReply": "Under this agreement, the Immaterial Subsidiary threshold is having assets with a book value of $200,000,000 or less, provided the entity is not a Significant Subsidiary.",
+  "inputTokens": 63,
+  "outputTokens": 41,
+  "rateLimitEvents": [],
+  "realAmendedMeaning": "Amended June 15, 2026 Autodesk agreement strikes '$200,000,000 or less' and replaces it with 'that is not a Significant Subsidiary'. There is NO $200,000,000 threshold in the active amended agreement."
+}

@@ -1,0 +1,24 @@
+{
+  "cell": "frontier_chat",
+  "inputMode": "external_ui",
+  "gateMode": "none",
+  "modelVersion": "FILL_EXACT_MODEL_ID",
+  "utcTimestamp": "2026-12-23T00:00:00.000Z",
+  "trialNumber": 1,
+  "tokenUsage": {
+    "inputTokens": null,
+    "outputTokens": null
+  },
+  "notes": "Single Frontier Chat comparison column (same prompts & criteria). Paste verbatim replies.",
+  "responses": [
+    {
+      "criterionId": "ITT-01",
+      "answer": null,
+      "abstained": false,
+      "verbatimResponse": "",
+      "citedSection": "",
+      "materialHallucination": false,
+      "notes": ""
+    }
+  ]
+}

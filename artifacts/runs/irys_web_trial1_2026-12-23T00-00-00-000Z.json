@@ -1,0 +1,25 @@
+{
+  "cell": "irys_web",
+  "inputMode": "external_ui",
+  "gateMode": "none",
+  "modelVersion": "irys-web-trial-FILL_VERSION_OR_DATE",
+  "utcTimestamp": "2026-12-23T00:00:00.000Z",
+  "trialNumber": 1,
+  "criteriaSha256": "598200a7bd07ff2cfce2282c9eec9a001703f8b956b8ad46e191946d2d9250d2",
+  "tokenUsage": {
+    "inputTokens": null,
+    "outputTokens": null
+  },
+  "notes": "Imported verbatim from Irys Web (7-day trial). Paste verbatim answers and citations.",
+  "responses": [
+    {
+      "criterionId": "ITT-01",
+      "answer": null,
+      "abstained": false,
+      "verbatimResponse": "",
+      "citedSection": "",
+      "materialHallucination": false,
+      "notes": ""
+    }
+  ]
+}

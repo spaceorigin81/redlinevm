@@ -1,0 +1,1708 @@
+{
+  "fetchedAtUtc": "2026-12-21T15:05:30.604Z",
+  "userAgent": "RedlineVM-Research skandhavs2007@gmail.com",
+  "filings": {
+    "itt_base": {
+      "docId": "itt_base",
+      "relativePath": "filings/itt/base_20260218.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000018/exhibit11_delayeddrawterml.htm",
+      "indexUrl": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000018/0000216228-26-000018-index.html",
+      "discoveredRow": {
+        "seq": "2",
+        "description": "EX-1.1",
+        "document": "exhibit11_delayeddrawterml.htm",
+        "href": "/Archives/edgar/data/216228/000021622826000018/exhibit11_delayeddrawterml.htm",
+        "type": "EX-1.1",
+        "size": "968441"
+      },
+      "allIndexRows": [
+        {
+          "seq": "1",
+          "description": "8-K",
+          "document": "itt-20260218.htm iXBRL",
+          "href": "/ix?doc=/Archives/edgar/data/216228/000021622826000018/itt-20260218.htm",
+          "type": "8-K",
+          "size": "38773"
+        },
+        {
+          "seq": "2",
+          "description": "EX-1.1",
+          "document": "exhibit11_delayeddrawterml.htm",
+          "href": "/Archives/edgar/data/216228/000021622826000018/exhibit11_delayeddrawterml.htm",
+          "type": "EX-1.1",
+          "size": "968441"
+        },
+        {
+          "seq": "",
+          "description": "Complete submission text file",
+          "document": "0000216228-26-000018.txt",
+          "href": "/Archives/edgar/data/216228/000021622826000018/0000216228-26-000018.txt",
+          "type": "",
+          "size": "1317318"
+        },
+        {
+          "seq": "",
+          "description": "Complete submission files archive",
+          "document": "0000216228-26-000018.zip",
+          "href": "/Archives/edgar/data/216228/000021622826000018/0000216228-26-000018.zip",
+          "type": "",
+          "size": "545956"
+        },
+        {
+          "seq": "3",
+          "description": "XBRL TAXONOMY EXTENSION SCHEMA DOCUMENT",
+          "document": "itt-20260218.xsd",
+          "href": "/Archives/edgar/data/216228/000021622826000018/itt-20260218.xsd",
+          "type": "EX-101.SCH",
+          "size": "2342"
+        },
+        {
+          "seq": "4",
+          "description": "XBRL TAXONOMY EXTENSION DEFINITION LINKBASE DOCUMENT",
+          "document": "itt-20260218_def.xml",
+          "href": "/Archives/edgar/data/216228/000021622826000018/itt-20260218_def.xml",
+          "type": "EX-101.DEF",
+          "size": "15057"
+        },
+        {
+          "seq": "5",
+          "description": "XBRL TAXONOMY EXTENSION LABEL LINKBASE DOCUMENT",
+          "document": "itt-20260218_lab.xml",
+          "href": "/Archives/edgar/data/216228/000021622826000018/itt-20260218_lab.xml",
+          "type": "EX-101.LAB",
+          "size": "26806"
+        },
+        {
+          "seq": "6",
+          "description": "XBRL TAXONOMY EXTENSION PRESENTATION LINKBASE DOCUMENT",
+          "document": "itt-20260218_pre.xml",
+          "href": "/Archives/edgar/data/216228/000021622826000018/itt-20260218_pre.xml",
+          "type": "EX-101.PRE",
+          "size": "15682"
+        },
+        {
+          "seq": "16",
+          "description": "EXTRACTED XBRL INSTANCE DOCUMENT",
+          "document": "itt-20260218_htm.xml",
+          "href": "/Archives/edgar/data/216228/000021622826000018/itt-20260218_htm.xml",
+          "type": "XML",
+          "size": "2855"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "byteLength": 968555,
+      "sha256": "d40a93c5b1496136046db869e0474448f22f868cb75049fcceefc3ddde6efb2f"
+    },
+    "itt_amendment1": {
+      "docId": "itt_amendment1",
+      "relativePath": "filings/itt/amendment1_20261203.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1.htm",
+      "indexUrl": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000085/0000216228-26-000085-index.html",
+      "discoveredRow": {
+        "seq": "2",
+        "description": "EX-10.1",
+        "document": "exhibit101_amendmentxno1.htm",
+        "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1.htm",
+        "type": "EX-10.1",
+        "size": "525617"
+      },
+      "allIndexRows": [
+        {
+          "seq": "1",
+          "description": "8-K",
+          "document": "itt-20261203.htm iXBRL",
+          "href": "/ix?doc=/Archives/edgar/data/216228/000021622826000085/itt-20261203.htm",
+          "type": "8-K",
+          "size": "36001"
+        },
+        {
+          "seq": "2",
+          "description": "EX-10.1",
+          "document": "exhibit101_amendmentxno1.htm",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1.htm",
+          "type": "EX-10.1",
+          "size": "525617"
+        },
+        {
+          "seq": "7",
+          "description": "",
+          "document": "exhibit101_amendmentxno1001.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1001.jpg",
+          "type": "GRAPHIC",
+          "size": "246150"
+        },
+        {
+          "seq": "8",
+          "description": "",
+          "document": "exhibit101_amendmentxno1002.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1002.jpg",
+          "type": "GRAPHIC",
+          "size": "255472"
+        },
+        {
+          "seq": "9",
+          "description": "",
+          "document": "exhibit101_amendmentxno1003.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1003.jpg",
+          "type": "GRAPHIC",
+          "size": "272258"
+        },
+        {
+          "seq": "10",
+          "description": "",
+          "document": "exhibit101_amendmentxno1004.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1004.jpg",
+          "type": "GRAPHIC",
+          "size": "273722"
+        },
+        {
+          "seq": "11",
+          "description": "",
+          "document": "exhibit101_amendmentxno1005.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1005.jpg",
+          "type": "GRAPHIC",
+          "size": "158121"
+        },
+        {
+          "seq": "12",
+          "description": "",
+          "document": "exhibit101_amendmentxno1006.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1006.jpg",
+          "type": "GRAPHIC",
+          "size": "89947"
+        },
+        {
+          "seq": "13",
+          "description": "",
+          "document": "exhibit101_amendmentxno1007.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1007.jpg",
+          "type": "GRAPHIC",
+          "size": "70277"
+        },
+        {
+          "seq": "14",
+          "description": "",
+          "document": "exhibit101_amendmentxno1008.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1008.jpg",
+          "type": "GRAPHIC",
+          "size": "50998"
+        },
+        {
+          "seq": "15",
+          "description": "",
+          "document": "exhibit101_amendmentxno1009.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1009.jpg",
+          "type": "GRAPHIC",
+          "size": "35395"
+        },
+        {
+          "seq": "16",
+          "description": "",
+          "document": "exhibit101_amendmentxno1010.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1010.jpg",
+          "type": "GRAPHIC",
+          "size": "34066"
+        },
+        {
+          "seq": "17",
+          "description": "",
+          "document": "exhibit101_amendmentxno1011.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1011.jpg",
+          "type": "GRAPHIC",
+          "size": "39419"
+        },
+        {
+          "seq": "18",
+          "description": "",
+          "document": "exhibit101_amendmentxno1012.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1012.jpg",
+          "type": "GRAPHIC",
+          "size": "38650"
+        },
+        {
+          "seq": "19",
+          "description": "",
+          "document": "exhibit101_amendmentxno1013.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1013.jpg",
+          "type": "GRAPHIC",
+          "size": "42109"
+        },
+        {
+          "seq": "20",
+          "description": "",
+          "document": "exhibit101_amendmentxno1014.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1014.jpg",
+          "type": "GRAPHIC",
+          "size": "35139"
+        },
+        {
+          "seq": "21",
+          "description": "",
+          "document": "exhibit101_amendmentxno1015.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1015.jpg",
+          "type": "GRAPHIC",
+          "size": "35835"
+        },
+        {
+          "seq": "22",
+          "description": "",
+          "document": "exhibit101_amendmentxno1016.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1016.jpg",
+          "type": "GRAPHIC",
+          "size": "32814"
+        },
+        {
+          "seq": "23",
+          "description": "",
+          "document": "exhibit101_amendmentxno1017.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1017.jpg",
+          "type": "GRAPHIC",
+          "size": "38926"
+        },
+        {
+          "seq": "24",
+          "description": "",
+          "document": "exhibit101_amendmentxno1018.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1018.jpg",
+          "type": "GRAPHIC",
+          "size": "42703"
+        },
+        {
+          "seq": "25",
+          "description": "",
+          "document": "exhibit101_amendmentxno1019.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1019.jpg",
+          "type": "GRAPHIC",
+          "size": "41604"
+        },
+        {
+          "seq": "26",
+          "description": "",
+          "document": "exhibit101_amendmentxno1020.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1020.jpg",
+          "type": "GRAPHIC",
+          "size": "34642"
+        },
+        {
+          "seq": "27",
+          "description": "",
+          "document": "exhibit101_amendmentxno1021.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1021.jpg",
+          "type": "GRAPHIC",
+          "size": "34815"
+        },
+        {
+          "seq": "28",
+          "description": "",
+          "document": "exhibit101_amendmentxno1022.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1022.jpg",
+          "type": "GRAPHIC",
+          "size": "40879"
+        },
+        {
+          "seq": "29",
+          "description": "",
+          "document": "exhibit101_amendmentxno1023.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1023.jpg",
+          "type": "GRAPHIC",
+          "size": "35120"
+        },
+        {
+          "seq": "30",
+          "description": "",
+          "document": "exhibit101_amendmentxno1024.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1024.jpg",
+          "type": "GRAPHIC",
+          "size": "31385"
+        },
+        {
+          "seq": "31",
+          "description": "",
+          "document": "exhibit101_amendmentxno1025.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1025.jpg",
+          "type": "GRAPHIC",
+          "size": "37506"
+        },
+        {
+          "seq": "32",
+          "description": "",
+          "document": "exhibit101_amendmentxno1026.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1026.jpg",
+          "type": "GRAPHIC",
+          "size": "36075"
+        },
+        {
+          "seq": "33",
+          "description": "",
+          "document": "exhibit101_amendmentxno1027.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1027.jpg",
+          "type": "GRAPHIC",
+          "size": "38978"
+        },
+        {
+          "seq": "34",
+          "description": "",
+          "document": "exhibit101_amendmentxno1028.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1028.jpg",
+          "type": "GRAPHIC",
+          "size": "34227"
+        },
+        {
+          "seq": "35",
+          "description": "",
+          "document": "exhibit101_amendmentxno1029.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1029.jpg",
+          "type": "GRAPHIC",
+          "size": "34828"
+        },
+        {
+          "seq": "36",
+          "description": "",
+          "document": "exhibit101_amendmentxno1030.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1030.jpg",
+          "type": "GRAPHIC",
+          "size": "30494"
+        },
+        {
+          "seq": "37",
+          "description": "",
+          "document": "exhibit101_amendmentxno1031.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1031.jpg",
+          "type": "GRAPHIC",
+          "size": "131446"
+        },
+        {
+          "seq": "38",
+          "description": "",
+          "document": "exhibit101_amendmentxno1032.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1032.jpg",
+          "type": "GRAPHIC",
+          "size": "155110"
+        },
+        {
+          "seq": "39",
+          "description": "",
+          "document": "exhibit101_amendmentxno1033.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1033.jpg",
+          "type": "GRAPHIC",
+          "size": "169384"
+        },
+        {
+          "seq": "40",
+          "description": "",
+          "document": "exhibit101_amendmentxno1034.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1034.jpg",
+          "type": "GRAPHIC",
+          "size": "162542"
+        },
+        {
+          "seq": "41",
+          "description": "",
+          "document": "exhibit101_amendmentxno1035.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1035.jpg",
+          "type": "GRAPHIC",
+          "size": "154416"
+        },
+        {
+          "seq": "42",
+          "description": "",
+          "document": "exhibit101_amendmentxno1036.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1036.jpg",
+          "type": "GRAPHIC",
+          "size": "75683"
+        },
+        {
+          "seq": "43",
+          "description": "",
+          "document": "exhibit101_amendmentxno1037.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1037.jpg",
+          "type": "GRAPHIC",
+          "size": "265265"
+        },
+        {
+          "seq": "44",
+          "description": "",
+          "document": "exhibit101_amendmentxno1038.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1038.jpg",
+          "type": "GRAPHIC",
+          "size": "247101"
+        },
+        {
+          "seq": "45",
+          "description": "",
+          "document": "exhibit101_amendmentxno1039.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1039.jpg",
+          "type": "GRAPHIC",
+          "size": "279907"
+        },
+        {
+          "seq": "46",
+          "description": "",
+          "document": "exhibit101_amendmentxno1040.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1040.jpg",
+          "type": "GRAPHIC",
+          "size": "249658"
+        },
+        {
+          "seq": "47",
+          "description": "",
+          "document": "exhibit101_amendmentxno1041.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1041.jpg",
+          "type": "GRAPHIC",
+          "size": "290059"
+        },
+        {
+          "seq": "48",
+          "description": "",
+          "document": "exhibit101_amendmentxno1042.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1042.jpg",
+          "type": "GRAPHIC",
+          "size": "260276"
+        },
+        {
+          "seq": "49",
+          "description": "",
+          "document": "exhibit101_amendmentxno1043.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1043.jpg",
+          "type": "GRAPHIC",
+          "size": "220149"
+        },
+        {
+          "seq": "50",
+          "description": "",
+          "document": "exhibit101_amendmentxno1044.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1044.jpg",
+          "type": "GRAPHIC",
+          "size": "272398"
+        },
+        {
+          "seq": "51",
+          "description": "",
+          "document": "exhibit101_amendmentxno1045.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1045.jpg",
+          "type": "GRAPHIC",
+          "size": "328177"
+        },
+        {
+          "seq": "52",
+          "description": "",
+          "document": "exhibit101_amendmentxno1046.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1046.jpg",
+          "type": "GRAPHIC",
+          "size": "274846"
+        },
+        {
+          "seq": "53",
+          "description": "",
+          "document": "exhibit101_amendmentxno1047.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1047.jpg",
+          "type": "GRAPHIC",
+          "size": "312266"
+        },
+        {
+          "seq": "54",
+          "description": "",
+          "document": "exhibit101_amendmentxno1048.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1048.jpg",
+          "type": "GRAPHIC",
+          "size": "261869"
+        },
+        {
+          "seq": "55",
+          "description": "",
+          "document": "exhibit101_amendmentxno1049.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1049.jpg",
+          "type": "GRAPHIC",
+          "size": "280161"
+        },
+        {
+          "seq": "56",
+          "description": "",
+          "document": "exhibit101_amendmentxno1050.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1050.jpg",
+          "type": "GRAPHIC",
+          "size": "246315"
+        },
+        {
+          "seq": "57",
+          "description": "",
+          "document": "exhibit101_amendmentxno1051.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1051.jpg",
+          "type": "GRAPHIC",
+          "size": "197055"
+        },
+        {
+          "seq": "58",
+          "description": "",
+          "document": "exhibit101_amendmentxno1052.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1052.jpg",
+          "type": "GRAPHIC",
+          "size": "273363"
+        },
+        {
+          "seq": "59",
+          "description": "",
+          "document": "exhibit101_amendmentxno1053.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1053.jpg",
+          "type": "GRAPHIC",
+          "size": "225651"
+        },
+        {
+          "seq": "60",
+          "description": "",
+          "document": "exhibit101_amendmentxno1054.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1054.jpg",
+          "type": "GRAPHIC",
+          "size": "249921"
+        },
+        {
+          "seq": "61",
+          "description": "",
+          "document": "exhibit101_amendmentxno1055.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1055.jpg",
+          "type": "GRAPHIC",
+          "size": "254897"
+        },
+        {
+          "seq": "62",
+          "description": "",
+          "document": "exhibit101_amendmentxno1056.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1056.jpg",
+          "type": "GRAPHIC",
+          "size": "223981"
+        },
+        {
+          "seq": "63",
+          "description": "",
+          "document": "exhibit101_amendmentxno1057.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1057.jpg",
+          "type": "GRAPHIC",
+          "size": "281449"
+        },
+        {
+          "seq": "64",
+          "description": "",
+          "document": "exhibit101_amendmentxno1058.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1058.jpg",
+          "type": "GRAPHIC",
+          "size": "235390"
+        },
+        {
+          "seq": "65",
+          "description": "",
+          "document": "exhibit101_amendmentxno1059.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1059.jpg",
+          "type": "GRAPHIC",
+          "size": "229779"
+        },
+        {
+          "seq": "66",
+          "description": "",
+          "document": "exhibit101_amendmentxno1060.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1060.jpg",
+          "type": "GRAPHIC",
+          "size": "260475"
+        },
+        {
+          "seq": "67",
+          "description": "",
+          "document": "exhibit101_amendmentxno1061.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1061.jpg",
+          "type": "GRAPHIC",
+          "size": "235956"
+        },
+        {
+          "seq": "68",
+          "description": "",
+          "document": "exhibit101_amendmentxno1062.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1062.jpg",
+          "type": "GRAPHIC",
+          "size": "240851"
+        },
+        {
+          "seq": "69",
+          "description": "",
+          "document": "exhibit101_amendmentxno1063.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1063.jpg",
+          "type": "GRAPHIC",
+          "size": "272810"
+        },
+        {
+          "seq": "70",
+          "description": "",
+          "document": "exhibit101_amendmentxno1064.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1064.jpg",
+          "type": "GRAPHIC",
+          "size": "290987"
+        },
+        {
+          "seq": "71",
+          "description": "",
+          "document": "exhibit101_amendmentxno1065.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1065.jpg",
+          "type": "GRAPHIC",
+          "size": "248422"
+        },
+        {
+          "seq": "72",
+          "description": "",
+          "document": "exhibit101_amendmentxno1066.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1066.jpg",
+          "type": "GRAPHIC",
+          "size": "250690"
+        },
+        {
+          "seq": "73",
+          "description": "",
+          "document": "exhibit101_amendmentxno1067.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1067.jpg",
+          "type": "GRAPHIC",
+          "size": "244026"
+        },
+        {
+          "seq": "74",
+          "description": "",
+          "document": "exhibit101_amendmentxno1068.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1068.jpg",
+          "type": "GRAPHIC",
+          "size": "283382"
+        },
+        {
+          "seq": "75",
+          "description": "",
+          "document": "exhibit101_amendmentxno1069.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1069.jpg",
+          "type": "GRAPHIC",
+          "size": "274265"
+        },
+        {
+          "seq": "76",
+          "description": "",
+          "document": "exhibit101_amendmentxno1070.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1070.jpg",
+          "type": "GRAPHIC",
+          "size": "274919"
+        },
+        {
+          "seq": "77",
+          "description": "",
+          "document": "exhibit101_amendmentxno1071.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1071.jpg",
+          "type": "GRAPHIC",
+          "size": "321894"
+        },
+        {
+          "seq": "78",
+          "description": "",
+          "document": "exhibit101_amendmentxno1072.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1072.jpg",
+          "type": "GRAPHIC",
+          "size": "259239"
+        },
+        {
+          "seq": "79",
+          "description": "",
+          "document": "exhibit101_amendmentxno1073.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1073.jpg",
+          "type": "GRAPHIC",
+          "size": "289804"
+        },
+        {
+          "seq": "80",
+          "description": "",
+          "document": "exhibit101_amendmentxno1074.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1074.jpg",
+          "type": "GRAPHIC",
+          "size": "289871"
+        },
+        {
+          "seq": "81",
+          "description": "",
+          "document": "exhibit101_amendmentxno1075.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1075.jpg",
+          "type": "GRAPHIC",
+          "size": "262689"
+        },
+        {
+          "seq": "82",
+          "description": "",
+          "document": "exhibit101_amendmentxno1076.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1076.jpg",
+          "type": "GRAPHIC",
+          "size": "309942"
+        },
+        {
+          "seq": "83",
+          "description": "",
+          "document": "exhibit101_amendmentxno1077.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1077.jpg",
+          "type": "GRAPHIC",
+          "size": "216536"
+        },
+        {
+          "seq": "84",
+          "description": "",
+          "document": "exhibit101_amendmentxno1078.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1078.jpg",
+          "type": "GRAPHIC",
+          "size": "287555"
+        },
+        {
+          "seq": "85",
+          "description": "",
+          "document": "exhibit101_amendmentxno1079.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1079.jpg",
+          "type": "GRAPHIC",
+          "size": "295319"
+        },
+        {
+          "seq": "86",
+          "description": "",
+          "document": "exhibit101_amendmentxno1080.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1080.jpg",
+          "type": "GRAPHIC",
+          "size": "274805"
+        },
+        {
+          "seq": "87",
+          "description": "",
+          "document": "exhibit101_amendmentxno1081.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1081.jpg",
+          "type": "GRAPHIC",
+          "size": "272029"
+        },
+        {
+          "seq": "88",
+          "description": "",
+          "document": "exhibit101_amendmentxno1082.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1082.jpg",
+          "type": "GRAPHIC",
+          "size": "254222"
+        },
+        {
+          "seq": "89",
+          "description": "",
+          "document": "exhibit101_amendmentxno1083.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1083.jpg",
+          "type": "GRAPHIC",
+          "size": "272075"
+        },
+        {
+          "seq": "90",
+          "description": "",
+          "document": "exhibit101_amendmentxno1084.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1084.jpg",
+          "type": "GRAPHIC",
+          "size": "239862"
+        },
+        {
+          "seq": "91",
+          "description": "",
+          "document": "exhibit101_amendmentxno1085.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1085.jpg",
+          "type": "GRAPHIC",
+          "size": "213237"
+        },
+        {
+          "seq": "92",
+          "description": "",
+          "document": "exhibit101_amendmentxno1086.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1086.jpg",
+          "type": "GRAPHIC",
+          "size": "264388"
+        },
+        {
+          "seq": "93",
+          "description": "",
+          "document": "exhibit101_amendmentxno1087.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1087.jpg",
+          "type": "GRAPHIC",
+          "size": "317147"
+        },
+        {
+          "seq": "94",
+          "description": "",
+          "document": "exhibit101_amendmentxno1088.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1088.jpg",
+          "type": "GRAPHIC",
+          "size": "232624"
+        },
+        {
+          "seq": "95",
+          "description": "",
+          "document": "exhibit101_amendmentxno1089.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1089.jpg",
+          "type": "GRAPHIC",
+          "size": "273267"
+        },
+        {
+          "seq": "96",
+          "description": "",
+          "document": "exhibit101_amendmentxno1090.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1090.jpg",
+          "type": "GRAPHIC",
+          "size": "238454"
+        },
+        {
+          "seq": "97",
+          "description": "",
+          "document": "exhibit101_amendmentxno1091.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1091.jpg",
+          "type": "GRAPHIC",
+          "size": "255640"
+        },
+        {
+          "seq": "98",
+          "description": "",
+          "document": "exhibit101_amendmentxno1092.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1092.jpg",
+          "type": "GRAPHIC",
+          "size": "293397"
+        },
+        {
+          "seq": "99",
+          "description": "",
+          "document": "exhibit101_amendmentxno1093.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1093.jpg",
+          "type": "GRAPHIC",
+          "size": "294415"
+        },
+        {
+          "seq": "100",
+          "description": "",
+          "document": "exhibit101_amendmentxno1094.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1094.jpg",
+          "type": "GRAPHIC",
+          "size": "254020"
+        },
+        {
+          "seq": "101",
+          "description": "",
+          "document": "exhibit101_amendmentxno1095.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1095.jpg",
+          "type": "GRAPHIC",
+          "size": "312663"
+        },
+        {
+          "seq": "102",
+          "description": "",
+          "document": "exhibit101_amendmentxno1096.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1096.jpg",
+          "type": "GRAPHIC",
+          "size": "260190"
+        },
+        {
+          "seq": "103",
+          "description": "",
+          "document": "exhibit101_amendmentxno1097.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1097.jpg",
+          "type": "GRAPHIC",
+          "size": "258191"
+        },
+        {
+          "seq": "104",
+          "description": "",
+          "document": "exhibit101_amendmentxno1098.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1098.jpg",
+          "type": "GRAPHIC",
+          "size": "276237"
+        },
+        {
+          "seq": "105",
+          "description": "",
+          "document": "exhibit101_amendmentxno1099.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1099.jpg",
+          "type": "GRAPHIC",
+          "size": "250122"
+        },
+        {
+          "seq": "106",
+          "description": "",
+          "document": "exhibit101_amendmentxno1100.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1100.jpg",
+          "type": "GRAPHIC",
+          "size": "288120"
+        },
+        {
+          "seq": "107",
+          "description": "",
+          "document": "exhibit101_amendmentxno1101.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1101.jpg",
+          "type": "GRAPHIC",
+          "size": "256477"
+        },
+        {
+          "seq": "108",
+          "description": "",
+          "document": "exhibit101_amendmentxno1102.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1102.jpg",
+          "type": "GRAPHIC",
+          "size": "293284"
+        },
+        {
+          "seq": "109",
+          "description": "",
+          "document": "exhibit101_amendmentxno1103.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1103.jpg",
+          "type": "GRAPHIC",
+          "size": "295979"
+        },
+        {
+          "seq": "110",
+          "description": "",
+          "document": "exhibit101_amendmentxno1104.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1104.jpg",
+          "type": "GRAPHIC",
+          "size": "239417"
+        },
+        {
+          "seq": "111",
+          "description": "",
+          "document": "exhibit101_amendmentxno1105.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1105.jpg",
+          "type": "GRAPHIC",
+          "size": "271545"
+        },
+        {
+          "seq": "112",
+          "description": "",
+          "document": "exhibit101_amendmentxno1106.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1106.jpg",
+          "type": "GRAPHIC",
+          "size": "327240"
+        },
+        {
+          "seq": "113",
+          "description": "",
+          "document": "exhibit101_amendmentxno1107.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1107.jpg",
+          "type": "GRAPHIC",
+          "size": "247772"
+        },
+        {
+          "seq": "114",
+          "description": "",
+          "document": "exhibit101_amendmentxno1108.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1108.jpg",
+          "type": "GRAPHIC",
+          "size": "253851"
+        },
+        {
+          "seq": "115",
+          "description": "",
+          "document": "exhibit101_amendmentxno1109.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1109.jpg",
+          "type": "GRAPHIC",
+          "size": "269201"
+        },
+        {
+          "seq": "116",
+          "description": "",
+          "document": "exhibit101_amendmentxno1110.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1110.jpg",
+          "type": "GRAPHIC",
+          "size": "246597"
+        },
+        {
+          "seq": "117",
+          "description": "",
+          "document": "exhibit101_amendmentxno1111.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1111.jpg",
+          "type": "GRAPHIC",
+          "size": "280173"
+        },
+        {
+          "seq": "118",
+          "description": "",
+          "document": "exhibit101_amendmentxno1112.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1112.jpg",
+          "type": "GRAPHIC",
+          "size": "221335"
+        },
+        {
+          "seq": "119",
+          "description": "",
+          "document": "exhibit101_amendmentxno1113.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1113.jpg",
+          "type": "GRAPHIC",
+          "size": "270686"
+        },
+        {
+          "seq": "120",
+          "description": "",
+          "document": "exhibit101_amendmentxno1114.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1114.jpg",
+          "type": "GRAPHIC",
+          "size": "272262"
+        },
+        {
+          "seq": "121",
+          "description": "",
+          "document": "exhibit101_amendmentxno1115.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1115.jpg",
+          "type": "GRAPHIC",
+          "size": "277514"
+        },
+        {
+          "seq": "122",
+          "description": "",
+          "document": "exhibit101_amendmentxno1116.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1116.jpg",
+          "type": "GRAPHIC",
+          "size": "328150"
+        },
+        {
+          "seq": "123",
+          "description": "",
+          "document": "exhibit101_amendmentxno1117.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1117.jpg",
+          "type": "GRAPHIC",
+          "size": "285837"
+        },
+        {
+          "seq": "124",
+          "description": "",
+          "document": "exhibit101_amendmentxno1118.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1118.jpg",
+          "type": "GRAPHIC",
+          "size": "313649"
+        },
+        {
+          "seq": "125",
+          "description": "",
+          "document": "exhibit101_amendmentxno1119.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1119.jpg",
+          "type": "GRAPHIC",
+          "size": "311110"
+        },
+        {
+          "seq": "126",
+          "description": "",
+          "document": "exhibit101_amendmentxno1120.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1120.jpg",
+          "type": "GRAPHIC",
+          "size": "252229"
+        },
+        {
+          "seq": "127",
+          "description": "",
+          "document": "exhibit101_amendmentxno1121.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1121.jpg",
+          "type": "GRAPHIC",
+          "size": "279299"
+        },
+        {
+          "seq": "128",
+          "description": "",
+          "document": "exhibit101_amendmentxno1122.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1122.jpg",
+          "type": "GRAPHIC",
+          "size": "276255"
+        },
+        {
+          "seq": "129",
+          "description": "",
+          "document": "exhibit101_amendmentxno1123.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1123.jpg",
+          "type": "GRAPHIC",
+          "size": "306140"
+        },
+        {
+          "seq": "130",
+          "description": "",
+          "document": "exhibit101_amendmentxno1124.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1124.jpg",
+          "type": "GRAPHIC",
+          "size": "289999"
+        },
+        {
+          "seq": "131",
+          "description": "",
+          "document": "exhibit101_amendmentxno1125.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1125.jpg",
+          "type": "GRAPHIC",
+          "size": "242785"
+        },
+        {
+          "seq": "132",
+          "description": "",
+          "document": "exhibit101_amendmentxno1126.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1126.jpg",
+          "type": "GRAPHIC",
+          "size": "275772"
+        },
+        {
+          "seq": "133",
+          "description": "",
+          "document": "exhibit101_amendmentxno1127.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1127.jpg",
+          "type": "GRAPHIC",
+          "size": "304176"
+        },
+        {
+          "seq": "134",
+          "description": "",
+          "document": "exhibit101_amendmentxno1128.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1128.jpg",
+          "type": "GRAPHIC",
+          "size": "273988"
+        },
+        {
+          "seq": "135",
+          "description": "",
+          "document": "exhibit101_amendmentxno1129.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1129.jpg",
+          "type": "GRAPHIC",
+          "size": "290569"
+        },
+        {
+          "seq": "136",
+          "description": "",
+          "document": "exhibit101_amendmentxno1130.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1130.jpg",
+          "type": "GRAPHIC",
+          "size": "311240"
+        },
+        {
+          "seq": "137",
+          "description": "",
+          "document": "exhibit101_amendmentxno1131.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1131.jpg",
+          "type": "GRAPHIC",
+          "size": "317714"
+        },
+        {
+          "seq": "138",
+          "description": "",
+          "document": "exhibit101_amendmentxno1132.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1132.jpg",
+          "type": "GRAPHIC",
+          "size": "286523"
+        },
+        {
+          "seq": "139",
+          "description": "",
+          "document": "exhibit101_amendmentxno1133.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1133.jpg",
+          "type": "GRAPHIC",
+          "size": "250970"
+        },
+        {
+          "seq": "140",
+          "description": "",
+          "document": "exhibit101_amendmentxno1134.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1134.jpg",
+          "type": "GRAPHIC",
+          "size": "240880"
+        },
+        {
+          "seq": "141",
+          "description": "",
+          "document": "exhibit101_amendmentxno1135.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1135.jpg",
+          "type": "GRAPHIC",
+          "size": "272640"
+        },
+        {
+          "seq": "142",
+          "description": "",
+          "document": "exhibit101_amendmentxno1136.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1136.jpg",
+          "type": "GRAPHIC",
+          "size": "294744"
+        },
+        {
+          "seq": "143",
+          "description": "",
+          "document": "exhibit101_amendmentxno1137.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1137.jpg",
+          "type": "GRAPHIC",
+          "size": "320252"
+        },
+        {
+          "seq": "144",
+          "description": "",
+          "document": "exhibit101_amendmentxno1138.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1138.jpg",
+          "type": "GRAPHIC",
+          "size": "325618"
+        },
+        {
+          "seq": "145",
+          "description": "",
+          "document": "exhibit101_amendmentxno1139.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1139.jpg",
+          "type": "GRAPHIC",
+          "size": "311779"
+        },
+        {
+          "seq": "146",
+          "description": "",
+          "document": "exhibit101_amendmentxno1140.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1140.jpg",
+          "type": "GRAPHIC",
+          "size": "276989"
+        },
+        {
+          "seq": "147",
+          "description": "",
+          "document": "exhibit101_amendmentxno1141.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1141.jpg",
+          "type": "GRAPHIC",
+          "size": "298722"
+        },
+        {
+          "seq": "148",
+          "description": "",
+          "document": "exhibit101_amendmentxno1142.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1142.jpg",
+          "type": "GRAPHIC",
+          "size": "276442"
+        },
+        {
+          "seq": "149",
+          "description": "",
+          "document": "exhibit101_amendmentxno1143.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1143.jpg",
+          "type": "GRAPHIC",
+          "size": "341218"
+        },
+        {
+          "seq": "150",
+          "description": "",
+          "document": "exhibit101_amendmentxno1144.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1144.jpg",
+          "type": "GRAPHIC",
+          "size": "298080"
+        },
+        {
+          "seq": "151",
+          "description": "",
+          "document": "exhibit101_amendmentxno1145.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1145.jpg",
+          "type": "GRAPHIC",
+          "size": "319374"
+        },
+        {
+          "seq": "152",
+          "description": "",
+          "document": "exhibit101_amendmentxno1146.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1146.jpg",
+          "type": "GRAPHIC",
+          "size": "300582"
+        },
+        {
+          "seq": "153",
+          "description": "",
+          "document": "exhibit101_amendmentxno1147.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1147.jpg",
+          "type": "GRAPHIC",
+          "size": "211416"
+        },
+        {
+          "seq": "154",
+          "description": "",
+          "document": "exhibit101_amendmentxno1148.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1148.jpg",
+          "type": "GRAPHIC",
+          "size": "28028"
+        },
+        {
+          "seq": "155",
+          "description": "",
+          "document": "exhibit101_amendmentxno1149.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1149.jpg",
+          "type": "GRAPHIC",
+          "size": "200411"
+        },
+        {
+          "seq": "156",
+          "description": "",
+          "document": "exhibit101_amendmentxno1150.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1150.jpg",
+          "type": "GRAPHIC",
+          "size": "193576"
+        },
+        {
+          "seq": "157",
+          "description": "",
+          "document": "exhibit101_amendmentxno1151.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1151.jpg",
+          "type": "GRAPHIC",
+          "size": "50447"
+        },
+        {
+          "seq": "158",
+          "description": "",
+          "document": "exhibit101_amendmentxno1152.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1152.jpg",
+          "type": "GRAPHIC",
+          "size": "52851"
+        },
+        {
+          "seq": "159",
+          "description": "",
+          "document": "exhibit101_amendmentxno1153.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1153.jpg",
+          "type": "GRAPHIC",
+          "size": "25952"
+        },
+        {
+          "seq": "160",
+          "description": "",
+          "document": "exhibit101_amendmentxno1154.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1154.jpg",
+          "type": "GRAPHIC",
+          "size": "73320"
+        },
+        {
+          "seq": "161",
+          "description": "",
+          "document": "exhibit101_amendmentxno1155.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1155.jpg",
+          "type": "GRAPHIC",
+          "size": "248569"
+        },
+        {
+          "seq": "162",
+          "description": "",
+          "document": "exhibit101_amendmentxno1156.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1156.jpg",
+          "type": "GRAPHIC",
+          "size": "127937"
+        },
+        {
+          "seq": "163",
+          "description": "",
+          "document": "exhibit101_amendmentxno1157.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1157.jpg",
+          "type": "GRAPHIC",
+          "size": "59572"
+        },
+        {
+          "seq": "164",
+          "description": "",
+          "document": "exhibit101_amendmentxno1158.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1158.jpg",
+          "type": "GRAPHIC",
+          "size": "301599"
+        },
+        {
+          "seq": "165",
+          "description": "",
+          "document": "exhibit101_amendmentxno1159.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1159.jpg",
+          "type": "GRAPHIC",
+          "size": "68307"
+        },
+        {
+          "seq": "166",
+          "description": "",
+          "document": "exhibit101_amendmentxno1160.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1160.jpg",
+          "type": "GRAPHIC",
+          "size": "111177"
+        },
+        {
+          "seq": "167",
+          "description": "",
+          "document": "exhibit101_amendmentxno1161.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1161.jpg",
+          "type": "GRAPHIC",
+          "size": "37908"
+        },
+        {
+          "seq": "168",
+          "description": "",
+          "document": "exhibit101_amendmentxno1162.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1162.jpg",
+          "type": "GRAPHIC",
+          "size": "200644"
+        },
+        {
+          "seq": "169",
+          "description": "",
+          "document": "exhibit101_amendmentxno1163.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1163.jpg",
+          "type": "GRAPHIC",
+          "size": "54144"
+        },
+        {
+          "seq": "170",
+          "description": "",
+          "document": "exhibit101_amendmentxno1164.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1164.jpg",
+          "type": "GRAPHIC",
+          "size": "47047"
+        },
+        {
+          "seq": "171",
+          "description": "",
+          "document": "exhibit101_amendmentxno1165.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1165.jpg",
+          "type": "GRAPHIC",
+          "size": "164804"
+        },
+        {
+          "seq": "172",
+          "description": "",
+          "document": "exhibit101_amendmentxno1166.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1166.jpg",
+          "type": "GRAPHIC",
+          "size": "157567"
+        },
+        {
+          "seq": "173",
+          "description": "",
+          "document": "exhibit101_amendmentxno1167.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1167.jpg",
+          "type": "GRAPHIC",
+          "size": "203168"
+        },
+        {
+          "seq": "174",
+          "description": "",
+          "document": "exhibit101_amendmentxno1168.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1168.jpg",
+          "type": "GRAPHIC",
+          "size": "218305"
+        },
+        {
+          "seq": "175",
+          "description": "",
+          "document": "exhibit101_amendmentxno1169.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1169.jpg",
+          "type": "GRAPHIC",
+          "size": "204802"
+        },
+        {
+          "seq": "176",
+          "description": "",
+          "document": "exhibit101_amendmentxno1170.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1170.jpg",
+          "type": "GRAPHIC",
+          "size": "38025"
+        },
+        {
+          "seq": "177",
+          "description": "",
+          "document": "exhibit101_amendmentxno1171.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1171.jpg",
+          "type": "GRAPHIC",
+          "size": "139262"
+        },
+        {
+          "seq": "178",
+          "description": "",
+          "document": "exhibit101_amendmentxno1172.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1172.jpg",
+          "type": "GRAPHIC",
+          "size": "55618"
+        },
+        {
+          "seq": "179",
+          "description": "",
+          "document": "exhibit101_amendmentxno1173.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1173.jpg",
+          "type": "GRAPHIC",
+          "size": "28393"
+        },
+        {
+          "seq": "180",
+          "description": "",
+          "document": "exhibit101_amendmentxno1174.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1174.jpg",
+          "type": "GRAPHIC",
+          "size": "201188"
+        },
+        {
+          "seq": "181",
+          "description": "",
+          "document": "exhibit101_amendmentxno1175.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1175.jpg",
+          "type": "GRAPHIC",
+          "size": "333003"
+        },
+        {
+          "seq": "182",
+          "description": "",
+          "document": "exhibit101_amendmentxno1176.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1176.jpg",
+          "type": "GRAPHIC",
+          "size": "126814"
+        },
+        {
+          "seq": "183",
+          "description": "",
+          "document": "exhibit101_amendmentxno1177.jpg",
+          "href": "/Archives/edgar/data/216228/000021622826000085/exhibit101_amendmentxno1177.jpg",
+          "type": "GRAPHIC",
+          "size": "91221"
+        },
+        {
+          "seq": "",
+          "description": "Complete submission text file",
+          "document": "0000216228-26-000085.txt",
+          "href": "/Archives/edgar/data/216228/000021622826000085/0000216228-26-000085.txt",
+          "type": "",
+          "size": "52113843"
+        },
+        {
+          "seq": "",
+          "description": "Complete submission files archive",
+          "document": "0000216228-26-000085.zip",
+          "href": "/Archives/edgar/data/216228/000021622826000085/0000216228-26-000085.zip",
+          "type": "",
+          "size": "71454159"
+        },
+        {
+          "seq": "3",
+          "description": "XBRL TAXONOMY EXTENSION SCHEMA DOCUMENT",
+          "document": "itt-20261203.xsd",
+          "href": "/Archives/edgar/data/216228/000021622826000085/itt-20261203.xsd",
+          "type": "EX-101.SCH",
+          "size": "2342"
+        },
+        {
+          "seq": "4",
+          "description": "XBRL TAXONOMY EXTENSION DEFINITION LINKBASE DOCUMENT",
+          "document": "itt-20261203_def.xml",
+          "href": "/Archives/edgar/data/216228/000021622826000085/itt-20261203_def.xml",
+          "type": "EX-101.DEF",
+          "size": "15057"
+        },
+        {
+          "seq": "5",
+          "description": "XBRL TAXONOMY EXTENSION LABEL LINKBASE DOCUMENT",
+          "document": "itt-20261203_lab.xml",
+          "href": "/Archives/edgar/data/216228/000021622826000085/itt-20261203_lab.xml",
+          "type": "EX-101.LAB",
+          "size": "26806"
+        },
+        {
+          "seq": "6",
+          "description": "XBRL TAXONOMY EXTENSION PRESENTATION LINKBASE DOCUMENT",
+          "document": "itt-20261203_pre.xml",
+          "href": "/Archives/edgar/data/216228/000021622826000085/itt-20261203_pre.xml",
+          "type": "EX-101.PRE",
+          "size": "15682"
+        },
+        {
+          "seq": "193",
+          "description": "EXTRACTED XBRL INSTANCE DOCUMENT",
+          "document": "itt-20261203_htm.xml",
+          "href": "/Archives/edgar/data/216228/000021622826000085/itt-20261203_htm.xml",
+          "type": "XML",
+          "size": "2855"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "byteLength": 525731,
+      "sha256": "060d946a62b412f75a5be084a6fed0b816815fb33c921d776bcf1c00a84f3657"
+    },
+    "autodesk_amendment1": {
+      "docId": "autodesk_amendment1",
+      "relativePath": "filings/autodesk/amendment1_redline_20260615.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/769397/000121390026068533/ea029470901ex10-1.htm",
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "byteLength": 698414,
+      "sha256": "bff7a20be000df0cecea9c58a7d5f5af3272008f63782b49e2ac0637ec9d6584"
+    },
+    "autodesk_base_clean": {
+      "docId": "autodesk_base_clean",
+      "relativePath": "filings/autodesk/base_clean_20250508.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000063/autodesk-revolvingcreditag.htm",
+      "indexUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000063/0000769397-25-000063-index.html",
+      "discoveredRow": {
+        "seq": "2",
+        "description": "EX-10.1",
+        "document": "autodesk-revolvingcreditag.htm",
+        "href": "/Archives/edgar/data/769397/000076939725000063/autodesk-revolvingcreditag.htm",
+        "type": "EX-10.1",
+        "size": "831555"
+      },
+      "allIndexRows": [
+        {
+          "seq": "1",
+          "description": "8-K",
+          "document": "adsk-20250508.htm iXBRL",
+          "href": "/ix?doc=/Archives/edgar/data/769397/000076939725000063/adsk-20250508.htm",
+          "type": "8-K",
+          "size": "35449"
+        },
+        {
+          "seq": "2",
+          "description": "EX-10.1",
+          "document": "autodesk-revolvingcreditag.htm",
+          "href": "/Archives/edgar/data/769397/000076939725000063/autodesk-revolvingcreditag.htm",
+          "type": "EX-10.1",
+          "size": "831555"
+        },
+        {
+          "seq": "",
+          "description": "Complete submission text file",
+          "document": "0000769397-25-000063.txt",
+          "href": "/Archives/edgar/data/769397/000076939725000063/0000769397-25-000063.txt",
+          "type": "",
+          "size": "1116764"
+        },
+        {
+          "seq": "",
+          "description": "Complete submission files archive",
+          "document": "0000769397-25-000063.zip",
+          "href": "/Archives/edgar/data/769397/000076939725000063/0000769397-25-000063.zip",
+          "type": "",
+          "size": "443472"
+        },
+        {
+          "seq": "3",
+          "description": "XBRL TAXONOMY EXTENSION SCHEMA DOCUMENT",
+          "document": "adsk-20250508.xsd",
+          "href": "/Archives/edgar/data/769397/000076939725000063/adsk-20250508.xsd",
+          "type": "EX-101.SCH",
+          "size": "1810"
+        },
+        {
+          "seq": "4",
+          "description": "XBRL TAXONOMY EXTENSION LABEL LINKBASE DOCUMENT",
+          "document": "adsk-20250508_lab.xml",
+          "href": "/Archives/edgar/data/769397/000076939725000063/adsk-20250508_lab.xml",
+          "type": "EX-101.LAB",
+          "size": "21885"
+        },
+        {
+          "seq": "5",
+          "description": "XBRL TAXONOMY EXTENSION PRESENTATION LINKBASE DOCUMENT",
+          "document": "adsk-20250508_pre.xml",
+          "href": "/Archives/edgar/data/769397/000076939725000063/adsk-20250508_pre.xml",
+          "type": "EX-101.PRE",
+          "size": "12530"
+        },
+        {
+          "seq": "16",
+          "description": "EXTRACTED XBRL INSTANCE DOCUMENT",
+          "document": "adsk-20250508_htm.xml",
+          "href": "/Archives/edgar/data/769397/000076939725000063/adsk-20250508_htm.xml",
+          "type": "XML",
+          "size": "2720"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "byteLength": 831669,
+      "sha256": "bcedebb7bf85aa278bdc7f0b1e7fa70d8e80b0e1623f0bd4dd9bac49629d5cfc"
+    },
+    "viskase_amendment7": {
+      "docId": "viskase_amendment7",
+      "relativePath": "filings/viskase/amendment7_oracle_20260416.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/727510/000110465926046064/tm2612273d1_ex10-1.htm",
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "byteLength": 1392033,
+      "sha256": "d1e19764304949dd61f6f18c0efc3c8a2ab71a6cc319d50e5a932e63c3182a86"
+    }
+  }
+}

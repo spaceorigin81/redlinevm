@@ -1,0 +1,38 @@
+{
+  "name": "redlinevm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Byte-verified living contract compiler for multi-version legal/financial agreements and SEC redline amendments.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/core",
+    "apps/studio"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "fetch-filings": "tsx scripts/fetch-filings.ts",
+    "inspect": "tsx scripts/inspect-filings.ts",
+    "inspect-filings": "tsx scripts/inspect-filings.ts",
+    "build:bundle": "tsx scripts/build-studio-bundle.ts",
+    "build": "npm run build:bundle && npm --workspace=@redlinevm/studio run build",
+    "verify": "tsx scripts/verify.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@noble/hashes": "^2.0.1",
+    "decimal.js": "^10.5.0",
+    "htmlparser2": "^10.0.0",
+    "iconv-lite": "^0.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

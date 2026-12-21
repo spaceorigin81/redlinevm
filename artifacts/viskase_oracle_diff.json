@@ -1,0 +1,48 @@
+{
+  "generatedAtUtc": "2026-12-21T16:43:57.278Z",
+  "sourceFile": "filings/viskase/amendment7_oracle_20260416.htm",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/727510/000110465926046064/tm2612273d1_ex10-1.htm",
+  "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/727510/000110465926046064/0001104659-26-046064-index.html",
+  "fileSha256": "d1e19764304949dd61f6f18c0efc3c8a2ab71a6cc319d50e5a932e63c3182a86",
+  "fileByteLength": 1392033,
+  "oracleStatus": "EXHIBIT_A2_OMITTED_BY_FILER_IN_EDGAR_EX10_1",
+  "tokenDiffAvailable": false,
+  "explanation": "The amendment recital at byte offset 5216 states 'Exhibit A-2 attached hereto sets forth a clean copy...', but EDGAR accession 0001104659-26-046064 contains only a single Exhibit 10.1 ending at page 168 of Exhibit A-1 ('[Remainder of Page is Intentionally Blank] 168'). Viskase Q1/Q2 2026 Form 10-Qs also omit Exhibit A-2. No token-match percentage is fabricated.",
+  "exhibitA1StartOffset": 57466,
+  "exhibitA2ReferencesCount": 1,
+  "exhibitA2AttachedInFiling": false,
+  "trailingText": "s of any Covered Party with respect to a Supported QFC or any QFC Credit Support. [Remainder of Page is Intentionally Blank] 168",
+  "exhibitA1ParseStats": {
+    "legendId": "viskase-amendment7-redline-v1",
+    "charset": "utf-8",
+    "replacementCharCount": 0,
+    "totalSegments": 28259,
+    "deletedSegments": 1468,
+    "insertedSegments": 805,
+    "unchangedSegments": 25986,
+    "deletedChars": 49199,
+    "insertedChars": 19508,
+    "rawTextLength": 645769,
+    "baseTextLength": 626177,
+    "amendedTextLength": 596460,
+    "partitionInvariantPassed": true
+  },
+  "observedResidualsAndAnomalies": [
+    {
+      "kind": "NARROW_NBSP_ENTITY",
+      "detail": "&#8239; (U+202F) appears 6347 times in full filing; normalized to ASCII space by normalizeCanonical()."
+    },
+    {
+      "kind": "TABLE_DOUBLE_BORDER_EXCLUDED",
+      "detail": "6 <td> elements carry border-bottom: double for table styling and are excluded from INSERTED classification."
+    },
+    {
+      "kind": "COUNSEL_COLOR_ANOMALY",
+      "detail": "Label \"(ix)\" uses text-decoration: underline double with color: RED (classified INSERTED because double-underline overrides bare color)."
+    },
+    {
+      "kind": "MISSING_CLEAN_ORACLE",
+      "detail": "Exhibit A-2 (clean conformed copy) was referenced in recitals but omitted from filed Exhibit 10.1; token-level diff against A-2 is deferred until a clean copy is publicly filed."
+    }
+  ]
+}

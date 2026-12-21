@@ -1,0 +1,377 @@
+# REDLINEVM_MASTER.md — Complete A-to-Z Engineering & Product Blueprint
+
+> **Agent Operating Instruction:** Treat this file as the single source of truth for the entire `RedlineVM` project. Read Sections A through J before planning or writing any file. Never silently deviate from Section B (Hard Guardrails) or Section H (Explicit Scope Cuts). When the user amends this document after Phase 1 inspection, treat the amended sections as authoritative.
+
+---
+
+## A. Project Identity, Context & Competition Reality
+
+- **Project Name:** `RedlineVM` (MIT License)
+- **Category:** Standalone Open-Source Living Contract Compiler (NOT an Irys bug-fix plugin or thin RAG chatbot).
+- **One-Line Pitch:** Compiles multi-version legal/financial agreements and SEC redline amendments into a byte-verified, executable `Decimal` dependency graph so finance and legal analysts model concrete decisions instead of reading AI prose summaries.
+- **Competition Context:** **IRYS Presents Prove & Build (Track 2: Open-Source Engineering & Building)** on Hack2skill.
+  - **Judging Rubric (Equal 33.3% weight each):** Product Sense, Engineering Quality, Go-To-Market (GTM).
+  - **Target Dates (Start: Mon, Dec 21, 2026):** Checkpoint 1 (Core + Tests + CI) = **Dec 22**; Launch + Portal Draft = **Mon, Dec 28**; Show HN = **Tue, Dec 29**; Final Portal Submission = **Wed, Dec 30** (ahead of Dec 31 homepage / Jan 1, 2027 portal deadlines).
+  - **Sponsor Context:** Irys (`irys.ai` / Iqidis, Inc.) is a legal document-intelligence platform. Irys's own repositories are **optional** for Track 2; honest **Explore & Compare** benchmarking against Irys Web (7-day no-card trial) and frontier LLMs is strongly encouraged.
+- **Primary User & Exact Moment:** A **corporate treasury associate or credit analyst** the morning a credit-facility amendment lands, asking: *"Which clauses actually changed, which prior calculations just went stale, and what happens to our maturity wall and annual fees under concrete decisions?"*
+- **Mandatory Honesty Boundary (README Line 1):**
+  > *"RedlineVM verifies quote provenance, redline view integrity (deleted vs. active text), and deterministic Decimal arithmetic—not legal interpretation or enforceability. Not legal advice."*
+- **Prior-Art Credit (Must Appear Openly in README):**
+  - **Commercial textual/inline amendment tools:** Ask iManage, Aavenir Atlas, Clausehopper (verify any pricing manually before citing; verify Anexify's site manually before naming).
+  - **Open-source staleness/verification peers:** `legendary-mcp` and `robo-cortex` (file-hash staleness applied to codebases), FinBalance (`arXiv:2606.15949`, accounting reconciliation reporting a 26–41 point aggregation gap across four models and 0% to 84.4% exact balance-sheet lift after one ledger-feedback revision on a 45-record subset).
+  - **Our Verified Differentiation:** Text diffs show changed lines (as in ITT's conformed Exhibit A), and commercial tools synthesize readable prose; we found no open-source (MIT) tool combining redline-HTML-preserving parsing, raw-byte provenance gating, and an executable `Decimal` decision compiler.
+
+---
+
+## B. Non-Negotiable Engineering Guardrails (Hard Build Failures If Violated)
+
+1. **Inspect Real SEC Bytes Before Parsing:** Never guess redline HTML encodings. Do NOT assume `<u>` or nested underline depth >= 2 means inserted—single underline is heavily used in credit agreements for headings and defined terms. Per-document legend configs in `legends.ts` MUST be populated strictly from `artifacts/inspect_report.txt` generated in Phase 1.
+2. **Charset Detection & Zero Mojibake:** Detect file encoding (BOM + HTML `<meta charset>` / `Content-Type`) and decode UTF-8 or Windows-1252/Latin-1 via `iconv-lite`. NEVER blindly call `buffer.toString("utf8")`. Every parser test MUST assert zero `\uFFFD` replacement characters.
+3. **Single Canonical Normalizer:** Define `normalizeCanonical()` ONCE in `packages/core/src/normalize.ts` and reuse it across `redline-parser.ts`, `span-gate.ts`, and `viskase-oracle.test.ts`.
+4. **O(n) Monotonic Byte Offsets:** NEVER call `Buffer.byteLength(html.slice(0, i))` inside a chunk loop (O(n²) crawl on 1 MB+ filings). Use a monotonic cursor mapper:
+   ```ts
+   export function makeByteMapper(html: string) {
+     let c = 0, b = 0;
+     return (i: number) => {
+       b += Buffer.byteLength(html.slice(c, i), "utf8");
+       c = i;
+       return b;
+     };
+   }
+   ```
+5. **Raw HTML Byte Hashing:** `SpanGate` MUST hash and verify the exact raw byte slice from the original HTML file (`rawHtmlBuffer.subarray(htmlByteStart, htmlByteEnd)`) alongside normalized active-view substring equality.
+6. **CSS Line-Through Inheritance:** A child `text-decoration: none` does NOT visually cancel a parent's `line-through` in CSS. Do NOT let a child `text-decoration: none` clear an inherited `DELETED` state unless verified on real filing bytes. `DELETED` always overrides `INSERTED` so stricken language can never enter `amendedText`.
+7. **Real Domain Math Only (Zero Fictional Rules):**
+   - **ITT Baseline (No Amendment):** Single loan class; full **$2,790,000,000** maturity wall due **March 2, 2028**. Never invent a fictional "base pro-rata split rule."
+   - **ITT Amended (Dec 3, 2026):** `march_2028_wall = max(0, 220000000 - lender_elections - directed_prepayment)`. Explicitly label `lender_elections` as **Uncontrolled Input (Lender Choice)** and `directed_prepayment` as **Company Decision (Borrower Action)**. Cite the exact verified Exhibit A voluntary-prepayment clause before displaying `$0`.
+   - **Autodesk Facility Fee:** Accrues on each lender's full commitment (used or unused) on an **actual/360** basis (Section 2.12(b)). Rating tier (`0.050%`–`0.125%`) MUST be explicitly labeled as an assumed `SCENARIO_INPUT`.
+8. **Zero Unverified Claims:** Never cite "Google's indexer" (say "a standard page-to-text fetch"). Never ship "modeled" token savings. Every metric in `README.md` MUST be reproduced offline by `npm run verify` from committed files in `artifacts/`.
+
+---
+
+## C. Canonical SEC EDGAR Data Sources & Domain Models
+
+All fetches MUST use a valid SEC EDGAR `User-Agent` header (`RedlineVM-Research skandhavs2007@gmail.com`).
+
+### 1. ITT Inc. — Credit Agreement + Amendment No. 1 (Hero Decision Simulator)
+- **Filing Discovery (Do NOT guess exhibit filenames; parse index HTML first):**
+  - Base Agreement Index (Feb 18, 2026): `https://www.sec.gov/Archives/edgar/data/216228/000021622826000018/0000216228-26-000018-index.html` -> save confirmed Credit Agreement exhibit to `filings/itt/base_20260218.htm`.
+  - Amendment No. 1 Index (Dec 3, 2026, Form 8-K filed Dec 4, 2026): `https://www.sec.gov/Archives/edgar/data/216228/000021622826000085/0000216228-26-000085-index.html` -> save confirmed Exhibit 10.1 to `filings/itt/amendment1_20261203.htm`.
+- **Verified Material Terms:**
+  - Total principal remains **$2,790,000,000**; interest margins unchanged.
+  - **Base (v1):** Full **$2,790,000,000** due **2028-03-02**.
+  - **Amended (v2):** Bifurcates into **$2,570,000,000 Extended Term Loans** (due **2030-07-30**) and **$220,000,000 Non-Extended Term Loans** (due **2028-03-02**).
+  - **Election Window:** Non-Extended lenders may elect by irrevocable written notice prior to **2:00 p.m. on January 8, 2027** to extend.
+  - **Separate Classes & Prepayment:** Extended and Non-Extended loans become separate classes; company may apply voluntary prepayments to either or both classes (verify exact Exhibit A section in Phase 1).
+- **Executable Formulas (`DecimalVM`):**
+  - `base_2028_wall = 2790000000`
+  - `post_election_2028_stub = non_ext_initial - lender_elections`
+  - `amended_2028_wall = max(0, (non_ext_initial - lender_elections) - directed_prepayment)`
+  - `final_2030_tranche = ext_initial + lender_elections`
+  - `runway_days_gained = days_between(mar2028, jul2030)` (= `880` calendar days)
+
+### 2. Autodesk, Inc. — Revolving Credit Agreement + Amendment No. 1 (Hero Redline-HTML Test)
+- **Canonical Filing:** `https://www.sec.gov/Archives/edgar/data/769397/000121390026068533/ea029470901ex10-1.htm` -> `filings/autodesk/amendment1_redline_20260615.htm`.
+- **Structure:** Inline redline of the May 8, 2025 Credit Agreement with June 15, 2026 edits (stricken = deleted, double-underlined = inserted).
+- **Known Plain-Text Failure Mode:** Standard page-to-text extraction strips styling and fuses deleted/inserted strings (e.g., `$1,500,000,0002,000,000,000`, TOC numbers `1821`, and `$200,000,000 or lessthat is not a Significant Subsidiary`).
+- **Richer Blast Radius to Model:**
+  1. Aggregate revolving commitment lift: `$1,500,000,000` -> `$2,000,000,000` (`+$500,000,000`).
+  2. Section 2.03(a) **Facility Fee** on full commitment (used or unused), actual/360 basis (Section 2.12(b)), across rating tiers (`0.050%`–`0.125%`, assumed rating explicitly labeled `ASSUMED_RATING`; e.g., at `0.100%` over 365 days = `commitment * 0.001 * (365 / 360)` and annualized nominal `commitment * 0.001 = +$500,000`).
+  3. **$1,000,000,000 Certain Funds sublimit** addition.
+  4. **`Immaterial Subsidiary`** threshold/definition amendment (also used for our Day 1 frontier-LLM fused-text hook test).
+
+### 3. Viskase Companies — Seventh Amendment (Objective Parser Oracle)
+- **Canonical Filing:** `https://www.sec.gov/Archives/edgar/data/727510/000110465926046064/tm2612273d1_ex10-1.htm` -> `filings/viskase/amendment7_oracle_20260416.htm`.
+- **Structure:** Contains **Exhibit A-1** (redlined Credit Agreement using stricken/double-underlined convention) AND **Exhibit A-2** (clean amended copy).
+- **Oracle Scope & Comparison Method:** Scope strictly to the amended body, Schedules, and Exhibit C (exclude other non-amended Exhibits). Run a **token-level diff with section-level checks** comparing `parseRedlineHtml(Exhibit A-1).amendedText` against `normalizeCanonical(Exhibit A-2)`. Print EVERY residual (headers/footers, TOC page numbers, deletion-boundary spacing) into `artifacts/viskase_oracle_diff.json` and assert a transparent numeric threshold—never hide residuals.
+
+---
+
+## D. Complete Repository & File Architecture
+
+```text
+redlinevm/
+├── REDLINEVM_MASTER.md                 # This master blueprint
+├── LICENSE                             # MIT
+├── README.md                           # Line-1 disclaimer, prior art, verified metrics, setup
+├── package.json                        # Node 22 ESM, scripts: typecheck, test, build, verify
+├── tsconfig.json                       # strict: true, noUncheckedIndexedAccess: true
+├── .github/workflows/ci.yml            # GitHub Actions CI running `npm ci && npm run verify`
+├── filings/                            # Canonical downloaded SEC EDGAR HTML
+│   ├── itt/
+│   │   ├── base_20260218.htm
+│   │   └── amendment1_20261203.htm
+│   ├── autodesk/
+│   │   └── amendment1_redline_20260615.htm
+│   └── viskase/
+│       └── amendment7_oracle_20260416.htm
+├── packages/
+│   └── core/
+│       ├── src/
+│       │   ├── index.ts                # Public exports for CLI, eval, and Studio browser bundle
+│       │   ├── types.ts                # Core interfaces & enums
+│       │   ├── normalize.ts            # Charset detector (iconv-lite), normalizeCanonical, makeByteMapper, sha256Bytes
+│       │   ├── legends.ts              # Verified per-document RedlineLegendConfig objects (post-Phase 1)
+│       │   ├── redline-parser.ts       # Streaming htmlparser2 -> aligned raw / base / amended views
+│       │   ├── span-gate.ts            # Raw HTML byte SHA-256 + active-view verbatim quote & markup gate
+│       │   ├── decimal-vm.ts           # Pratt expression parser + decimal.js (precision 34, ROUND_HALF_UP)
+│       │   ├── amendment-dag.ts        # Cycle rejection + DEPENDS_ON / OVERRIDES + 4-status evaluation
+│       │   └── deals/
+│       │       ├── itt.ts              # Programmatically anchored ITT compiled graph
+│       │       └── autodesk.ts         # Programmatically anchored Autodesk compiled graph + trap helper
+│       └── test/
+│           ├── redline-parser.test.ts  # Live Autodesk HTML, zero \uFFFD, CSS line-through, O(n) timing
+│           ├── viskase-oracle.test.ts  # Scoped token-level diff (Exhibit A-1 vs A-2) + residual log
+│           ├── decimal-vm.test.ts      # ITT & Autodesk exact math, actual/360, days_between, fuzzing
+│           ├── span-gate.test.ts       # Byte tamper detection, deleted-in-amended rejection, fuzzing
+│           └── amendment-dag.test.ts   # Cycle rejection, SUPERSEDED/STALE ripple, scenario recompute
+├── apps/
+│   └── studio/                         # Static Vite + React + TS + Tailwind app (Cloudflare Pages Free)
+│       ├── index.html
+│       ├── vite.config.ts
+│       └── src/
+│           ├── main.tsx
+│           ├── App.tsx
+│           ├── data/bundle.ts          # Compact pre-extracted deal excerpts + SHA-256 metadata for browser core
+│           └── components/
+│               ├── Header.tsx          # Permanent badge: "Extraction recorded · Compiler live" + disclaimer
+│               ├── DagCanvas.tsx       # Fixed-layout SVG DAG with clickable status-colored nodes
+│               ├── IttControls.tsx     # Baseline $2.79B vs Amended slider (Lender Election + Directed Prepay)
+│               ├── AutodeskControls.tsx# Base/Amended toggle, Rating Tier selector, Hallucination Trap button
+│               ├── SpanInspector.tsx   # Verbatim quote, HTML tag/style evidence, byte hash, formula readout
+│               └── AblationDrawer.tsx  # 2x2 ablation, Irys Web, Frontier Chat, Viskase oracle, Failure Ledger
+├── eval/
+│   ├── criteria.json                   # ~60 frozen binary criteria (~40 self + ~20 blind peer w/ page cites)
+│   ├── run-ablation.ts                 # 2x2 runner: {PlainText, RedlineParsed} x {GateOFF, GateON}
+│   ├── score.ts                        # Offline deterministic scorer over artifacts/runs/
+│   └── harvey-audit.ts                 # Conditional Day 4 script for ~10 Irys Harvey LAB near-misses
+├── scripts/
+│   ├── fetch-filings.ts                # SEC EDGAR downloader (parses ITT index pages first)
+│   ├── inspect-filings.ts              # Phase 1 HTML tag/style & clause inspector
+│   ├── build-studio-bundle.ts          # Generates compact browser-safe excerpt bundle from real filings
+│   └── verify.ts                       # Offline master verifier invoked by `npm run verify`
+└── artifacts/
+    ├── inspect_report.txt              # Phase 1 inspection output
+    ├── hook_experiment.json            # Verbatim frontier LLM response on fused Immaterial Subsidiary text
+    ├── viskase_oracle_diff.json        # Viskase Exhibit A-1 vs A-2 token match score & residuals
+    ├── runs/                           # Committed raw LLM transcripts (model version, UTC date, trials)
+    └── FAILURE_LEDGER.md               # Honest extraction errors + >=1 case where RedlineVM loses
+```
+
+---
+
+## E. Module-by-Module Technical Specification (`packages/core/`)
+
+### Module 1: `types.ts`
+```ts
+export type RedlineMarkup = "UNCHANGED" | "INSERTED" | "DELETED";
+export type DocumentView = "base" | "amended" | "raw";
+export type NodeStatus = "ACTIVE" | "SUPERSEDED" | "STALE" | "CONTESTED";
+export type EdgeKind = "DEPENDS_ON" | "OVERRIDES";
+export type NodeKind = "AMOUNT" | "DATE" | "RULE" | "FORMULA" | "SCENARIO_INPUT";
+export type ScenarioOwner = "UNCONTROLLED_EXTERNAL" | "COMPANY_DECISION" | "ASSUMED_RATING";
+
+export interface RedlineLegendConfig {
+  id: string;
+  description: string;
+  deletedTags: string[];
+  deletedStylePattern: RegExp;
+  insertedTags: string[];
+  insertedStylePattern: RegExp;
+  /** Only set if Phase 1 inspection explicitly proves nested tags encode double-underline */
+  customMatch?: (tag: string, attrs: Record<string, string>, ancestorTags: string[]) => RedlineMarkup | null;
+}
+
+export interface RedlineSegment {
+  text: string;
+  markup: RedlineMarkup;
+  rawStart: number;
+  rawEnd: number;
+  baseStart?: number;
+  baseEnd?: number;
+  amendedStart?: number;
+  amendedEnd?: number;
+  htmlByteStart: number;
+  htmlByteEnd: number;
+  rawHtmlSpanSha256: string;
+  htmlEvidence: string;
+}
+
+export interface ParsedRedlineDocument {
+  docId: string;
+  legendId: string;
+  charset: string;
+  replacementCharCount: number;
+  docSha256: string;
+  rawText: string;
+  baseText: string;
+  amendedText: string;
+  segments: RedlineSegment[];
+}
+
+export interface SourceSpan {
+  docId: string;
+  docSha256: string;
+  sectionRef: string;
+  view: DocumentView;
+  expectedMarkup: RedlineMarkup;
+  charStart: number;
+  charEnd: number;
+  htmlByteStart: number;
+  htmlByteEnd: number;
+  rawHtmlSpanSha256: string;
+  verbatimQuote: string;
+}
+
+export interface CompiledNode {
+  id: string;
+  version: 1 | 2;
+  kind: NodeKind;
+  label: string;
+  span?: SourceSpan;
+  literalValue?: string;
+  formula?: string;
+  scenario?: {
+    owner: ScenarioOwner;
+    defaultValue: string;
+    min?: string;
+    max?: string;
+    step?: string;
+    options?: Array<{ label: string; value: string }>;
+  };
+  edges: Array<{ kind: EdgeKind; targetId: string }>;
+}
+
+export interface EvaluatedNode {
+  id: string;
+  status: NodeStatus;
+  computedValue?: string;
+  provenancePassed: boolean;
+  rejectionReason?: string;
+}
+
+export interface GraphAuditReport {
+  dealId: string;
+  activeVersion: 1 | 2;
+  cycleError?: string[];
+  nodes: Record<string, EvaluatedNode>;
+  failedProvenanceIds: string[];
+  supersededIds: string[];
+  staleIds: string[];
+}
+```
+
+### Module 2: `normalize.ts`
+- `detectCharset(buf: Buffer): string`: Inspects UTF-8/UTF-16 BOM, then scans first 4 KB ASCII for `<meta charset="...">` or `charset=...` in `http-equiv="Content-Type"`. Defaults to `utf-8`, falling back to `windows-1252` if strict UTF-8 decoding produces `\uFFFD` bytes.
+- `decodeHtmlBuffer(buf: Buffer): { html: string; charset: string; replacementCharCount: number }`: Decodes with `iconv-lite`, counts `\uFFFD`.
+- `normalizeCanonical(input: string): string`: NFC normalize, NBSP `\u00a0` -> space, curly single/double quotes -> ASCII `'` / `"`, collapse `[ \t\r\n]+` to single space.
+- `makeByteMapper(html: string): (charIndex: number) => number`: O(n) monotonic cursor.
+- `sha256Bytes(data: Buffer | Uint8Array | string): string`: Works in Node (`node:crypto`) and browser-compatible build (use pure JS SHA-256 or Web Crypto / `@noble/hashes` if bundling `packages/core` into `apps/studio` without Node polyfills—**prefer `@noble/hashes/sha256` so `packages/core` is 100% isomorphic between Node and Browser with zero polyfill hacks**).
+
+### Module 3: `redline-parser.ts`
+- Uses `htmlparser2` with `decodeEntities: true` and `makeByteMapper`.
+- Tracks an explicit tag state stack for `deleted` and `inserted` per `RedlineLegendConfig`.
+- `BLOCK_TAGS` emit clean boundary spaces so adjacent paragraphs don't fuse words.
+- `SKIP_TAGS` (`script`, `style`, `head`, `title`, `noscript`) are skipped completely.
+- **Invariant:** Child `text-decoration: none` does NOT unset inherited `deleted`. `DELETED` always beats `INSERTED`.
+- Produces aligned `rawText`, `baseText` (omits `INSERTED`), `amendedText` (omits `DELETED`), and `segments[]`.
+
+### Module 4: `span-gate.ts`
+- Pure isomorphic verifier (accepts `ParsedRedlineDocument` + optional raw byte slice or pre-verified segment hash table in browser mode).
+- Checks in order:
+  1. `docId` exists and `docSha256` matches.
+  2. Raw HTML byte slice SHA-256 matches `span.rawHtmlSpanSha256` (tamper check).
+  3. `[charStart, charEnd)` is within bounds of the target `view` (`base` | `amended` | `raw`).
+  4. `normalizeCanonical(viewText.slice(charStart, charEnd)) === normalizeCanonical(span.verbatimQuote)`.
+  5. Hard reject if `view === "amended"` and `expectedMarkup === "DELETED"`.
+  6. At least one segment overlapping `[charStart, charEnd)` in `view` has `markup === expectedMarkup`.
+
+### Module 5: `decimal-vm.ts`
+- Hand-written **Pratt parser** backed by `decimal.js` (`precision: 34`, `rounding: Decimal.ROUND_HALF_UP`).
+- Supported: numeric literals, symbol refs (`[A-Za-z_][A-Za-z0-9_.]*`), binary `+ - * /`, unary `-`, parentheses, `min(...)`, `max(...)`, `round(x, dp)`, `days_between(isoDateA, isoDateB)`.
+- Zero `eval`, zero `Function`, zero JS object access.
+- Strict errors on division by zero, NaN/Infinity, unbound symbols, invalid ISO dates, invalid `dp` (`<0` or `>12`), and trailing tokens.
+
+### Module 6: `amendment-dag.ts`
+- Filters nodes where `node.version <= activeVersion`.
+- **Cycle Rejection:** 3-color DFS across `DEPENDS_ON` and `OVERRIDES` edges; returns `cycleError` path immediately if any cycle exists.
+- **Pass 1 (Provenance):** Run `SpanGate` on every node carrying a `span`. Failed provenance -> `status: "STALE"`, `provenancePassed: false`.
+- **Pass 2 (Overrides):** Any active provenance-passing node with an `OVERRIDES` edge marks its target `SUPERSEDED`.
+- **Pass 3 (Topological Eval):** Evaluate dependencies before dependents. If any `DEPENDS_ON` parent is non-`ACTIVE`, downstream node becomes `STALE` with explicit upstream reason. Otherwise evaluate `SCENARIO_INPUT` (from `scenarioOverrides ?? defaultValue`), `formula` (via `DecimalVM`), or `literalValue`.
+
+---
+
+## F. Browser Studio Specification (`apps/studio/`)
+
+- **Hosting:** Static build (`apps/studio/dist`) deployed to **Cloudflare Pages Free** (zero login, zero backend server, zero live file upload tab).
+- **Isomorphic Proof:** Imports `packages/core` directly (`@noble/hashes/sha256` + `decimal.js` + `AmendmentDAG` + `SpanGate`) so clicking controls runs the **real compiler in-browser**.
+- **Header Requirements:**
+  - Permanent visible badge: **`Extraction recorded · Compiler live`**
+  - Plain disclaimer: *Verifies quote provenance & Decimal arithmetic — not legal advice.*
+- **3-Pane Fixed Layout (Desktop & Mobile Responsive, Incognito Tested):**
+  1. **Left Pane (Deal & Scenario Controls):**
+     - Deal toggle: `ITT Inc. (Dec 3, 2026)` | `Autodesk (June 15, 2026)`.
+     - Version toggle: `v1 Base Agreement` | `v2 + Amendment No. 1`.
+     - **ITT Controls:** Explicit baseline readout (`$2,790,000,000` due March 2, 2028) vs. Amended controls: **Lender Elections** slider (`$0–$220M`, badged `Uncontrolled Input · Cutoff Jan 8, 2027 2:00 PM`) + **Directed Prepayment** slider (`$0–$220M`, badged `Company Decision`) -> live recomputed March 2, 2028 wall, July 30, 2030 tranche, and `+880 days` runway.
+     - **Autodesk Controls:** Rating tier selector (`0.050%`–`0.125%`, badged `Assumed Rating Input · Actual/360`), view of `$1.5B -> $2.0B`, `$1.0B` Certain Funds sublimit, and `Immaterial Subsidiary` edit, plus **"Inject Deleted / Hallucinated Citation"** button triggering a live `SpanGate` failure on stricken `$1,500,000,000`.
+  2. **Center Pane (`DagCanvas.tsx`):** Clean fixed-layout SVG DAG showing nodes color-coded by status (`ACTIVE`, `SUPERSEDED`, `STALE`, `PROVENANCE REJECTED`) with clickable selection.
+  3. **Right Pane (`SpanInspector.tsx`):** Selected node's verbatim quote, redline markup tag (`UNCHANGED` / `INSERTED` / `DELETED`), HTML tag/style evidence, raw HTML byte SHA-256, and live Pratt formula + `DecimalVM` output.
+  4. **Drawer (`AblationDrawer.tsx`):** Committed 2×2 ablation results, Irys Web & Frontier Chat comparison, Viskase oracle token-match stats + residuals, and link to `FAILURE_LEDGER.md`.
+
+---
+
+## G. Verification, Testing & 2×2 Ablation Specification
+
+1. **Test Suite Target (~25+ Tests in `packages/core/test/`):**
+   - Live Autodesk HTML test (clean separation of `$1,500,000,000` and `$2,000,000,000`, zero fused strings in `baseText`/`amendedText`, single `<u>` headings stay `UNCHANGED`, zero `\uFFFD`, O(n) execution check).
+   - Viskase Exhibit A-1 vs. A-2 scoped token-level diff oracle test + full residual report written to `artifacts/viskase_oracle_diff.json`.
+   - `DecimalVM` tests: real ITT baseline vs. amended scenarios, `days_between` = `880`, Autodesk actual/360 Facility Fee across tiers, division by zero, and randomized fuzz suite of malformed/injection expressions.
+   - `SpanGate` tests: valid spans, 1-byte raw HTML tamper rejection, deleted-span-in-amended rejection, and fuzzed offset bounds.
+   - `AmendmentDAG` tests: 2-node and 3-node cycle rejection, `OVERRIDES` -> `SUPERSEDED`, cascading `STALE` propagation, scenario recompute.
+2. **One-Command Offline Verification (`npm run verify`) + CI:**
+   - Runs `tsc --noEmit`, `vitest run`, and `tsx scripts/verify.ts` (compiles both deals against real filings, verifies Viskase oracle artifact, and recomputes every README metric offline from `artifacts/runs/`).
+   - `.github/workflows/ci.yml` runs `npm ci && npm run verify` on push/PR for a green badge.
+3. **2×2 Ablation & Honest Case Study (`eval/`):**
+   - **Explicit Caveat:** State clearly that ~60 criteria across 2 deals is a **2-deal case study**, not a general benchmark.
+   - **Criteria Freeze (`eval/criteria.json`):** Lock ~40 self-authored + **~20 blind peer-written criteria (with page/section cites)** in git BEFORE calling any LLM.
+   - **2×2 Matrix (Same Model + Same Prompts):**
+     - Cell 1: `PlainText Input + Gate-OFF`
+     - Cell 2: `PlainText Input + Gate-ON`
+     - Cell 3: `RedlineParsed Input + Gate-OFF`
+     - Cell 4: `RedlineParsed Input + Gate-ON`
+   - **External Comparison Columns:** `Irys Web` (7-day trial) and `1 Frontier Chat`.
+   - **Rigor Rules:** Log exact model version, UTC date, and multiple runs (`trial >= 2`) per cell in `artifacts/runs/`. Grade with LAB-AA-style zero-material-hallucination gating.
+   - **`artifacts/FAILURE_LEDGER.md`:** Must record LLM extraction errors that still pass provenance checks AND **at least 1 real case where `RedlineVM` loses or false-rejects**.
+4. **Conditional Day 4 Audit (`eval/harvey-audit.ts`):**
+   - Inspect Irys's published Harvey LAB GitHub Release outputs by **Dec 22 evening**. If machine-readable, time-box Day 4 to audit ~10 near-misses and report the exact failure taxonomy (caught: bad citations/arithmetic vs. missed: legal classification). If not cleanly machine-readable by Dec 22 evening, cut cleanly without harming polish.
+
+---
+
+## H. Explicit Scope Cuts (Do NOT Build These)
+
+- NO `--export-blackboard` adapter.
+- NO edge types beyond `DEPENDS_ON` and `OVERRIDES`.
+- NO FinBalance evaluation bundles (cite FinBalance only in README Related Work).
+- NO live user PDF/HTML upload tab in `apps/studio/`.
+- NO general heuristic auto-detection of arbitrary redline legends (use explicit per-document configs in `legends.ts`).
+- NO second frontier chatbot column in the case study.
+
+---
+
+## I. Phased Execution Plan & Hard Stop Gates
+
+| Phase | Target Date | Scope | Hard Stop / Cut Gate |
+| :--- | :--- | :--- | :--- |
+| **Phase 1: Init & Inspect** | Mon, Dec 21 *(Now)* | Init Node 22 TS repo (`decimal.js`, `htmlparser2`, `iconv-lite`, `@noble/hashes`, `vitest`, `tsx`). Run `fetch-filings.ts` (check ITT index pages first). Write `normalize.ts`. Run `inspect-filings.ts` -> `artifacts/inspect_report.txt` covering all matches of `1,500,000,000`, `Immaterial Subsidiary` HTML + fused text, Facility Fee & Certain Funds clauses, distinct redline tag/style patterns in Autodesk & Viskase, Viskase A-1/A-2 boundaries, and tag-stripped search for ITT Exhibit A prepayment + Jan 8 election clauses. | **HARD STOP.** Do NOT write `legends.ts` or `redline-parser.ts` until user reviews `inspect_report.txt`, runs the 5-min frontier-LLM hook test on the fused `Immaterial Subsidiary` snippet, and approves/amends `legends.ts`. |
+| **Phase 2: Core, Oracle & CI** | Tue, Dec 22 *(Checkpoint 1)* | Implement `types.ts`, verified `legends.ts`, `redline-parser.ts`, `span-gate.ts`, `decimal-vm.ts`, `amendment-dag.ts`, 25+ tests incl. Viskase token-diff oracle, `scripts/verify.ts`, `.github/workflows/ci.yml`. Lock `eval/criteria.json` (40 self + 20 peer). Check if Irys Harvey LAB traces are machine-readable. | **Checkpoint 1:** `npm run verify` MUST be 100% green EOD Dec 22. Cut Harvey LAB audit if traces aren't machine-readable. |
+| **Phase 3: Deals & 2×2 Ablation** | Wed–Fri, Dec 23–25 | Implement `deals/itt.ts` & `deals/autodesk.ts` programmatically anchored to real SEC bytes. Post Dec 23/24 build teaser. Run 2×2 ablation + Irys Web + Frontier Chat (multiple runs, logged model IDs/dates), optional time-boxed Harvey audit, offline scoring, and `FAILURE_LEDGER.md`. | Verify every README figure reproduces via `npm run verify`. |
+| **Phase 4: Studio UI & Deploy** | Sat, Dec 26 | Build `apps/studio/` importing `packages/core` directly, test desktop & mobile Incognito via Antigravity preview (zero console errors), deploy static bundle to Cloudflare Pages Free. | Keep static bundle fast and strictly scoped to the 3 core interactions. |
+| **Phase 5: Video, Review & Launch** | Sun–Wed, Dec 27–30 | Record <=2:45 video (5-sec hook: fused redline bug -> ITT maturity wall slider, bold captions, 1.0x speed). Peer re-score against all 3 rubrics on Dec 27; fix anything <8. Launch Mon Dec 28 + portal draft; hand-written Show HN Tue Dec 29; 2–3 live public SEC audits; final submit Wed Dec 30. | Accept ONLY public SEC documents for live comment audits. |
+
+---
+
+## J. Amendment Protocol
+
+Whenever we amend this blueprint (for example, after reading `artifacts/inspect_report.txt`, checking the exact ITT Exhibit A clause, or getting results from the `Immaterial Subsidiary` hook test):
+1. Update the exact affected section in `REDLINEVM_MASTER.md` first before changing code.
+2. Re-run `npm run verify` after every amendment to guarantee zero regressions against Section B guardrails.

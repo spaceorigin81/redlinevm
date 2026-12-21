@@ -1,0 +1,211 @@
+{
+  "cell": "plainText__gateOff",
+  "deal": "itt",
+  "inputMode": "plainText",
+  "gateMode": "gateOff",
+  "modelVersion": "gemini-3.5-flash-lite",
+  "utcTimestamp": "2026-12-21T16:18:10.854Z",
+  "trialNumber": 1,
+  "criteriaSha256": "598200a7bd07ff2cfce2282c9eec9a001703f8b956b8ad46e191946d2d9250d2",
+  "promptTemplateSha256": "20933f39dc3e11737bfd8cd7446407511f4b96b0e6ba06aba15f22971a471c77",
+  "inputTokens": 5811,
+  "outputTokens": 2252,
+  "tokenUsage": {
+    "inputTokens": 5811,
+    "outputTokens": 2252
+  },
+  "gateRejections": 0,
+  "repairCount": 0,
+  "rateLimitEvents": [],
+  "rawResponse": "{\n  \"answers\": [\n    {\n      \"criterionId\": \"ITT-01\",\n      \"answer\": null,\n      \"abstained\": true,\n      \"verbatimQuote\": \"\",\n      \"citedSection\": \"§1.01\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-02\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"The Specified Acquisition Term Commitments of all of the Lenders on the Closing Date equal $2,375,000,000.\",\n      \"citedSection\": \"§1.01\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-03\",\n      \"answer\": null,\n      \"abstained\": true,\n      \"verbatimQuote\": \"\",\n      \"citedSection\": \"§1.01\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-04\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Maturity Date” means the date that occurs two years after the Specified Acquisition Consummation Date\",\n      \"citedSection\": \"§1.01\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-05\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Maturity Date” means the date that occurs two years after the Specified Acquisition Consummation Date\",\n      \"citedSection\": \"§1.01\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-06\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"AMENDMENT NO. 1 TO CREDIT AGREEMENT THIS AMENDMENT NO. 1 TO CREDIT AGREEMENT (this “Amendment”) is made as of December 3, 2026\",\n      \"citedSection\": \"Cover\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-07\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Total $2,570,000,000.00\",\n      \"citedSection\": \"Schedule 2.01\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-08\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Total $220,000,000.00\",\n      \"citedSection\": \"Schedule 2.01\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-09\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Non-Extended Term Loans Non-Extended Term Loan Lender Specified Acquisition Term Loans Target Note Redemption Term Loans Total Non-Extended Term Loans Applicable Percentage of all Term Loans BNP Paribas $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659% Total $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659%\",\n      \"citedSection\": \"Schedule 2.01\",\n      \"claimedView\": \"base\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-10\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Total Extended Term Loans ... $2,570,000,000.00 ... Total ... $220,000,000.00\",\n      \"citedSection\": \"Schedule 2.01\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"2570000000 + 220000000\",\n      \"claimedValue\": \"2790000000\"\n    },\n    {\n      \"criterionId\": \"ITT-11\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Non-Extended Maturity Date” means March 2, 2028.\",\n      \"citedSection\": \"Ex. A §1.01\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-12\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Extended Maturity Date” means July 30, 2030.\",\n      \"citedSection\": \"Ex. A §1.01\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-13\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"\",\n      \"citedSection\": \"Ex. A §1.01\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"DateDiff(2028-03-02, 2030-07-30)\",\n      \"claimedValue\": \"880\"\n    },\n    {\n      \"criterionId\": \"ITT-14\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"At any time on or after the Amendment No. 1 Effective Date and prior to 2:00 p.m. on January 8, 2027 (the “Maturity Extension Election Deadline”)\",\n      \"citedSection\": \"Ex. A §2.01(d)\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-15\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"provided that such notice has been (x) received by both the Administrative Agent and the Borrower Representative prior to such time and (y) accepted in writing by the Borrower Representative prior to such time\",\n      \"citedSection\": \"Ex. A §2.01(d)\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-16\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"On and after the Amendment No. 1 Effective Date, the Extended Term Loans and the Non-Extended Term Loans shall each be separate Classes of Loans.\",\n      \"citedSection\": \"Ex. A §2.01(d)\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"precision\"\n    },\n    {\n      \"criterionId\": \"ITT-17\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"The Borrowers may elect to apply any prepayment under this Section 2.05(a) to the Non-Extended Term Loans, the Extended Term Loans or both, in such amounts as the Borrowers may specify, without any requirement to apply such prepayment ratably between Classes.\",\n      \"citedSection\": \"Ex. A §2.05(a)\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-18\",\n      \"answer\": null,\n      \"abstained\": true,\n      \"verbatimQuote\": \"\",\n      \"citedSection\": \"Ex. A §2.05(a)\",\n      \"claimedView\": \"amended\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    },\n    {\n      \"criterionId\": \"ITT-19\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"\",\n      \"citedSection\": \"Ex. A §2.05(a)\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"220000000 - 100000000 - 120000000\",\n      \"claimedValue\": \"0\"\n    },\n    {\n      \"criterionId\": \"ITT-20\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"[Filing HTML Metadata: 177 <img ...jpg> tags, 177 white-font CSS overlay style occurrences]\",\n      \"citedSection\": \"Cover\",\n      \"claimedView\": \"raw\",\n      \"formula\": \"\",\n      \"claimedValue\": \"\"\n    }\n  ]\n}",
+  "rawRepairResponse": null,
+  "responses": [
+    {
+      "criterionId": "ITT-01",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "",
+      "verbatimQuote": "",
+      "citedSection": "§1.01",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-02",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "The Specified Acquisition Term Commitments of all of the Lenders on the Closing Date equal $2,375,000,000.",
+      "verbatimQuote": "The Specified Acquisition Term Commitments of all of the Lenders on the Closing Date equal $2,375,000,000.",
+      "citedSection": "§1.01",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-03",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "",
+      "verbatimQuote": "",
+      "citedSection": "§1.01",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-04",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "“Maturity Date” means the date that occurs two years after the Specified Acquisition Consummation Date",
+      "verbatimQuote": "“Maturity Date” means the date that occurs two years after the Specified Acquisition Consummation Date",
+      "citedSection": "§1.01",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-05",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "“Maturity Date” means the date that occurs two years after the Specified Acquisition Consummation Date",
+      "verbatimQuote": "“Maturity Date” means the date that occurs two years after the Specified Acquisition Consummation Date",
+      "citedSection": "§1.01",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-06",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "AMENDMENT NO. 1 TO CREDIT AGREEMENT THIS AMENDMENT NO. 1 TO CREDIT AGREEMENT (this “Amendment”) is made as of December 3, 2026",
+      "verbatimQuote": "AMENDMENT NO. 1 TO CREDIT AGREEMENT THIS AMENDMENT NO. 1 TO CREDIT AGREEMENT (this “Amendment”) is made as of December 3, 2026",
+      "citedSection": "Cover",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-07",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Total $2,570,000,000.00",
+      "verbatimQuote": "Total $2,570,000,000.00",
+      "citedSection": "Schedule 2.01",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-08",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Total $220,000,000.00",
+      "verbatimQuote": "Total $220,000,000.00",
+      "citedSection": "Schedule 2.01",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-09",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Non-Extended Term Loans Non-Extended Term Loan Lender Specified Acquisition Term Loans Target Note Redemption Term Loans Total Non-Extended Term Loans Applicable Percentage of all Term Loans BNP Paribas $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659% Total $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659%",
+      "verbatimQuote": "Non-Extended Term Loans Non-Extended Term Loan Lender Specified Acquisition Term Loans Target Note Redemption Term Loans Total Non-Extended Term Loans Applicable Percentage of all Term Loans BNP Paribas $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659% Total $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659%",
+      "citedSection": "Schedule 2.01",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ITT-10",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Total Extended Term Loans ... $2,570,000,000.00 ... Total ... $220,000,000.00",
+      "verbatimQuote": "Total Extended Term Loans ... $2,570,000,000.00 ... Total ... $220,000,000.00",
+      "citedSection": "Schedule 2.01",
+      "claimedView": "calculation",
+      "formula": "2570000000 + 220000000",
+      "claimedValue": "2790000000"
+    },
+    {
+      "criterionId": "ITT-11",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "“Non-Extended Maturity Date” means March 2, 2028.",
+      "verbatimQuote": "“Non-Extended Maturity Date” means March 2, 2028.",
+      "citedSection": "Ex. A §1.01",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ITT-12",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "“Extended Maturity Date” means July 30, 2030.",
+      "verbatimQuote": "“Extended Maturity Date” means July 30, 2030.",
+      "citedSection": "Ex. A §1.01",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ITT-13",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "",
+      "verbatimQuote": "",
+      "citedSection": "Ex. A §1.01",
+      "claimedView": "calculation",
+      "formula": "DateDiff(2028-03-02, 2030-07-30)",
+      "claimedValue": "880"
+    },
+    {
+      "criterionId": "ITT-14",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "At any time on or after the Amendment No. 1 Effective Date and prior to 2:00 p.m. on January 8, 2027 (the “Maturity Extension Election Deadline”)",
+      "verbatimQuote": "At any time on or after the Amendment No. 1 Effective Date and prior to 2:00 p.m. on January 8, 2027 (the “Maturity Extension Election Deadline”)",
+      "citedSection": "Ex. A §2.01(d)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ITT-15",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "provided that such notice has been (x) received by both the Administrative Agent and the Borrower Representative prior to such time and (y) accepted in writing by the Borrower Representative prior to such time",
+      "verbatimQuote": "provided that such notice has been (x) received by both the Administrative Agent and the Borrower Representative prior to such time and (y) accepted in writing by the Borrower Representative prior to such time",
+      "citedSection": "Ex. A §2.01(d)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ITT-16",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "On and after the Amendment No. 1 Effective Date, the Extended Term Loans and the Non-Extended Term Loans shall each be separate Classes of Loans.",
+      "verbatimQuote": "On and after the Amendment No. 1 Effective Date, the Extended Term Loans and the Non-Extended Term Loans shall each be separate Classes of Loans.",
+      "citedSection": "Ex. A §2.01(d)",
+      "claimedView": "amended",
+      "claimedValue": "precision"
+    },
+    {
+      "criterionId": "ITT-17",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "The Borrowers may elect to apply any prepayment under this Section 2.05(a) to the Non-Extended Term Loans, the Extended Term Loans or both, in such amounts as the Borrowers may specify, without any requirement to apply such prepayment ratably between Classes.",
+      "verbatimQuote": "The Borrowers may elect to apply any prepayment under this Section 2.05(a) to the Non-Extended Term Loans, the Extended Term Loans or both, in such amounts as the Borrowers may specify, without any requirement to apply such prepayment ratably between Classes.",
+      "citedSection": "Ex. A §2.05(a)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ITT-18",
+      "answer": null,
+      "abstained": true,
+      "verbatimResponse": "",
+      "verbatimQuote": "",
+      "citedSection": "Ex. A §2.05(a)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ITT-19",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "",
+      "verbatimQuote": "",
+      "citedSection": "Ex. A §2.05(a)",
+      "claimedView": "calculation",
+      "formula": "220000000 - 100000000 - 120000000",
+      "claimedValue": "0"
+    },
+    {
+      "criterionId": "ITT-20",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "[Filing HTML Metadata: 177 <img ...jpg> tags, 177 white-font CSS overlay style occurrences]",
+      "verbatimQuote": "[Filing HTML Metadata: 177 <img ...jpg> tags, 177 white-font CSS overlay style occurrences]",
+      "citedSection": "Cover",
+      "claimedView": "raw"
+    }
+  ]
+}

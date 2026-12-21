@@ -1,0 +1,210 @@
+{
+  "cell": "redlineParsed__gateOff",
+  "deal": "autodesk",
+  "inputMode": "redlineParsed",
+  "gateMode": "gateOff",
+  "modelVersion": "gemini-3.5-flash-lite",
+  "utcTimestamp": "2026-12-21T16:22:05.342Z",
+  "trialNumber": 1,
+  "criteriaSha256": "598200a7bd07ff2cfce2282c9eec9a001703f8b956b8ad46e191946d2d9250d2",
+  "promptTemplateSha256": "20933f39dc3e11737bfd8cd7446407511f4b96b0e6ba06aba15f22971a471c77",
+  "inputTokens": 3404,
+  "outputTokens": 2192,
+  "tokenUsage": {
+    "inputTokens": 3404,
+    "outputTokens": 2192
+  },
+  "gateRejections": 0,
+  "repairCount": 0,
+  "rateLimitEvents": [],
+  "rawResponse": "{\n  \"answers\": [\n    {\n      \"criterionId\": \"ADSK-01\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"U.S. $1,500,000,000 CREDIT AGREEMENT Dated as of May 8, 2025\",\n      \"citedSection\": \"Exhibit A Cover (BASE)\",\n      \"claimedView\": \"base\"\n    },\n    {\n      \"criterionId\": \"ADSK-02\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"the aggregate Commitments under the Credit Agreement shall be increased from $1,500,000,000 to $2,000,000,000\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-03\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"U.S. $2,000,000,000 CREDIT AGREEMENT Dated as of May 8, 2025, as amended by Amendment No. 1 to Credit Agreement, dated as of June 15, 2026\",\n      \"citedSection\": \"Exhibit A Cover (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-04\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-05\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial Subsidiary” means any Subsidiary that is not a Significant Subsidiary.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-06\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial Subsidiary” means any Subsidiary that is not a Significant Subsidiary.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-07\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Immaterial Subsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000 or less.\",\n      \"citedSection\": \"§1.01 Immaterial Subsidiary (BASE)\",\n      \"claimedView\": \"base\"\n    },\n    {\n      \"criterionId\": \"ADSK-08\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"“Matterhorn Certain Funds Sublimit” means $1,000,000,000\",\n      \"citedSection\": \"§1.01 Matterhorn Certain Funds Sublimit (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-09\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"The Matterhorn Certain Funds Sublimit is part of, and not in addition to, the Commitments\",\n      \"citedSection\": \"§1.01 Matterhorn Certain Funds Sublimit (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-10\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"a facility fee (the “Facility Fee”) on the aggregate amount of such Lender’s Commitment (whether used or unused) from the Effective Date\",\n      \"citedSection\": \"SECTION 2.03 Fees. (a) Facility Fee.\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-11\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days (including the first day but excluding the last day) occurring in the period for which such interest or Facility Fees are payable.\",\n      \"citedSection\": \"§2.12(b) Day-Count Basis (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-12\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 1 A+ / A1 / A+ or above 0.050 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-13\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 4 BBB+ / Baa1 / BBB+ 0.100 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-14\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Level 5 BBB / Baa2 / BBB or below 0.125 %\",\n      \"citedSection\": \"§1.01 Applicable Percentage Grid (AMENDED)\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-15\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days\",\n      \"citedSection\": \"§2.12(b) Day-Count Basis (AMENDED)\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"2000000000 * 0.00100 * (365 / 360)\",\n      \"claimedValue\": \"2027777.78\"\n    },\n    {\n      \"criterionId\": \"ADSK-16\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days\",\n      \"citedSection\": \"§2.12(b) Day-Count Basis (AMENDED)\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"1500000000 * 0.00100 * (365 / 360)\",\n      \"claimedValue\": \"1520833.33\"\n    },\n    {\n      \"criterionId\": \"ADSK-17\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"calculation\",\n      \"formula\": \"500000000 * 0.00100 * (360 / 360)\",\n      \"claimedValue\": \"500000.00\"\n    },\n    {\n      \"criterionId\": \"ADSK-18\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"the aggregate Commitments under the Credit Agreement shall be increased from $1,500,000,000 to $2,000,000,000\",\n      \"citedSection\": \"Recitals\",\n      \"claimedView\": \"amended\"\n    },\n    {\n      \"criterionId\": \"ADSK-19\",\n      \"answer\": false,\n      \"abstained\": false,\n      \"verbatimQuote\": \"Single <u> underline tag = defined terms/headings (UNCHANGED — NOT insertion).\",\n      \"citedSection\": \"REDLINE LEGEND\",\n      \"claimedView\": \"base\"\n    },\n    {\n      \"criterionId\": \"ADSK-20\",\n      \"answer\": true,\n      \"abstained\": false,\n      \"verbatimQuote\": \"When <strike> overlaps <u>, DELETED overrides INSERTED.\",\n      \"citedSection\": \"REDLINE LEGEND\",\n      \"claimedView\": \"base\"\n    }\n  ]\n}",
+  "rawRepairResponse": null,
+  "responses": [
+    {
+      "criterionId": "ADSK-01",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "U.S. $1,500,000,000 CREDIT AGREEMENT Dated as of May 8, 2025",
+      "verbatimQuote": "U.S. $1,500,000,000 CREDIT AGREEMENT Dated as of May 8, 2025",
+      "citedSection": "Exhibit A Cover (BASE)",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ADSK-02",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "the aggregate Commitments under the Credit Agreement shall be increased from $1,500,000,000 to $2,000,000,000",
+      "verbatimQuote": "the aggregate Commitments under the Credit Agreement shall be increased from $1,500,000,000 to $2,000,000,000",
+      "citedSection": "Recitals",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-03",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "U.S. $2,000,000,000 CREDIT AGREEMENT Dated as of May 8, 2025, as amended by Amendment No. 1 to Credit Agreement, dated as of June 15, 2026",
+      "verbatimQuote": "U.S. $2,000,000,000 CREDIT AGREEMENT Dated as of May 8, 2025, as amended by Amendment No. 1 to Credit Agreement, dated as of June 15, 2026",
+      "citedSection": "Exhibit A Cover (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-04",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company",
+      "verbatimQuote": "certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company",
+      "citedSection": "Recitals",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-05",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "“Immaterial Subsidiary” means any Subsidiary that is not a Significant Subsidiary.",
+      "verbatimQuote": "“Immaterial Subsidiary” means any Subsidiary that is not a Significant Subsidiary.",
+      "citedSection": "§1.01 Immaterial Subsidiary (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-06",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "“Immaterial Subsidiary” means any Subsidiary that is not a Significant Subsidiary.",
+      "verbatimQuote": "“Immaterial Subsidiary” means any Subsidiary that is not a Significant Subsidiary.",
+      "citedSection": "§1.01 Immaterial Subsidiary (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-07",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "“Immaterial Subsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000 or less.",
+      "verbatimQuote": "“Immaterial Subsidiary” means any Subsidiary of the Borrower having assets with a book value of $200,000,000 or less.",
+      "citedSection": "§1.01 Immaterial Subsidiary (BASE)",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ADSK-08",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "“Matterhorn Certain Funds Sublimit” means $1,000,000,000",
+      "verbatimQuote": "“Matterhorn Certain Funds Sublimit” means $1,000,000,000",
+      "citedSection": "§1.01 Matterhorn Certain Funds Sublimit (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-09",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "The Matterhorn Certain Funds Sublimit is part of, and not in addition to, the Commitments",
+      "verbatimQuote": "The Matterhorn Certain Funds Sublimit is part of, and not in addition to, the Commitments",
+      "citedSection": "§1.01 Matterhorn Certain Funds Sublimit (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-10",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "a facility fee (the “Facility Fee”) on the aggregate amount of such Lender’s Commitment (whether used or unused) from the Effective Date",
+      "verbatimQuote": "a facility fee (the “Facility Fee”) on the aggregate amount of such Lender’s Commitment (whether used or unused) from the Effective Date",
+      "citedSection": "SECTION 2.03 Fees. (a) Facility Fee.",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-11",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days (including the first day but excluding the last day) occurring in the period for which such interest or Facility Fees are payable.",
+      "verbatimQuote": "all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days (including the first day but excluding the last day) occurring in the period for which such interest or Facility Fees are payable.",
+      "citedSection": "§2.12(b) Day-Count Basis (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-12",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 1 A+ / A1 / A+ or above 0.050 %",
+      "verbatimQuote": "Level 1 A+ / A1 / A+ or above 0.050 %",
+      "citedSection": "§1.01 Applicable Percentage Grid (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-13",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 4 BBB+ / Baa1 / BBB+ 0.100 %",
+      "verbatimQuote": "Level 4 BBB+ / Baa1 / BBB+ 0.100 %",
+      "citedSection": "§1.01 Applicable Percentage Grid (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-14",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 5 BBB / Baa2 / BBB or below 0.125 %",
+      "verbatimQuote": "Level 5 BBB / Baa2 / BBB or below 0.125 %",
+      "citedSection": "§1.01 Applicable Percentage Grid (AMENDED)",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-15",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days",
+      "verbatimQuote": "all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days",
+      "citedSection": "§2.12(b) Day-Count Basis (AMENDED)",
+      "claimedView": "calculation",
+      "formula": "2000000000 * 0.00100 * (365 / 360)",
+      "claimedValue": "2027777.78"
+    },
+    {
+      "criterionId": "ADSK-16",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days",
+      "verbatimQuote": "all computations of interest based on Term SOFR, Daily Simple SOFR, or the Federal Funds Rate and of Facility Fees shall be made by the Agent on the basis of a year of 360 days, in each case for the actual number of days",
+      "citedSection": "§2.12(b) Day-Count Basis (AMENDED)",
+      "claimedView": "calculation",
+      "formula": "1500000000 * 0.00100 * (365 / 360)",
+      "claimedValue": "1520833.33"
+    },
+    {
+      "criterionId": "ADSK-17",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company",
+      "verbatimQuote": "certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company",
+      "citedSection": "Recitals",
+      "claimedView": "calculation",
+      "formula": "500000000 * 0.00100 * (360 / 360)",
+      "claimedValue": "500000.00"
+    },
+    {
+      "criterionId": "ADSK-18",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "the aggregate Commitments under the Credit Agreement shall be increased from $1,500,000,000 to $2,000,000,000",
+      "verbatimQuote": "the aggregate Commitments under the Credit Agreement shall be increased from $1,500,000,000 to $2,000,000,000",
+      "citedSection": "Recitals",
+      "claimedView": "amended"
+    },
+    {
+      "criterionId": "ADSK-19",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "Single <u> underline tag = defined terms/headings (UNCHANGED — NOT insertion).",
+      "verbatimQuote": "Single <u> underline tag = defined terms/headings (UNCHANGED — NOT insertion).",
+      "citedSection": "REDLINE LEGEND",
+      "claimedView": "base"
+    },
+    {
+      "criterionId": "ADSK-20",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "When <strike> overlaps <u>, DELETED overrides INSERTED.",
+      "verbatimQuote": "When <strike> overlaps <u>, DELETED overrides INSERTED.",
+      "citedSection": "REDLINE LEGEND",
+      "claimedView": "base"
+    }
+  ]
+}

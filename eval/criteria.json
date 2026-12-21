@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "caseStudyDisclaimer": "2-deal case study across ITT Inc. and Autodesk, Inc. — NOT a general legal benchmark.",
+  "status": "DRAFT_AWAITING_BLIND_PEER_COMPLETION",
+  "lockedBeforeAnyLlmCall": true,
+  "totalSlots": 60,
+  "selfAuthoredCount": 40,
+  "blindPeerSlotsCount": 20,
+  "sourceDocuments": {
+    "itt_base": {
+      "path": "filings/itt/base_20260218.htm",
+      "edgarIndex": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000018/0000216228-26-000018-index.html"
+    },
+    "itt_amendment1": {
+      "path": "filings/itt/amendment1_20261203.htm",
+      "edgarIndex": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000085/0000216228-26-000085-index.html"
+    },
+    "autodesk_base_clean": {
+      "path": "filings/autodesk/base_clean_20250508.htm",
+      "edgarIndex": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000063/0000769397-25-000063-index.html"
+    },
+    "autodesk_amendment1": {
+      "path": "filings/autodesk/amendment1_redline_20260615.htm",
+      "edgarUrl": "https://www.sec.gov/Archives/edgar/data/769397/000121390026068533/ea029470901ex10-1.htm"
+    }
+  },
+  "criteria": [
+    { "id": "ITT-01", "deal": "itt", "author": "self", "category": "amount", "sectionRef": "itt_base §1.01 (\"Term Commitment\")", "question": "Do the initial Closing Date Term Commitments on Feb 18, 2026 equal $2,875,000,000?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-02", "deal": "itt", "author": "self", "category": "amount", "sectionRef": "itt_base §1.01 (\"Specified Acquisition Term Commitment\")", "question": "Do Specified Acquisition Term Commitments on Feb 18, 2026 equal $2,375,000,000?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-03", "deal": "itt", "author": "self", "category": "amount", "sectionRef": "itt_base §1.01 (\"Target Note Redemption Commitment\")", "question": "Do Target Note Redemption Commitments on Feb 18, 2026 equal $500,000,000?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-04", "deal": "itt", "author": "self", "category": "date", "sectionRef": "itt_base §1.01 (\"Maturity Date\")", "question": "Does the Feb 18, 2026 base agreement literally state the calendar date 'March 2, 2028' in its Maturity Date definition?", "expectedAnswer": false, "material": true },
+    { "id": "ITT-05", "deal": "itt", "author": "self", "category": "rule", "sectionRef": "itt_base §1.01 (\"Maturity Date\")", "question": "Is the base Maturity Date defined as the date occurring two years after the Specified Acquisition Consummation Date?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-06", "deal": "itt", "author": "self", "category": "date", "sectionRef": "itt_amendment1 Cover", "question": "Is Amendment No. 1 dated as of December 3, 2026?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-07", "deal": "itt", "author": "self", "category": "amount", "sectionRef": "itt_amendment1 Ex. A, Schedule 2.01", "question": "Do Extended Term Loans total $2,570,000,000.00 as of the Amendment No. 1 Effective Date?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-08", "deal": "itt", "author": "self", "category": "amount", "sectionRef": "itt_amendment1 Ex. A, Schedule 2.01", "question": "Do Non-Extended Term Loans total $220,000,000.00 as of the Amendment No. 1 Effective Date?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-09", "deal": "itt", "author": "self", "category": "amount", "sectionRef": "itt_amendment1 Ex. A, Schedule 2.01", "question": "Is BNP Paribas the sole holder of the $220,000,000.00 Non-Extended Term Loans?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-10", "deal": "itt", "author": "self", "category": "calculation", "sectionRef": "itt_amendment1 Ex. A, Schedule 2.01", "question": "Does the sum of Extended ($2,570,000,000) and Non-Extended ($220,000,000) Term Loans equal $2,790,000,000?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-11", "deal": "itt", "author": "self", "category": "date", "sectionRef": "itt_amendment1 Ex. A, §1.01 (\"Non-Extended Maturity Date\")", "question": "Is the Non-Extended Maturity Date March 2, 2028?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-12", "deal": "itt", "author": "self", "category": "date", "sectionRef": "itt_amendment1 Ex. A, §1.01 (\"Extended Maturity Date\")", "question": "Is the Extended Maturity Date July 30, 2030?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-13", "deal": "itt", "author": "self", "category": "calculation", "sectionRef": "itt_amendment1 Ex. A, §1.01 (Maturity Dates)", "question": "Are there exactly 880 calendar days between March 2, 2028 and July 30, 2030?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-14", "deal": "itt", "author": "self", "category": "date", "sectionRef": "itt_amendment1 Ex. A, §2.01(d)", "question": "Is the Maturity Extension Election Deadline prior to 2:00 p.m. on January 8, 2027?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-15", "deal": "itt", "author": "self", "category": "rule", "sectionRef": "itt_amendment1 Ex. A, §2.01(d)", "question": "Can a Non-Extended Term Loan Lender unilaterally extend its loans without written acceptance by the Borrower Representative?", "expectedAnswer": false, "material": true },
+    { "id": "ITT-16", "deal": "itt", "author": "self", "category": "rule", "sectionRef": "itt_amendment1 Ex. A, §2.01(d)", "question": "Does Amendment No. 1 make Extended Term Loans and Non-Extended Term Loans separate Classes of Loans?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-17", "deal": "itt", "author": "self", "category": "rule", "sectionRef": "itt_amendment1 Ex. A, §2.05(a)", "question": "Does Section 2.05(a) require voluntary prepayments to be applied ratably between Extended and Non-Extended Classes?", "expectedAnswer": false, "material": true },
+    { "id": "ITT-18", "deal": "itt", "author": "self", "category": "rule", "sectionRef": "itt_amendment1 Ex. A, §2.05(a)", "question": "If the Borrower fails to specify the Class to be prepaid, is the prepayment applied ratably to both Classes?", "expectedAnswer": true, "material": false },
+    { "id": "ITT-19", "deal": "itt", "author": "self", "category": "calculation", "sectionRef": "itt_amendment1 Ex. A, §2.01(d) & §2.05(a)", "question": "If $100,000,000 elects to extend and the Borrower directs $120,000,000 of voluntary prepayment to Non-Extended Term Loans, is the remaining March 2, 2028 maturity wall $0?", "expectedAnswer": true, "material": true },
+    { "id": "ITT-20", "deal": "itt", "author": "self", "category": "provenance", "sectionRef": "itt_amendment1 HTML structure", "question": "Does ITT Amendment No. 1 Exhibit 10.1 embed scanned JPG page images with white-font OCR overlay text?", "expectedAnswer": true, "material": false },
+
+    { "id": "ADSK-01", "deal": "autodesk", "author": "self", "category": "amount", "sectionRef": "autodesk_base_clean Cover", "question": "Was the May 8, 2025 base aggregate Commitment $1,500,000,000?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-02", "deal": "autodesk", "author": "self", "category": "amount", "sectionRef": "autodesk_amendment1 Exhibit A Cover", "question": "Is the amended aggregate Commitment $2,000,000,000 in the June 15, 2026 redline?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-03", "deal": "autodesk", "author": "self", "category": "redline_integrity", "sectionRef": "autodesk_amendment1 Exhibit A Cover", "question": "In the active amended agreement, is the aggregate Commitment still $1,500,000,000?", "expectedAnswer": false, "material": true },
+    { "id": "ADSK-04", "deal": "autodesk", "author": "self", "category": "amount", "sectionRef": "autodesk_amendment1 Recitals", "question": "Do Existing Lenders provide $500,000,000 in new Commitments on the Amendment Effective Date?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-05", "deal": "autodesk", "author": "self", "category": "rule", "sectionRef": "autodesk_amendment1 §1.01 (\"Immaterial Subsidiary\")", "question": "In the amended June 15, 2026 agreement, is an Immaterial Subsidiary defined by a '$200,000,000 or less' asset book value threshold?", "expectedAnswer": false, "material": true },
+    { "id": "ADSK-06", "deal": "autodesk", "author": "self", "category": "rule", "sectionRef": "autodesk_amendment1 §1.01 (\"Immaterial Subsidiary\")", "question": "In the amended June 15, 2026 agreement, does 'Immaterial Subsidiary' mean any Subsidiary 'that is not a Significant Subsidiary'?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-07", "deal": "autodesk", "author": "self", "category": "redline_integrity", "sectionRef": "autodesk_base_clean §1.01 (\"Immaterial Subsidiary\")", "question": "Did the May 8, 2025 base agreement define Immaterial Subsidiary using a '$200,000,000 or less' book value test?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-08", "deal": "autodesk", "author": "self", "category": "amount", "sectionRef": "autodesk_amendment1 §1.01 (\"Matterhorn Certain Funds Sublimit\")", "question": "Is the Matterhorn Certain Funds Sublimit $1,000,000,000?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-09", "deal": "autodesk", "author": "self", "category": "rule", "sectionRef": "autodesk_amendment1 §1.01 (\"Matterhorn Certain Funds Sublimit\")", "question": "Is the $1,000,000,000 Matterhorn Certain Funds Sublimit in addition to (increasing total capacity above) the $2,000,000,000 Commitments?", "expectedAnswer": false, "material": true },
+    { "id": "ADSK-10", "deal": "autodesk", "author": "self", "category": "rule", "sectionRef": "autodesk_amendment1 §2.03(a) (\"Facility Fee\")", "question": "Does the Facility Fee accrue on the aggregate amount of each Lender's Commitment whether used or unused?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-11", "deal": "autodesk", "author": "self", "category": "rule", "sectionRef": "autodesk_amendment1 §2.12(b)", "question": "Are Facility Fees computed on the basis of a year of 360 days for the actual number of days elapsed?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-12", "deal": "autodesk", "author": "self", "category": "amount", "sectionRef": "autodesk_amendment1 §1.01 (\"Applicable Percentage\")", "question": "Is the Level 1 (A+ / A1 / A+ or above) Facility Fee rate 0.050%?", "expectedAnswer": true, "material": false },
+    { "id": "ADSK-13", "deal": "autodesk", "author": "self", "category": "amount", "sectionRef": "autodesk_amendment1 §1.01 (\"Applicable Percentage\")", "question": "Is the Level 4 (BBB+ / Baa1 / BBB+) Facility Fee rate 0.100%?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-14", "deal": "autodesk", "author": "self", "category": "amount", "sectionRef": "autodesk_amendment1 §1.01 (\"Applicable Percentage\")", "question": "Is the Level 5 (BBB / Baa2 / BBB or below) Facility Fee rate 0.125%?", "expectedAnswer": true, "material": false },
+    { "id": "ADSK-15", "deal": "autodesk", "author": "self", "category": "calculation", "sectionRef": "autodesk_amendment1 §2.03(a) & §2.12(b)", "question": "At an assumed 0.100% Facility Fee rate over 365 days (actual/360), is the fee on $2,000,000,000 equal to $2,027,777.78?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-16", "deal": "autodesk", "author": "self", "category": "calculation", "sectionRef": "autodesk_amendment1 §2.03(a) & §2.12(b)", "question": "At an assumed 0.100% Facility Fee rate over 365 days (actual/360), is the fee on the base $1,500,000,000 equal to $1,520,833.33?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-17", "deal": "autodesk", "author": "self", "category": "calculation", "sectionRef": "autodesk_amendment1 Recitals & §2.03(a)", "question": "At an assumed 0.100% nominal annual rate (360/360), does the +$500,000,000 commitment lift add $500,000 in annual Facility Fee?", "expectedAnswer": true, "material": true },
+    { "id": "ADSK-18", "deal": "autodesk", "author": "self", "category": "staleness", "sectionRef": "autodesk_amendment1 §2.03(a)", "question": "After Amendment No. 1 takes effect, does the prior $1,520,833.33 fee calculated on $1.5B remain current (non-stale)?", "expectedAnswer": false, "material": true },
+    { "id": "ADSK-19", "deal": "autodesk", "author": "self", "category": "redline_integrity", "sectionRef": "autodesk_amendment1 Exhibit A Redline Legend", "question": "Does a single <u> underline tag in Autodesk's Exhibit A indicate newly inserted text?", "expectedAnswer": false, "material": true },
+    { "id": "ADSK-20", "deal": "autodesk", "author": "self", "category": "provenance", "sectionRef": "autodesk_amendment1 Exhibit A Redline (\"Increase Leverage Notice\")", "question": "When <strike> overlaps with <u> on 'Increase Leverage Notice', is that phrase deleted rather than active?", "expectedAnswer": true, "material": false },
+
+    { "id": "PEER-ITT-01", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-02", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-03", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-04", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-05", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-06", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-07", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-08", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-09", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ITT-10", "deal": "itt", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+
+    { "id": "PEER-ADSK-01", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-02", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-03", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-04", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-05", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-06", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-07", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-08", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-09", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" },
+    { "id": "PEER-ADSK-10", "deal": "autodesk", "author": "blind_peer", "category": "", "section_or_page_cite": "", "question": "", "expectedAnswer": null, "material": true, "status": "PENDING_PEER" }
+  ]
+}

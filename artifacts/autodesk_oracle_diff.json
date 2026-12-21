@@ -1,0 +1,488 @@
+{
+  "generatedAtUtc": "2026-12-21T16:43:57.290Z",
+  "oracleKind": "CLEAN_BASE_RECONSTRUCTION_DIFF",
+  "cleanBaseFiling": {
+    "path": "filings/autodesk/base_clean_20250508.htm",
+    "edgarIndexUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000063/0000769397-25-000063-index.html",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000063/autodesk-revolvingcreditag.htm",
+    "sha256": "bcedebb7bf85aa278bdc7f0b1e7fa70d8e80b0e1623f0bd4dd9bac49629d5cfc",
+    "byteLength": 831669
+  },
+  "redlineFiling": {
+    "path": "filings/autodesk/amendment1_redline_20260615.htm",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/769397/000121390026068533/ea029470901ex10-1.htm",
+    "sha256": "bff7a20be000df0cecea9c58a7d5f5af3272008f63782b49e2ac0637ec9d6584",
+    "byteLength": 698414
+  },
+  "legendId": "autodesk-amendment1-redline-v1",
+  "scope": "Credit Agreement body from cover ('CREDIT AGREEMENT') through end of Section 8.17 Waiver of Jury Trial (excludes Amendment No. 1 recitals, Exhibit B commitment table, and May 2025 schedules/exhibits).",
+  "tokenMatchPct": 98.8755,
+  "redlineBasePrecisionPct": 98.1303,
+  "totalBaseTokens": 41085,
+  "redlineBaseTokenCount": 41397,
+  "matchedTokens": 40623,
+  "totalResidualHunks": 391,
+  "residualCountsByCategory": {
+    "TEXT_CONTENT_RESIDUAL": 183,
+    "PAGE_OR_TOC_NUMBER": 69,
+    "WHITESPACE_BOUNDARY": 139
+  },
+  "sectionChecks": [
+    {
+      "name": "Cover Base Commitment ($1.5B)",
+      "inCleanBase": true,
+      "inRedlineBase": true,
+      "absentInAmendedView": true,
+      "passed": true
+    },
+    {
+      "name": "Immaterial Subsidiary (May 2025 Definition)",
+      "inCleanBase": true,
+      "inRedlineBase": true,
+      "absentInAmendedView": true,
+      "passed": true
+    },
+    {
+      "name": "Section 2.03(a) Facility Fee",
+      "inCleanBase": true,
+      "inRedlineBase": true,
+      "passed": true
+    },
+    {
+      "name": "Section 2.12(b) Actual/360 Basis",
+      "inCleanBase": true,
+      "inRedlineBase": true,
+      "passed": true
+    },
+    {
+      "name": "Applicable Percentage Rating Grid (Level 1-5)",
+      "inCleanBase": true,
+      "inRedlineBase": true,
+      "passed": true
+    },
+    {
+      "name": "Matterhorn Certain Funds Absent in May 2025 Base",
+      "inCleanBase": false,
+      "inRedlineBase": false,
+      "passed": true
+    },
+    {
+      "name": "Section 8.17 Waiver of Jury Trial",
+      "inCleanBase": true,
+      "inRedlineBase": true,
+      "passed": true
+    }
+  ],
+  "inlineBlueAudit": {
+    "bareBlueNonWhitespaceCount": 8,
+    "bareBlueWhitespaceOnlyCount": 3,
+    "redundantSameCharStrikeReplaceCount": 7,
+    "genuineNewInsertionCount": 1,
+    "unexplainedPresentInCleanBaseCount": 0,
+    "note": "Removing inline-blue from AUTODESK_LEGEND would fuse 7 redundant strike/reinsert ')' pairs (e.g. 5.01(i))(iii)) and 1 genuine replacement 'i' (2.07(ei)). Keeping inline-blue reconstructs both clean views accurately.",
+    "entries": [
+      {
+        "text": ")",
+        "htmlEvidence": "font[color: blue]",
+        "precedingDeletedText": ")",
+        "contextInRaw": "(Aa), (ii)a)(Ba) and (ii))(D) below) shall not be r",
+        "contextInAmended": "n 2.13(a), (a)(a) and (ii)(D) below) shall not be r",
+        "contextInBase": ", (a)(a) and (ii",
+        "foundInCleanBaseContext": false,
+        "verdict": "REDUNDANT_STRIKE_REPLACE_SAME_CHAR_BOTH_VIEWS_MATCH"
+      },
+      {
+        "text": ")",
+        "htmlEvidence": "font[color: blue]",
+        "precedingDeletedText": ")",
+        "contextInRaw": "forth in subsections (e))(ii) and (f)(i) thereof)",
+        "contextInAmended": "t forth in subsections (e)(ii) and (f) thereof) are",
+        "contextInBase": "n subsections (e",
+        "foundInCleanBaseContext": false,
+        "verdict": "REDUNDANT_STRIKE_REPLACE_SAME_CHAR_BOTH_VIEWS_MATCH"
+      },
+      {
+        "text": ")",
+        "htmlEvidence": "font[color: blue]",
+        "precedingDeletedText": ")",
+        "contextInRaw": "he Borrower), 5.015.01(i))(iii), 5.02 or 5.03, or (",
+        "contextInAmended": "of the Borrower), 5.01(i)(iii), 5.02 or 5.03, or (",
+        "contextInBase": "orrower), 5.01(i",
+        "foundInCleanBaseContext": true,
+        "verdict": "REDUNDANT_STRIKE_REPLACE_SAME_CHAR_BOTH_VIEWS_MATCH"
+      },
+      {
+        "text": "i",
+        "htmlEvidence": "font[color: blue]",
+        "precedingDeletedText": "e",
+        "contextInRaw": "ion 2.07(d) or 2.072.07(ei), 2.09 or 2.11, accelera",
+        "contextInAmended": "Section 2.07(d) or 2.07(i), 2.09 or 2.11, accelera",
+        "contextInBase": "2.07(d) or 2.07(",
+        "foundInCleanBaseContext": false,
+        "verdict": "GENUINE_NEW_INSERTION_ABSENT_IN_CLEAN_BASE"
+      },
+      {
+        "text": ")",
+        "htmlEvidence": "font[color: blue]",
+        "precedingDeletedText": ")",
+        "contextInRaw": "escribed in paragraph (b))(i))(A) of this Section,",
+        "contextInAmended": "described in paragraph (b)(i)(A) of this Section, t",
+        "contextInBase": "in paragraph (b",
+        "foundInCleanBaseContext": true,
+        "verdict": "REDUNDANT_STRIKE_REPLACE_SAME_CHAR_BOTH_VIEWS_MATCH"
+      },
+      {
+        "text": ")",
+        "htmlEvidence": "font[color: blue]",
+        "precedingDeletedText": ")",
+        "contextInRaw": "ibed in paragraph (b))(i))(A) of this Section, the",
+        "contextInAmended": "cribed in paragraph (b)(i)(A) of this Section, the",
+        "contextInBase": "paragraph (b)(i",
+        "foundInCleanBaseContext": true,
+        "verdict": "REDUNDANT_STRIKE_REPLACE_SAME_CHAR_BOTH_VIEWS_MATCH"
+      },
+      {
+        "text": ")",
+        "htmlEvidence": "font[color: blue]",
+        "precedingDeletedText": ")",
+        "contextInRaw": "required by paragraph (b))(i))(B) of this Section a",
+        "contextInAmended": "required by paragraph (b)(i)(B) of this Section an",
+        "contextInBase": "by paragraph (b",
+        "foundInCleanBaseContext": true,
+        "verdict": "REDUNDANT_STRIKE_REPLACE_SAME_CHAR_BOTH_VIEWS_MATCH"
+      },
+      {
+        "text": ")",
+        "htmlEvidence": "font[color: blue]",
+        "precedingDeletedText": ")",
+        "contextInRaw": "ired by paragraph (b))(i))(B) of this Section and,",
+        "contextInAmended": "quired by paragraph (b)(i)(B) of this Section and,",
+        "contextInBase": "paragraph (b)(i",
+        "foundInCleanBaseContext": true,
+        "verdict": "REDUNDANT_STRIKE_REPLACE_SAME_CHAR_BOTH_VIEWS_MATCH"
+      }
+    ]
+  },
+  "residualSamples": [
+    {
+      "index": 0,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "i",
+      "redlineBaseSlice": "",
+      "contextBefore": "NATIONAL ASSOCIATION as Syndication Agents",
+      "contextAfter": "TABLE OF CONTENTS Page SECTION"
+    },
+    {
+      "index": 1,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "",
+      "redlineBaseSlice": "ARTICLE I DEFINITIONS AND ACCOUNTING TERMS 1",
+      "contextBefore": "i TABLE OF CONTENTS Page",
+      "contextAfter": "SECTION 1.01 Certain Defined Terms"
+    },
+    {
+      "index": 2,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "ii",
+      "redlineBaseSlice": "",
+      "contextBefore": "66 Schedule I - Commitments",
+      "contextAfter": "Exhibits Exhibit A - Form"
+    },
+    {
+      "index": 3,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "iii",
+      "redlineBaseSlice": "ii",
+      "contextBefore": "Form of Tax Compliance Certificates",
+      "contextAfter": "CREDIT AGREEMENT Dated as of"
+    },
+    {
+      "index": 4,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "Article",
+      "redlineBaseSlice": "ARTICLE",
+      "contextBefore": "hereinafter defined), agree as follows:",
+      "contextAfter": "I DEFINITIONS AND ACCOUNTING TERMS"
+    },
+    {
+      "index": 5,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "Section 1.01Certain",
+      "redlineBaseSlice": "SECTION 1.01 Certain",
+      "contextBefore": "I DEFINITIONS AND ACCOUNTING TERMS",
+      "contextAfter": "Defined Terms. As used in"
+    },
+    {
+      "index": 6,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "1",
+      "contextBefore": "be a \"Type\" of Advance).",
+      "contextAfter": "\"Affected Financial Institution\" means (a)"
+    },
+    {
+      "index": 7,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.575% 0.000%",
+      "redlineBaseSlice": "0.575 % 0.000 %",
+      "contextBefore": "A1 / A+ or above",
+      "contextAfter": "Level 2 A / A2"
+    },
+    {
+      "index": 8,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.685% 0.000%",
+      "redlineBaseSlice": "0.685 % 0.000 %",
+      "contextBefore": "A / A2 / A",
+      "contextAfter": "Level 3 A- / A3"
+    },
+    {
+      "index": 9,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.800% 0.000%",
+      "redlineBaseSlice": "0.800 % 0.000 %",
+      "contextBefore": "A- / A3 / A-",
+      "contextAfter": "Level 4 BBB+ / Baa1"
+    },
+    {
+      "index": 10,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.900% 0.000%",
+      "redlineBaseSlice": "0.900 % 0.000 %",
+      "contextBefore": "BBB+ / Baa1 / BBB+",
+      "contextAfter": "Level 5 BBB / Baa2"
+    },
+    {
+      "index": 11,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "1.000% 0.000%",
+      "redlineBaseSlice": "1.000 % 0.000 % 2",
+      "contextBefore": "Baa2 / BBB or below",
+      "contextAfter": "\"Applicable Percentage\" means, as of"
+    },
+    {
+      "index": 12,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "Public Debt Rating",
+      "redlineBaseSlice": "",
+      "contextBefore": "date as set forth below:",
+      "contextAfter": "S&P/Moody's/Fitch Applicable Percentage Level 1"
+    },
+    {
+      "index": 13,
+      "category": "TEXT_CONTENT_RESIDUAL",
+      "baseSlice": "Applicable",
+      "redlineBaseSlice": "",
+      "contextBefore": "below: Public Debt Rating S&P/Moody's/Fitch",
+      "contextAfter": "Percentage Level 1 A+ /"
+    },
+    {
+      "index": 14,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.050%",
+      "redlineBaseSlice": "0.050 %",
+      "contextBefore": "A1 / A+ or above",
+      "contextAfter": "Level 2 A / A2"
+    },
+    {
+      "index": 15,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.065%",
+      "redlineBaseSlice": "0.065 %",
+      "contextBefore": "A / A2 / A",
+      "contextAfter": "Level 3 A- / A3"
+    },
+    {
+      "index": 16,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.075%",
+      "redlineBaseSlice": "0.075 %",
+      "contextBefore": "A- / A3 / A-",
+      "contextAfter": "Level 4 BBB+ / Baa1"
+    },
+    {
+      "index": 17,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.100%",
+      "redlineBaseSlice": "0.100 %",
+      "contextBefore": "BBB+ / Baa1 / BBB+",
+      "contextAfter": "Level 5 BBB / Baa2"
+    },
+    {
+      "index": 18,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "0.125%",
+      "redlineBaseSlice": "0.125 %",
+      "contextBefore": "Baa2 / BBB or below",
+      "contextAfter": "\"Approved Fund\" means any Fund"
+    },
+    {
+      "index": 19,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "Association.",
+      "redlineBaseSlice": "Association .",
+      "contextBefore": "Inc. and U.S. Bank National",
+      "contextAfter": "\"Assignment and Assumption\" means an"
+    },
+    {
+      "index": 20,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "2",
+      "redlineBaseSlice": "",
+      "contextBefore": "meaning specified in Section 2.17(c)(ii).",
+      "contextAfter": "\"Available Tenor\" means, as of"
+    },
+    {
+      "index": 21,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "3",
+      "contextBefore": "administration or other insolvency proceedings).",
+      "contextAfter": "\"Base Rate\" means a fluctuating"
+    },
+    {
+      "index": 22,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "Rate;",
+      "redlineBaseSlice": "Rate ;",
+      "contextBefore": "initially, the Term SOFR Reference",
+      "contextAfter": "provided that if a Benchmark"
+    },
+    {
+      "index": 23,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "3",
+      "redlineBaseSlice": "",
+      "contextBefore": "the applicable Benchmark Replacement Date:",
+      "contextAfter": "(1) Daily Simple SOFR; and"
+    },
+    {
+      "index": 24,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "4",
+      "contextBefore": "credit facilities at such time.",
+      "contextAfter": "\"Benchmark Replacement Date\" means the"
+    },
+    {
+      "index": 25,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "4",
+      "redlineBaseSlice": "",
+      "contextBefore": "used in the calculation thereof).",
+      "contextAfter": "\"Benchmark Transition Event\" means the"
+    },
+    {
+      "index": 26,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "5",
+      "contextBefore": "date will not be, representative.",
+      "contextAfter": "For the avoidance of doubt,"
+    },
+    {
+      "index": 27,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "5",
+      "redlineBaseSlice": "",
+      "contextBefore": "meaning specified in Section 8.08.",
+      "contextAfter": "\"Borrowing\" means a borrowing consisting"
+    },
+    {
+      "index": 28,
+      "category": "WHITESPACE_BOUNDARY",
+      "baseSlice": "\"Commitment\",",
+      "redlineBaseSlice": "\" Commitment\",",
+      "contextBefore": "I hereto as such Lender's",
+      "contextAfter": "(b) if such Lender has"
+    },
+    {
+      "index": 29,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "6",
+      "contextBefore": "meaning specified in Section 2.17(b).",
+      "contextAfter": "\"Commitment Increase\" has the meaning"
+    },
+    {
+      "index": 30,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "6",
+      "redlineBaseSlice": "",
+      "contextBefore": "sum (without duplication) of (a)",
+      "contextAfter": "interest expense, (b) income tax"
+    },
+    {
+      "index": 31,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "7",
+      "contextBefore": "in accordance with Section 1.03(b).",
+      "contextAfter": "\"Consolidated Tangible Assets\" means, as"
+    },
+    {
+      "index": 32,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "7",
+      "redlineBaseSlice": "",
+      "contextBefore": "the first preceding U.S. Government",
+      "contextAfter": "Securities Business Day for which"
+    },
+    {
+      "index": 33,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "8",
+      "contextBefore": "the payment of such Debt.",
+      "contextAfter": "The amount of Debt of"
+    },
+    {
+      "index": 34,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "8",
+      "redlineBaseSlice": "",
+      "contextBefore": "obligations under this Agreement to",
+      "contextAfter": "make an Advance or make"
+    },
+    {
+      "index": 35,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "9",
+      "contextBefore": "the Borrower and the Lenders.",
+      "contextAfter": "\"EEA Financial Institution\" means (a)"
+    },
+    {
+      "index": 36,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "9",
+      "redlineBaseSlice": "",
+      "contextBefore": "approval not to be unreasonably",
+      "contextAfter": "withheld or delayed; provided, however,"
+    },
+    {
+      "index": 37,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "10",
+      "contextBefore": "promulgated and rulings issued thereunder.",
+      "contextAfter": "\"ERISA Affiliate\" means any Person"
+    },
+    {
+      "index": 38,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "10",
+      "redlineBaseSlice": "",
+      "contextBefore": "insolvency or termination of a",
+      "contextAfter": "Multiemployer Plan within the meaning"
+    },
+    {
+      "index": 39,
+      "category": "PAGE_OR_TOC_NUMBER",
+      "baseSlice": "",
+      "redlineBaseSlice": "11",
+      "contextBefore": "to such published intergovernmental agreements.",
+      "contextAfter": "\"Federal Funds Rate\" means, for"
+    }
+  ]
+}
