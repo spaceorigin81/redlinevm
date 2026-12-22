@@ -4,7 +4,7 @@ import { STUDIO_BUNDLE } from "../data/studio-bundle";
 
 const ENGINE_URL = (
   import.meta.env.VITE_ENGINE_API_URL as string | undefined
-)?.replace(/\/$/, "") || "http://localhost:8000";
+)?.replace(/\/$/, "") || "https://redlinevm-engine.vercel.app";
 
 interface ReconstructResult {
   doc_id: string;
@@ -36,7 +36,7 @@ export function UniversalCompilerView(): ReactElement {
   useEffect(() => {
     let cancelled = false;
     const ctrl = new AbortController();
-    const timer = window.setTimeout(() => ctrl.abort(), 1600);
+    const timer = window.setTimeout(() => ctrl.abort(), 5000);
     fetch(`${ENGINE_URL}/health`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("unhealthy"))))
       .then((data: { status?: string; capabilities?: Record<string, unknown> }) => {

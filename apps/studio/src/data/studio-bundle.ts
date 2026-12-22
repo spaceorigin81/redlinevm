@@ -210,7 +210,7 @@ export interface StudioBundle {
 }
 
 export const STUDIO_BUNDLE: StudioBundle = {
-  "generatedAtUtc": "2026-12-22T05:49:18.470Z",
+  "generatedAtUtc": "2026-12-22T05:59:45.475Z",
   "docs": {
     "itt_base": {
       "docId": "itt_base",

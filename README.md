@@ -80,6 +80,7 @@ Every figure below reproduces offline from committed SEC filings under `filings/
   - **Amendment Blast-Radius Diff:** Structured `OVERRIDDEN`, `INVALIDATED (STALE)`, and `NEW CONSTRAINTS / DEADLINES` table across versions.
   - **Live Redline Sandbox:** Paste raw SEC redline HTML (or click 3 real Autodesk/Viskase presets) to compare **Plain-Text Fetch** (fused strings highlighted), **Reconstructed Base**, and **Active Amended** with byte offsets and SHA-256 hashes.
   - **Oracle & Ablation:** Displays the verified `98.88%` Autodesk oracle, Viskase stress test, `gemini-3.8-flash` hook proof, and live `gemini-3.5-flash-lite` 2×2 matrix.
+  - **Live Python Engine API (Vercel Hobby):** https://redlinevm-engine.vercel.app (`/health`, `/reconstruct`, `/blast-radius`, `/prove`, `/contradictions`, `/blackboard/tombstone`).
 - **Offline CLI (`scripts/cli.ts`):**
   ```bash
   npx tsx scripts/cli.ts parse filings/autodesk/amendment1_redline_20260615.htm
