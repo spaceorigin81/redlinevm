@@ -110,3 +110,20 @@ def test_fastapi_endpoints() -> None:
     c = client.post("/contradictions")
     assert c.status_code == 200
     assert c.json()["status"] == "SAT"
+
+
+def test_cors_allows_nested_workers_and_pages_subdomains() -> None:
+    client = TestClient(app)
+    for origin in [
+        "https://redlinevm.spaceorigin81.workers.dev",
+        "https://preview.redlinevm.pages.dev",
+        "https://redlinevm.pages.dev",
+        "http://localhost:5173",
+    ]:
+        res = client.get("/health", headers={"Origin": origin})
+        assert res.status_code == 200
+        assert res.headers.get("access-control-allow-origin") == origin
+
+    blocked = client.get("/health", headers={"Origin": "https://evil.example.com"})
+    assert blocked.status_code == 200
+    assert "access-control-allow-origin" not in blocked.headers

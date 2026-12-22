@@ -32,7 +32,7 @@ app.add_middleware(
         "http://127.0.0.1:4173",
         *_extra_origins,
     ],
-    allow_origin_regex=r"^https://([a-z0-9-]+\.)?(pages\.dev|workers\.dev)$",
+    allow_origin_regex=r"^https://([a-z0-9-]+\.)*(pages\.dev|workers\.dev)$",
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
