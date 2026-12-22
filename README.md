@@ -2,7 +2,7 @@
 
 # RedlineVM — Neuro-Symbolic Contract Compiler & Stealth-Risk Engine
 
-Open-source (MIT) dual-stack contract compiler pairing a **browser/Node TypeScript deterministic core** (`SpanGate`, `DecimalVM`, `AmendmentDAG`) with a **Python Formal-Methods & ML Engine** (`PyMuPDF` vector-geometry PDF redlines, native OOXML `.docx` Track Changes, `NetworkX` Stealth Blast-Radius symbol graph, `z3-solver` SMT prover + `Optimize()` counterfactual repairs, Stateful Blackboard Tombstoner, RLVR reward verifier, and local-first MCP server).
+Open-source (MIT) dual-stack contract compiler pairing a **browser/Node TypeScript deterministic core** (`SpanGate`, `DecimalVM`, `AmendmentDAG`) with a **Python Formal-Methods Engine** (`PyMuPDF` vector-geometry PDF redlines, native OOXML `.docx` Track Changes, `NetworkX` Stealth Blast-Radius symbol graph, `z3-solver` SMT prover + `Optimize()` counterfactual repairs, Stateful Blackboard Tombstoner, and local-first MCP server).
 
 ```text
 [ ANY INPUT: Flattened Redline PDF | Word .docx Track Changes | Scanned PDF | SEC .htm ]
@@ -15,7 +15,6 @@ Open-source (MIT) dual-stack contract compiler pairing a **browser/Node TypeScri
   • DecimalVM (Pratt, precision 34)                • NetworkX Symbol Graph + Stealth Risk Score
   • AmendmentDAG Override/Stale Engine             • z3-solver (unsat_core + Optimize MaxSMT)
                                                    • Stateful Blackboard Tombstoner + MCP Server
-                                                   • RLVR Reward Verifier (GRPO harness)
          └────────────────────────────┬────────────────────────────┘
                                       ▼
     [ Web Studio UI (apps/studio) · Offline CLI · FastAPI (Render/Vercel) · FastMCP ]

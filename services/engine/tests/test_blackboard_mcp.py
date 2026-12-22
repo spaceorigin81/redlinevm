@@ -1,4 +1,4 @@
-"""Tests for Pillar 5 Stateful Blackboard Tombstoner, MCP handlers, and FastAPI."""
+"""Tests for Pillar 4 Stateful Blackboard Tombstoner, MCP handlers, and FastAPI."""
 
 from __future__ import annotations
 

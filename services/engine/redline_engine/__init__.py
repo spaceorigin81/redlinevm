@@ -1,4 +1,4 @@
-"""RedlineVM Python Neuro-Symbolic Engine (Pillars 1–5)."""
+"""RedlineVM Python Neuro-Symbolic Engine (Pillars 1–4)."""
 
 from .schema import (
     DocumentView,

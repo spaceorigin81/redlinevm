@@ -1,4 +1,4 @@
-"""Local & cloud FastAPI server exposing Pillars 1, 2, 3, and 5 (slim, zero-torch)."""
+"""Local & cloud FastAPI server exposing Pillars 1–4 (slim, zero-torch)."""
 
 from __future__ import annotations
 

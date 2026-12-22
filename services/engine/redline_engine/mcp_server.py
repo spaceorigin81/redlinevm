@@ -1,4 +1,4 @@
-"""Pillar 5B — Local-First MCP Tool Interface.
+"""Pillar 4B — Local-First MCP Tool Interface.
 
 Exposes RedlineVM's 5 core tools to Claude Desktop, Cursor, or custom enterprise agents:
   1. reconstruct_redline

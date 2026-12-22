@@ -1,4 +1,4 @@
-"""Pillar 5A — Stateful Blackboard Tombstoner.
+"""Pillar 4A — Stateful Blackboard Tombstoner.
 
 Solves persistent legal-agent memory: when an amendment arrives, tombstones ONLY
 invalidated v1 observations and cascades STALE flags down the dependency graph —
