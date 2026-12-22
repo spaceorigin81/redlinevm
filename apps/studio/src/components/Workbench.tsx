@@ -7,6 +7,7 @@ import { decodeBase64Slices, STUDIO_BUNDLE } from "../data/studio-bundle";
 import { BlastRadiusView } from "./BlastRadiusView";
 import { DagCanvas, type DealKey } from "./DagCanvas";
 import { OracleAblationView } from "./OracleAblationView";
+import { ProductTour, TOUR_STEPS } from "./ProductTour";
 import { ReceiptVerifierModal } from "./ReceiptVerifierModal";
 import { RedlineSandboxView } from "./RedlineSandboxView";
 import { SpanInspector } from "./SpanInspector";
@@ -23,6 +24,8 @@ interface WorkbenchProps {
   tab: WorkbenchTab;
   onTabChange: (tab: WorkbenchTab) => void;
   interactive: boolean;
+  fullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 }
 
 function fmtUsd(raw: string | undefined, forceCents = false): string {
@@ -46,6 +49,8 @@ export function Workbench({
   tab,
   onTabChange,
   interactive,
+  fullscreen = false,
+  onToggleFullscreen,
 }: WorkbenchProps): ReactElement {
   const [activeDeal, setActiveDeal] = useState<DealKey>("itt");
   const [activeVersion, setActiveVersion] = useState<1 | 2>(2);
@@ -57,6 +62,58 @@ export function Workbench({
   const [engineStatus, setEngineStatus] = useState<EngineStatus>("waking");
   const [engineCaps, setEngineCaps] = useState<string>("");
   const [verifierOpen, setVerifierOpen] = useState<boolean>(false);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const [tourOpen, setTourOpen] = useState<boolean>(false);
+  const [tourStep, setTourStep] = useState<number>(0);
+  const [tourHintDismissed, setTourHintDismissed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem("rvm_tour_seen") === "1";
+    } catch {
+      return false;
+    }
+  });
+
+  // Exit fullscreen on Escape (when no modal/tour is open)
+  useEffect(() => {
+    if (!fullscreen || !onToggleFullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !verifierOpen && !tourOpen) {
+        onToggleFullscreen();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [fullscreen, onToggleFullscreen, verifierOpen, tourOpen]);
+
+  function startTour(): void {
+    setTourStep(0);
+    setTourOpen(true);
+    setTourHintDismissed(true);
+    onTabChange(TOUR_STEPS[0]!.tab);
+    try {
+      window.localStorage.setItem("rvm_tour_seen", "1");
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
+  function handleTourStep(nextIdx: number): void {
+    setTourStep(nextIdx);
+    const nextTab = TOUR_STEPS[nextIdx]?.tab;
+    if (nextTab) {
+      selectSidebarTab(nextTab);
+    }
+  }
+
+  function closeTour(): void {
+    setTourOpen(false);
+    setTourHintDismissed(true);
+    try {
+      window.localStorage.setItem("rvm_tour_seen", "1");
+    } catch {
+      /* ignore storage errors */
+    }
+  }
 
   // Pre-warm cloud engine immediately on mount (15s timeout + 1 auto-retry).
   useEffect(() => {
@@ -295,59 +352,118 @@ export function Workbench({
     onTabChange(effectiveDeal);
   }
 
-  const navItems: Array<{ id: WorkbenchTab; label: string; sub: string }> = [
-    { id: "itt", label: "ITT Inc. · Dec 2026", sub: "Maturity Wall" },
-    { id: "autodesk", label: "Autodesk · Jun 2026", sub: "Redline HTML" },
-    { id: "blast", label: "Blast-Radius Diff", sub: "Overrides & Stale" },
-    { id: "sandbox", label: "Live Redline Sandbox", sub: "Paste SEC HTML" },
-    { id: "universal", label: "Universal Compiler", sub: "PDF · DOCX · Symbol" },
-    { id: "z3", label: "Z3 Prover & Memory", sub: "SMT · Tombstoner" },
-    { id: "oracle", label: "Oracle & Ablation", sub: "98.88% · 6 Cells" },
+  const navGroups: Array<{
+    heading: string;
+    items: Array<{ id: WorkbenchTab; label: string; sub: string }>;
+  }> = [
+    {
+      heading: "WORKFLOW",
+      items: [
+        { id: "universal", label: "Universal Compiler", sub: "PDF · DOCX · 2-Doc Diff" },
+        { id: "z3", label: "Z3 Prover & Memory", sub: "SMT · Blackboard v0.2.4" },
+        { id: "sandbox", label: "Live Redline Sandbox", sub: "Paste SEC HTML" },
+      ],
+    },
+    {
+      heading: "SEC CASE STUDIES",
+      items: [
+        { id: "autodesk", label: "Autodesk · Jun 2026", sub: "Redline HTML & Fee" },
+        { id: "itt", label: "ITT Inc. · Dec 2026", sub: "$2.79B Maturity Wall" },
+        { id: "blast", label: "Blast-Radius Diff", sub: "Overrides & Stale" },
+      ],
+    },
+    {
+      heading: "EVALUATION",
+      items: [
+        { id: "oracle", label: "Oracle & Ablation", sub: "98.88% · 6 Cells" },
+      ],
+    },
   ];
+
+  const engineDotColor =
+    engineStatus === "online" ? "#4ADE80" : engineStatus === "waking" ? "#FBBF24" : "#A39686";
+  const engineShortText =
+    engineStatus === "online" ? "Cloud Engine Ready" : engineStatus === "waking" ? "Waking Engine…" : "Browser-Local";
 
   return (
     <div
-      className="w-full flex flex-col overflow-hidden"
+      className={
+        fullscreen
+          ? "fixed inset-0 z-50 w-screen h-screen flex flex-col overflow-hidden"
+          : "w-full flex flex-col overflow-hidden"
+      }
       style={{
-        backgroundColor: "#151210",
-        borderRadius: "calc(16 * var(--u))",
-        border: "1px solid rgba(231, 189, 100, 0.16)",
-        boxShadow:
-          "0 40px 120px rgba(0, 0, 0, 0.78), 0 0 80px rgba(231, 189, 100, 0.08)",
+        backgroundColor: "#080604",
+        borderRadius: fullscreen ? "0px" : "16px",
+        border: fullscreen ? "none" : "1px solid rgba(240, 198, 110, 0.2)",
+        boxShadow: fullscreen
+          ? "none"
+          : "0 40px 120px rgba(0, 0, 0, 0.85), 0 0 80px rgba(240, 198, 110, 0.08)",
         pointerEvents: interactive ? "auto" : "none",
-        maxHeight: "min(82vh, 760px)",
+        maxHeight: fullscreen ? "100vh" : "min(86vh, 840px)",
       }}
       data-testid="workbench-card"
     >
-      {/* Top quiet status strip */}
+      {/* Unified 52px IDE Top Bar */}
       <div
-        className="px-4 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0"
+        className="h-[52px] px-4 flex items-center justify-between gap-3 shrink-0 overflow-x-auto rvm-scroll"
         style={{
-          borderBottom: "1px solid rgba(231, 189, 100, 0.14)",
-          backgroundColor: "#110e0b",
+          borderBottom: "1px solid rgba(240, 198, 110, 0.16)",
+          backgroundColor: "#0C0906",
         }}
       >
-        <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono-tabular">
-          <span
-            className="w-1.5 h-1.5 rounded-full"
-            style={{ backgroundColor: "#e7bd64", boxShadow: "0 0 8px #e7bd64" }}
-          />
-          <span className="font-semibold tracking-[0.12em] uppercase" style={{ color: "#f7e6c4" }}>
-            Extraction Recorded · Compiler Live
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen((p) => !p)}
+            aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+            title={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+            className="hidden md:inline-flex items-center justify-center w-7 h-7 rounded-md cursor-pointer transition hover:brightness-125"
+            style={{
+              backgroundColor: "#130F0A",
+              color: "#CBC0B0",
+              border: "1px solid rgba(240,198,110,0.18)",
+            }}
+          >
+            {sidebarOpen ? "⇤" : "⇥"}
+          </button>
+          <span className="font-mono-tabular font-semibold text-[14px] tracking-tight" style={{ color: "#F7F2EA" }}>
+            <span style={{ color: "#F0C66E" }}>///</span> RedlineVM
           </span>
-          <span style={{ color: "rgba(245,244,247,0.42)" }}>
-            Verifies quote provenance &amp; Decimal arithmetic — not legal advice.
+          <span
+            className="hidden sm:inline-flex items-center gap-2 font-mono-tabular text-[12px] px-2.5 py-0.5 rounded-full"
+            style={{
+              backgroundColor: "#130F0A",
+              color: "#F7F2EA",
+              border: "1px solid rgba(240,198,110,0.2)",
+            }}
+          >
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: engineDotColor, boxShadow: `0 0 8px ${engineDotColor}` }} />
+            {engineShortText}
           </span>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono-tabular">
+
+        <div className="flex items-center gap-2 shrink-0 text-[12px] font-mono-tabular">
+          <button
+            type="button"
+            onClick={startTour}
+            className="px-3 py-1 rounded-lg cursor-pointer transition hover:brightness-110 whitespace-nowrap font-sans font-medium"
+            style={{
+              backgroundColor: "rgba(240,198,110,0.12)",
+              color: "#F0C66E",
+              border: "1px solid rgba(240,198,110,0.34)",
+            }}
+          >
+            60s Tour
+          </button>
           <button
             type="button"
             onClick={() => setVerifierOpen(true)}
-            className="px-2.5 py-0.5 cursor-pointer transition hover:brightness-110 whitespace-nowrap"
+            className="px-3 py-1 rounded-lg cursor-pointer transition hover:brightness-110 whitespace-nowrap"
             style={{
-              backgroundColor: "#1c1713",
-              color: "#e7bd64",
-              border: "1px solid rgba(231,189,100,0.28)",
+              backgroundColor: "#130F0A",
+              color: "#F7F2EA",
+              border: "1px solid rgba(240,198,110,0.22)",
             }}
           >
             Verify Receipt
@@ -355,108 +471,129 @@ export function Workbench({
           <button
             type="button"
             onClick={handleExportReceipt}
-            className="px-2.5 py-0.5 cursor-pointer transition hover:brightness-110 whitespace-nowrap"
+            className="hidden sm:inline-flex px-3 py-1 rounded-lg cursor-pointer transition hover:brightness-110 whitespace-nowrap"
             style={{
-              backgroundColor: "rgba(231,189,100,0.12)",
-              color: "#f7e6c4",
-              border: "1px solid rgba(231,189,100,0.34)",
+              backgroundColor: "#130F0A",
+              color: "#F0C66E",
+              border: "1px solid rgba(240,198,110,0.3)",
             }}
             data-testid="export-receipt-btn"
           >
-            Export Audit Receipt (.json)
+            Export Receipt
           </button>
           <span
-            className="px-2 py-0.5"
+            className="hidden lg:inline-flex px-2.5 py-1 rounded-lg"
             style={{
               backgroundColor:
                 report.failedProvenanceIds.length === 0
-                  ? "rgba(231,189,100,0.08)"
-                  : "rgba(239,68,68,0.14)",
-              color: report.failedProvenanceIds.length === 0 ? "#e7bd64" : "#fca5a5",
+                  ? "rgba(74,222,128,0.1)"
+                  : "rgba(255,107,91,0.14)",
+              color: report.failedProvenanceIds.length === 0 ? "#4ADE80" : "#FF6B5B",
               border:
                 report.failedProvenanceIds.length === 0
-                  ? "1px solid rgba(231,189,100,0.24)"
-                  : "1px solid rgba(239,68,68,0.4)",
+                  ? "1px solid rgba(74,222,128,0.3)"
+                  : "1px solid rgba(255,107,91,0.4)",
             }}
           >
             {report.failedProvenanceIds.length === 0
-              ? "0 Prov Failures"
+              ? "33 TS · 18 Py"
               : `${report.failedProvenanceIds.length} Prov Rejected`}
           </span>
-          <span
-            className="px-2 py-0.5"
-            style={{
-              backgroundColor: "#1c1713",
-              color: "rgba(245,244,247,0.7)",
-              border: "1px solid rgba(231,189,100,0.14)",
-            }}
-          >
-            33 TS · 18 Py
-          </span>
+          {onToggleFullscreen && (
+            <button
+              type="button"
+              onClick={onToggleFullscreen}
+              className="px-3 py-1 rounded-lg cursor-pointer font-semibold whitespace-nowrap transition hover:brightness-110"
+              style={
+                fullscreen
+                  ? {
+                      background: "linear-gradient(135deg, #F0C66E 0%, #C8913F 100%)",
+                      color: "#080604",
+                    }
+                  : {
+                      backgroundColor: "#130F0A",
+                      color: "#F7F2EA",
+                      border: "1px solid rgba(240,198,110,0.34)",
+                    }
+              }
+            >
+              {fullscreen ? "Exit Fullscreen" : "Fullscreen ⤢"}
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Body: Sidebar (195u on desktop) + Main Area */}
+      {/* Body: Collapsible 248px Grouped Sidebar + Independent Scroll Main Area */}
       <div className="flex-1 min-h-0 flex flex-col md:flex-row">
         {/* Sidebar */}
         <nav
           aria-label="Workbench sections"
-          className="shrink-0 p-3 flex flex-col justify-between gap-2 md:w-[calc(195*var(--u))] md:min-w-[178px] md:border-b-0 md:border-r"
+          className={`shrink-0 flex flex-col justify-between gap-3 md:border-b-0 md:border-r md:overflow-y-auto rvm-scroll ${sidebarOpen ? "p-3.5 md:w-[248px]" : "md:hidden p-2"}`}
           style={{
-            borderBottom: "1px solid rgba(231, 189, 100, 0.12)",
-            borderRightColor: "rgba(231, 189, 100, 0.12)",
-            backgroundColor: "#120f0c",
+            borderBottom: "1px solid rgba(240, 198, 110, 0.16)",
+            borderRightColor: "rgba(240, 198, 110, 0.16)",
+            backgroundColor: "#0C0906",
           }}
         >
-          <div className="flex md:flex-col gap-1.5 min-w-0 overflow-x-auto md:overflow-x-visible rvm-scroll pb-1 md:pb-0">
-            {navItems.map((item) => {
-              const isActive = tab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => selectSidebarTab(item.id)}
-                  className="text-left px-3 py-2 rounded-lg transition cursor-pointer shrink-0 md:w-full"
-                  style={
-                    isActive
-                      ? {
-                          background: "linear-gradient(135deg, #e7bd64 0%, #a56e36 100%)",
-                          color: "#0e0904",
-                        }
-                      : {
-                          backgroundColor: "transparent",
-                          color: "rgba(245,244,247,0.72)",
-                          border: "1px solid rgba(231,189,100,0.1)",
-                        }
-                  }
+          <div className="flex md:flex-col gap-3 min-w-0 overflow-x-auto md:overflow-x-visible rvm-scroll pb-1 md:pb-0">
+            {navGroups.map((group) => (
+              <div key={group.heading} className="flex md:flex-col gap-1.5 shrink-0 md:shrink">
+                <div
+                  className="hidden md:block font-mono-tabular text-[11.5px] font-semibold uppercase tracking-[0.14em] px-2 pt-1 pb-0.5"
+                  style={{ color: "#A39686" }}
                 >
-                  <div className="text-[11.5px] font-semibold leading-tight whitespace-nowrap">
-                    {item.label}
-                  </div>
-                  <div
-                    className="text-[9.5px] font-mono-tabular mt-0.5 whitespace-nowrap"
-                    style={{
-                      color: isActive ? "rgba(14,9,4,0.72)" : "rgba(245,244,247,0.44)",
-                    }}
-                  >
-                    {item.sub}
-                  </div>
-                </button>
-              );
-            })}
+                  {group.heading}
+                </div>
+                {group.items.map((item) => {
+                  const isActive = tab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => selectSidebarTab(item.id)}
+                      className="text-left px-3.5 py-2.5 rounded-xl transition cursor-pointer shrink-0 md:w-full"
+                      style={
+                        isActive
+                          ? {
+                              background: "linear-gradient(135deg, #F0C66E 0%, #C8913F 100%)",
+                              color: "#080604",
+                            }
+                          : {
+                              backgroundColor: "transparent",
+                              color: "#F7F2EA",
+                              border: "1px solid rgba(240,198,110,0.12)",
+                            }
+                      }
+                    >
+                      <div className="text-[13.5px] font-semibold leading-snug whitespace-nowrap">
+                        {item.label}
+                      </div>
+                      <div
+                        className="text-[11.5px] font-mono-tabular mt-0.5 whitespace-nowrap"
+                        style={{
+                          color: isActive ? "rgba(8,6,4,0.78)" : "#A39686",
+                        }}
+                      >
+                        {item.sub}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
 
           {/* Version toggle in sidebar footer */}
-          <div className="pt-0 md:pt-3 shrink-0 w-full md:border-t" style={{ borderColor: "rgba(231,189,100,0.12)" }}>
-            <div className="hidden md:block text-[9.5px] font-mono-tabular uppercase tracking-[0.16em] mb-1.5 px-1" style={{ color: "rgba(245,244,247,0.44)" }}>
+          <div className="pt-0 md:pt-3 shrink-0 w-full md:border-t" style={{ borderColor: "rgba(240,198,110,0.16)" }}>
+            <div className="hidden md:block text-[11.5px] font-mono-tabular uppercase tracking-[0.14em] mb-2 px-1" style={{ color: "#A39686" }}>
               Contract Version
             </div>
             <div
-              className="flex rounded-lg p-0.5 w-full"
+              className="flex rounded-xl p-1 w-full"
               style={{
-                backgroundColor: "#0e0904",
-                border: "1px solid rgba(231,189,100,0.16)",
+                backgroundColor: "#080604",
+                border: "1px solid rgba(240,198,110,0.2)",
               }}
               role="group"
               aria-label="Contract version"
@@ -465,11 +602,11 @@ export function Workbench({
                 type="button"
                 aria-pressed={activeVersion === 1}
                 onClick={() => handleVersionToggle(1)}
-                className="flex-1 px-2.5 py-1.5 rounded-md text-[10.5px] font-mono-tabular font-medium cursor-pointer transition whitespace-nowrap"
+                className="flex-1 px-3 py-1.5 rounded-lg text-[12px] font-mono-tabular font-semibold cursor-pointer transition whitespace-nowrap"
                 style={
                   activeVersion === 1
-                    ? { backgroundColor: "#262019", color: "#f7e6c4" }
-                    : { color: "rgba(245,244,247,0.52)" }
+                    ? { backgroundColor: "#1C1712", color: "#F0C66E" }
+                    : { color: "#A39686" }
                 }
               >
                 v1 Base
@@ -478,11 +615,11 @@ export function Workbench({
                 type="button"
                 aria-pressed={activeVersion === 2}
                 onClick={() => handleVersionToggle(2)}
-                className="flex-1 px-2.5 py-1.5 rounded-md text-[10.5px] font-mono-tabular font-medium cursor-pointer transition whitespace-nowrap"
+                className="flex-1 px-3 py-1.5 rounded-lg text-[12px] font-mono-tabular font-semibold cursor-pointer transition whitespace-nowrap"
                 style={
                   activeVersion === 2
-                    ? { backgroundColor: "#262019", color: "#f7e6c4" }
-                    : { color: "rgba(245,244,247,0.52)" }
+                    ? { backgroundColor: "#1C1712", color: "#F0C66E" }
+                    : { color: "#A39686" }
                 }
               >
                 v2 Amended
@@ -492,7 +629,39 @@ export function Workbench({
         </nav>
 
         {/* Main scrollable workspace */}
-        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto rvm-scroll p-3.5 md:p-4 space-y-3">
+        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto rvm-scroll p-4 md:p-6 space-y-4">
+          {!tourHintDismissed && !tourOpen && (
+            <div
+              className="px-4 py-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-[13.5px]"
+              style={{
+                backgroundColor: "#130F0A",
+                border: "1px solid rgba(240,198,110,0.32)",
+                color: "#F7F2EA",
+              }}
+            >
+              <span>
+                <strong style={{ color: "#F0C66E" }}>New to RedlineVM?</strong> Take the 60-second interactive walkthrough across all 4 pillars.
+              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={startTour}
+                  className="px-3.5 py-1 rounded-lg text-[13.5px] font-semibold cursor-pointer"
+                  style={{ background: "linear-gradient(135deg, #F0C66E, #C8913F)", color: "#080604" }}
+                >
+                  Start Tour →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTourHintDismissed(true)}
+                  className="px-2 py-1 text-[12px] cursor-pointer"
+                  style={{ color: "#A39686" }}
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
           {tab === "oracle" ? (
             <OracleAblationView />
           ) : tab === "universal" ? (
@@ -519,18 +688,18 @@ export function Workbench({
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
                   <div
                     className="rounded-xl p-3"
-                    style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.12)" }}
+                    style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.12)" }}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] uppercase tracking-[0.12em]" style={{ color: "rgba(245,244,247,0.52)" }}>
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11.5px] uppercase tracking-[0.12em]" style={{ color: "#A39686" }}>
                       <span>Pre-Amendment Wall</span>
-                      <span className="font-mono-tabular text-[9px] shrink-0" style={{ color: activeVersion === 1 ? "#e7bd64" : "#a8a29e" }}>
+                      <span className="font-mono-tabular text-[11.5px] shrink-0" style={{ color: activeVersion === 1 ? "#F0C66E" : "#a8a29e" }}>
                         {activeVersion === 1 ? "ACTIVE" : "SUPERSEDED"}
                       </span>
                     </div>
-                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#f5f4f7" }}>
+                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#F7F2EA" }}>
                       {activeVersion === 1 ? fmtUsd(ittBaseWall) : "$2,790,000,000"}
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.45)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
                       Due 2028-03-02 · Single Class
                     </div>
                   </div>
@@ -538,14 +707,14 @@ export function Workbench({
                   <div
                     className="rounded-xl p-3"
                     style={{
-                      backgroundColor: "#1c1713",
+                      backgroundColor: "#130F0A",
                       border:
                         ittAmendedWall === "0" && activeVersion === 2
                           ? "1px solid rgba(231,189,100,0.55)"
                           : "1px solid rgba(231,189,100,0.16)",
                     }}
                   >
-                    <div className="text-[10px] uppercase tracking-[0.12em]" style={{ color: "rgba(245,244,247,0.52)" }}>
+                    <div className="text-[11.5px] uppercase tracking-[0.12em]" style={{ color: "#A39686" }}>
                       Amended Mar 2028 Wall
                     </div>
                     <div
@@ -554,30 +723,30 @@ export function Workbench({
                       style={{
                         color:
                           activeVersion === 2 && ittAmendedWall === "0"
-                            ? "#f7e6c4"
-                            : "#e7bd64",
+                            ? "#F7F2EA"
+                            : "#F0C66E",
                       }}
                     >
                       {activeVersion === 1
                         ? "—"
                         : fmtUsd(ittAmendedWall, ittAmendedWall === "0")}
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.45)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
                       Non-Extended (BNP Paribas)
                     </div>
                   </div>
 
                   <div
                     className="rounded-xl p-3"
-                    style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.12)" }}
+                    style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.12)" }}
                   >
-                    <div className="text-[10px] uppercase tracking-[0.12em]" style={{ color: "rgba(245,244,247,0.52)" }}>
+                    <div className="text-[11.5px] uppercase tracking-[0.12em]" style={{ color: "#A39686" }}>
                       Final Jul 2030 Tranche
                     </div>
-                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#f5f4f7" }}>
+                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#F7F2EA" }}>
                       {activeVersion === 1 ? "—" : fmtUsd(ittFinal2030)}
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.45)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
                       Due 2030-07-30 · Extended
                     </div>
                   </div>
@@ -589,13 +758,13 @@ export function Workbench({
                       border: "1px solid rgba(231,189,100,0.28)",
                     }}
                   >
-                    <div className="text-[10px] uppercase tracking-[0.12em]" style={{ color: "#e7bd64" }}>
+                    <div className="text-[11.5px] uppercase tracking-[0.12em]" style={{ color: "#F0C66E" }}>
                       Runway Gained
                     </div>
-                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#f7e6c4" }}>
+                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#F7F2EA" }}>
                       {activeVersion === 1 ? "0 days" : `+${ittRunway ?? "—"} days`}
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(247,230,196,0.65)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "rgba(247,230,196,0.65)" }}>
                       days_between(2028, 2030)
                     </div>
                   </div>
@@ -604,62 +773,62 @@ export function Workbench({
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
                   <div
                     className="rounded-xl p-3"
-                    style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.12)" }}
+                    style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.12)" }}
                   >
-                    <div className="text-[10px] uppercase tracking-[0.12em]" style={{ color: "rgba(245,244,247,0.52)" }}>
+                    <div className="text-[11.5px] uppercase tracking-[0.12em]" style={{ color: "#A39686" }}>
                       Revolving Commitment
                     </div>
-                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#f5f4f7" }}>
+                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#F7F2EA" }}>
                       {activeVersion === 1 ? "$1,500,000,000" : "$2,000,000,000"}
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "#e7bd64" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#F0C66E" }}>
                       {activeVersion === 1 ? "May 8, 2025 Base" : "+$500M Lift"}
                     </div>
                   </div>
 
                   <div
                     className="rounded-xl p-3"
-                    style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.12)" }}
+                    style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.12)" }}
                   >
-                    <div className="text-[10px] uppercase tracking-[0.12em]" style={{ color: "rgba(245,244,247,0.52)" }}>
+                    <div className="text-[11.5px] uppercase tracking-[0.12em]" style={{ color: "#A39686" }}>
                       Certain Funds Sublimit
                     </div>
-                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#f5f4f7" }}>
+                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#F7F2EA" }}>
                       {activeVersion === 1 ? "—" : "$1,000,000,000"}
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.45)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
                       Part of $2.0B Commitments
                     </div>
                   </div>
 
                   <div
                     className="rounded-xl p-3"
-                    style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.28)" }}
+                    style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.28)" }}
                   >
-                    <div className="text-[10px] uppercase tracking-[0.12em]" style={{ color: "#e7bd64" }}>
+                    <div className="text-[11.5px] uppercase tracking-[0.12em]" style={{ color: "#F0C66E" }}>
                       {activeVersion === 1 ? "Base Fee 365/360" : "Amended Fee 365/360"}
                     </div>
-                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#f7e6c4" }}>
+                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#F7F2EA" }}>
                       {activeVersion === 1
                         ? fmtUsd(adskV1Fee?.computedValue, true)
                         : fmtUsd(adskV2Fee?.computedValue, true)}
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.48)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
                       §2.03(a) · §2.12(b) actual/360
                     </div>
                   </div>
 
                   <div
                     className="rounded-xl p-3"
-                    style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.12)" }}
+                    style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.12)" }}
                   >
-                    <div className="text-[10px] uppercase tracking-[0.12em]" style={{ color: "rgba(245,244,247,0.52)" }}>
+                    <div className="text-[11.5px] uppercase tracking-[0.12em]" style={{ color: "#A39686" }}>
                       {activeVersion === 1 ? "Oracle Recall" : "Nominal Lift (+$500M)"}
                     </div>
-                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#f5f4f7" }}>
+                    <div className="text-lg font-medium tabular-nums mt-1" style={{ color: "#F7F2EA" }}>
                       {activeVersion === 1 ? "98.88%" : fmtUsd(adskLift?.computedValue)}
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.45)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
                       98.88% Clean-Base Oracle
                     </div>
                   </div>
@@ -671,22 +840,22 @@ export function Workbench({
                 className="rounded-xl px-3.5 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(231,189,100,0.09) 0%, rgba(28,23,19,0.92) 55%, #1c1713 100%)",
+                    "linear-gradient(90deg, rgba(231,189,100,0.09) 0%, rgba(28,23,19,0.92) 55%, #130F0A 100%)",
                   border: "1px solid rgba(231,189,100,0.24)",
                 }}
               >
                 {effectiveDeal === "itt" ? (
                   activeVersion === 1 ? (
-                    <div className="flex flex-wrap items-center justify-between w-full gap-2 text-xs">
-                      <span style={{ color: "rgba(245,244,247,0.72)" }}>
-                        Viewing <strong style={{ color: "#f7e6c4" }}>v1 Base Agreement</strong> ($2.875B Closing Date commitments on Feb 18, 2026). Switch to v2 to model the Dec 3 amendment.
+                    <div className="flex flex-wrap items-center justify-between w-full gap-2 text-[14px]">
+                      <span style={{ color: "#CBC0B0" }}>
+                        Viewing <strong style={{ color: "#F7F2EA" }}>v1 Base Agreement</strong> ($2.875B Closing Date commitments on Feb 18, 2026). Switch to v2 to model the Dec 3 amendment.
                       </span>
                       <button
                         type="button"
                         onClick={() => handleVersionToggle(2)}
-                        className="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full text-[12px] font-semibold uppercase tracking-wider cursor-pointer"
                         style={{
-                          background: "linear-gradient(135deg, #e7bd64, #a56e36)",
+                          background: "linear-gradient(135deg, #F0C66E, #a56e36)",
                           color: "#0e0904",
                         }}
                       >
@@ -697,14 +866,14 @@ export function Workbench({
                     <>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
                         <div className="space-y-1">
-                          <div className="flex items-center justify-between gap-2 text-[10.5px]">
-                            <label htmlFor="wb-lender-elections" className="font-medium" style={{ color: "#f5f4f7" }}>
+                          <div className="flex items-center justify-between gap-2 text-[12px]">
+                            <label htmlFor="wb-lender-elections" className="font-medium" style={{ color: "#F7F2EA" }}>
                               Lender Elections{" "}
-                              <span className="font-mono-tabular text-[9.5px]" style={{ color: "#e7bd64" }}>
+                              <span className="font-mono-tabular text-[11.5px]" style={{ color: "#F0C66E" }}>
                                 (Uncontrolled · Jan 8 2:00 PM)
                               </span>
                             </label>
-                            <span className="font-mono-tabular font-semibold" style={{ color: "#f7e6c4" }}>
+                            <span className="font-mono-tabular font-semibold" style={{ color: "#F7F2EA" }}>
                               {fmtUsd(String(lenderElections))}
                             </span>
                           </div>
@@ -729,25 +898,25 @@ export function Workbench({
                               onChange={(e) =>
                                 setLenderElections(clampAmt(Number(e.target.value) * 1_000_000))
                               }
-                              className="w-14 rounded px-1.5 py-0.5 text-[10.5px] font-mono-tabular text-right"
+                              className="w-14 rounded px-1.5 py-0.5 text-[12px] font-mono-tabular text-right"
                               style={{
-                                backgroundColor: "#110e0b",
+                                backgroundColor: "#0C0906",
                                 border: "1px solid rgba(231,189,100,0.22)",
-                                color: "#f7e6c4",
+                                color: "#F7F2EA",
                               }}
                             />
                           </div>
                         </div>
 
                         <div className="space-y-1">
-                          <div className="flex items-center justify-between gap-2 text-[10.5px]">
-                            <label htmlFor="wb-directed-prepay" className="font-medium" style={{ color: "#f5f4f7" }}>
+                          <div className="flex items-center justify-between gap-2 text-[12px]">
+                            <label htmlFor="wb-directed-prepay" className="font-medium" style={{ color: "#F7F2EA" }}>
                               Directed Prepayment{" "}
-                              <span className="font-mono-tabular text-[9.5px]" style={{ color: "rgba(245,244,247,0.58)" }}>
+                              <span className="font-mono-tabular text-[11.5px]" style={{ color: "#CBC0B0" }}>
                                 (Borrower Decision · §2.05(a))
                               </span>
                             </label>
-                            <span className="font-mono-tabular font-semibold" style={{ color: "#f7e6c4" }}>
+                            <span className="font-mono-tabular font-semibold" style={{ color: "#F7F2EA" }}>
                               {fmtUsd(String(directedPrepayment))}
                             </span>
                           </div>
@@ -772,11 +941,11 @@ export function Workbench({
                               onChange={(e) =>
                                 setDirectedPrepayment(clampAmt(Number(e.target.value) * 1_000_000))
                               }
-                              className="w-14 rounded px-1.5 py-0.5 text-[10.5px] font-mono-tabular text-right"
+                              className="w-14 rounded px-1.5 py-0.5 text-[12px] font-mono-tabular text-right"
                               style={{
-                                backgroundColor: "#110e0b",
+                                backgroundColor: "#0C0906",
                                 border: "1px solid rgba(231,189,100,0.22)",
-                                color: "#f7e6c4",
+                                color: "#F7F2EA",
                               }}
                             />
                           </div>
@@ -790,11 +959,11 @@ export function Workbench({
                             setLenderElections(0);
                             setDirectedPrepayment(0);
                           }}
-                          className="px-2.5 py-1.5 rounded-full text-[10.5px] font-mono-tabular cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-full text-[12px] font-mono-tabular cursor-pointer"
                           style={{
-                            backgroundColor: "#110e0b",
+                            backgroundColor: "#0C0906",
                             border: "1px solid rgba(231,189,100,0.2)",
-                            color: "rgba(245,244,247,0.78)",
+                            color: "#F7F2EA",
                           }}
                         >
                           Default
@@ -805,9 +974,9 @@ export function Workbench({
                             setLenderElections(100_000_000);
                             setDirectedPrepayment(120_000_000);
                           }}
-                          className="px-3.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer whitespace-nowrap"
+                          className="px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer whitespace-nowrap"
                           style={{
-                            background: "linear-gradient(135deg, #e7bd64 0%, #a56e36 100%)",
+                            background: "linear-gradient(135deg, #F0C66E 0%, #a56e36 100%)",
                             color: "#0e0904",
                           }}
                         >
@@ -821,8 +990,8 @@ export function Workbench({
                     <div className="flex flex-wrap items-center gap-2.5 flex-1">
                       <label
                         htmlFor="wb-adsk-rating"
-                        className="text-[10.5px] uppercase tracking-[0.14em] font-mono-tabular shrink-0"
-                        style={{ color: "#e7bd64" }}
+                        className="text-[12px] uppercase tracking-[0.14em] font-mono-tabular shrink-0"
+                        style={{ color: "#F0C66E" }}
                       >
                         Assumed Rating · §2.03(a) actual/360
                       </label>
@@ -832,9 +1001,9 @@ export function Workbench({
                         onChange={(e) => setRatingRate(e.target.value)}
                         className="rounded-lg px-2.5 py-1.5 text-[11.5px] font-mono-tabular focus:outline-none"
                         style={{
-                          backgroundColor: "#110e0b",
+                          backgroundColor: "#0C0906",
                           border: "1px solid rgba(231,189,100,0.28)",
-                          color: "#f5f4f7",
+                          color: "#F7F2EA",
                         }}
                       >
                         {AUTODESK_RATING_TIERS.map((tier) => (
@@ -849,13 +1018,13 @@ export function Workbench({
                       <button
                         type="button"
                         onClick={handleToggleTrap}
-                        className="px-3.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer whitespace-nowrap shrink-0 transition"
+                        className="px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer whitespace-nowrap shrink-0 transition"
                         style={
                           injectTrap
                             ? {
                                 backgroundColor: "#dc2626",
                                 color: "#fef2f2",
-                                border: "1px solid #ef4444",
+                                border: "1px solid #FF6B5B",
                               }
                             : {
                                 backgroundColor: "rgba(239,68,68,0.12)",
@@ -880,7 +1049,7 @@ export function Workbench({
                   <div
                     className="rounded-xl p-3"
                     style={{
-                      backgroundColor: "#1c1713",
+                      backgroundColor: "#130F0A",
                       border: "1px solid rgba(231,189,100,0.12)",
                     }}
                   >
@@ -895,9 +1064,9 @@ export function Workbench({
 
                   {effectiveDeal === "autodesk" && (
                     <div
-                      className="rounded-xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[10.5px]"
+                      className="rounded-xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[12px]"
                       style={{
-                        backgroundColor: "#1c1713",
+                        backgroundColor: "#130F0A",
                         border: "1px solid rgba(231,189,100,0.14)",
                       }}
                     >
@@ -908,13 +1077,13 @@ export function Workbench({
                           border: "1px solid rgba(239,68,68,0.28)",
                         }}
                       >
-                        <div className="text-[9.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#ef4444" }}>
+                        <div className="text-[11.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#FF6B5B" }}>
                           Plain-Text Fusion (Broken)
                         </div>
-                        <div className="font-mono-tabular break-all" style={{ color: "rgba(245,244,247,0.78)" }}>
+                        <div className="font-mono-tabular break-all" style={{ color: "#F7F2EA" }}>
                           {STUDIO_BUNDLE.fusionDemos.coverRaw}
                         </div>
-                        <div className="font-mono-tabular leading-snug" style={{ color: "rgba(245,244,247,0.68)" }}>
+                        <div className="font-mono-tabular leading-snug" style={{ color: "#CBC0B0" }}>
                           {STUDIO_BUNDLE.fusionDemos.immaterialRaw}
                         </div>
                       </div>
@@ -925,13 +1094,13 @@ export function Workbench({
                           border: "1px solid rgba(231,189,100,0.28)",
                         }}
                       >
-                        <div className="text-[9.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#e7bd64" }}>
+                        <div className="text-[11.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#F0C66E" }}>
                           RedlineVM Clean Parse
                         </div>
-                        <div className="font-mono-tabular" style={{ color: "#f7e6c4" }}>
+                        <div className="font-mono-tabular" style={{ color: "#F7F2EA" }}>
                           {STUDIO_BUNDLE.fusionDemos.coverAmended}
                         </div>
-                        <div className="font-mono-tabular leading-snug" style={{ color: "#f5f4f7" }}>
+                        <div className="font-mono-tabular leading-snug" style={{ color: "#F7F2EA" }}>
                           {STUDIO_BUNDLE.fusionDemos.immaterialAmended}
                         </div>
                       </div>
@@ -943,7 +1112,7 @@ export function Workbench({
                 <div
                   className="xl:col-span-5 rounded-xl p-3 max-h-[540px] overflow-y-auto rvm-scroll min-w-0"
                   style={{
-                    backgroundColor: "#1c1713",
+                    backgroundColor: "#130F0A",
                     border: "1px solid rgba(231,189,100,0.12)",
                   }}
                 >
@@ -959,6 +1128,14 @@ export function Workbench({
         <ReceiptVerifierModal
           currentReceipt={buildCurrentReceipt()}
           onClose={() => setVerifierOpen(false)}
+        />
+      )}
+
+      {tourOpen && (
+        <ProductTour
+          stepIndex={tourStep}
+          onStepChange={handleTourStep}
+          onClose={closeTour}
         />
       )}
     </div>

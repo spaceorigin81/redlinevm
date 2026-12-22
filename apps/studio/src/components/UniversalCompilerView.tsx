@@ -375,10 +375,10 @@ export function UniversalCompilerView({
 
   const badgeStyle =
     engineStatus === "online"
-      ? { backgroundColor: "rgba(231,189,100,0.18)", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.45)" }
+      ? { backgroundColor: "rgba(231,189,100,0.18)", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.45)" }
       : engineStatus === "waking"
         ? { backgroundColor: "rgba(245,158,11,0.1)", color: "#fde68a", border: "1px solid rgba(245,158,11,0.34)" }
-        : { backgroundColor: "#1c1713", color: "rgba(245,244,247,0.62)", border: "1px solid rgba(231,189,100,0.18)" };
+        : { backgroundColor: "#130F0A", color: "#CBC0B0", border: "1px solid rgba(231,189,100,0.18)" };
 
   const badgeText =
     engineStatus === "online"
@@ -388,22 +388,22 @@ export function UniversalCompilerView({
         : "Browser-Local Mode (.docx & .htm Instant)";
 
   return (
-    <div className="space-y-3 text-xs">
+    <div className="space-y-3 text-[14px]">
       {/* Header + Mode Switch + Presets */}
       <div
         className="p-3.5 space-y-2.5"
-        style={{ backgroundColor: "#110e0b", border: "1px solid rgba(231,189,100,0.2)" }}
+        style={{ backgroundColor: "#0C0906", border: "1px solid rgba(231,189,100,0.2)" }}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-[13px] font-medium" style={{ color: "#f5f4f7" }}>
+            <h3 className="text-[14.5px] font-medium" style={{ color: "#F7F2EA" }}>
               Universal Redline &amp; Silent-Edit Compiler
             </h3>
-            <p className="text-[10.5px] mt-0.5" style={{ color: "rgba(245,244,247,0.56)" }}>
+            <p className="text-[12px] mt-0.5" style={{ color: "#CBC0B0" }}>
               Single redlines (<code className="font-mono-tabular">.docx</code> &amp; <code className="font-mono-tabular">.htm</code> parse <strong>locally in &lt;50ms</strong>) or clean-vs-clean 2-document silent-edit diff.
             </p>
           </div>
-          <span className="text-[9.5px] font-mono-tabular px-2 py-0.5 font-semibold" style={badgeStyle}>
+          <span className="text-[11.5px] font-mono-tabular px-2 py-0.5 font-semibold" style={badgeStyle}>
             {badgeText}
           </span>
         </div>
@@ -414,16 +414,16 @@ export function UniversalCompilerView({
             <button
               type="button"
               onClick={() => setMode("single")}
-              className="px-2.5 py-1 text-[10px] font-mono-tabular cursor-pointer rounded-md"
-              style={mode === "single" ? { backgroundColor: "#262019", color: "#f7e6c4" } : { color: "rgba(245,244,247,0.55)" }}
+              className="px-2.5 py-1 text-[11.5px] font-mono-tabular cursor-pointer rounded-md"
+              style={mode === "single" ? { backgroundColor: "#262019", color: "#F7F2EA" } : { color: "#A39686" }}
             >
               Single Redline (.pdf/.docx/.htm)
             </button>
             <button
               type="button"
               onClick={() => setMode("diff")}
-              className="px-2.5 py-1 text-[10px] font-mono-tabular cursor-pointer rounded-md"
-              style={mode === "diff" ? { backgroundColor: "#262019", color: "#f7e6c4" } : { color: "rgba(245,244,247,0.55)" }}
+              className="px-2.5 py-1 text-[11.5px] font-mono-tabular cursor-pointer rounded-md"
+              style={mode === "diff" ? { backgroundColor: "#262019", color: "#F7F2EA" } : { color: "#A39686" }}
             >
               Silent-Edit 2-Doc Diff (v1 vs v2)
             </button>
@@ -442,11 +442,11 @@ export function UniversalCompilerView({
                 key={pid}
                 type="button"
                 onClick={() => void loadPreset(pid)}
-                className="px-2 py-1 text-[9.5px] font-mono-tabular cursor-pointer transition"
+                className="px-2 py-1 text-[11.5px] font-mono-tabular cursor-pointer transition"
                 style={
                   activePreset === pid
-                    ? { background: "linear-gradient(135deg, #e7bd64, #a56e36)", color: "#0e0904", fontWeight: 600 }
-                    : { backgroundColor: "#1c1713", color: "rgba(245,244,247,0.78)", border: "1px solid rgba(231,189,100,0.18)" }
+                    ? { background: "linear-gradient(135deg, #F0C66E, #a56e36)", color: "#0e0904", fontWeight: 600 }
+                    : { backgroundColor: "#130F0A", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.18)" }
                 }
               >
                 {label}
@@ -467,20 +467,20 @@ export function UniversalCompilerView({
             className="p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition"
             style={{
               backgroundColor: dragOver ? "rgba(231,189,100,0.1)" : "#171310",
-              border: dragOver ? "1px dashed #e7bd64" : "1px dashed rgba(231,189,100,0.28)",
+              border: dragOver ? "1px dashed #F0C66E" : "1px dashed rgba(231,189,100,0.28)",
             }}
           >
             <div className="space-y-0.5">
-              <div className="font-medium" style={{ color: "#f7e6c4" }}>
+              <div className="font-medium" style={{ color: "#F7F2EA" }}>
                 {busy ? "Reconstructing redline spans…" : "Drop any .docx, .htm, or flattened .pdf contract"}
               </div>
-              <div className="text-[10px] font-mono-tabular" style={{ color: "rgba(245,244,247,0.48)" }}>
+              <div className="text-[11.5px] font-mono-tabular" style={{ color: "#A39686" }}>
                 .docx &amp; .htm parse locally in browser · .pdf + Z3 + Word comments use {engineUrl}
               </div>
             </div>
             <label
-              className="px-3 py-1.5 text-[10.5px] font-mono-tabular font-semibold cursor-pointer shrink-0"
-              style={{ background: "linear-gradient(135deg, #e7bd64, #a56e36)", color: "#0e0904" }}
+              className="px-3 py-1.5 text-[12px] font-mono-tabular font-semibold cursor-pointer shrink-0"
+              style={{ background: "linear-gradient(135deg, #F0C66E, #a56e36)", color: "#0e0904" }}
             >
               Choose File
               <input
@@ -499,11 +499,11 @@ export function UniversalCompilerView({
             className="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center"
             style={{ backgroundColor: "#171310", border: "1px dashed rgba(231,189,100,0.28)" }}
           >
-            <label className="px-2.5 py-2 text-[10px] font-mono-tabular cursor-pointer block truncate" style={{ backgroundColor: "#110e0b", border: "1px solid rgba(231,189,100,0.2)", color: "#f5f4f7" }}>
+            <label className="px-2.5 py-2 text-[11.5px] font-mono-tabular cursor-pointer block truncate" style={{ backgroundColor: "#0C0906", border: "1px solid rgba(231,189,100,0.2)", color: "#F7F2EA" }}>
               {diffV1 ? `v1: ${diffV1.name}` : "Upload Clean v1 (.pdf/.docx/.htm)"}
               <input type="file" accept=".pdf,.docx,.htm,.html,.txt" className="hidden" onChange={(e) => setDiffV1(e.target.files?.[0] ?? null)} />
             </label>
-            <label className="px-2.5 py-2 text-[10px] font-mono-tabular cursor-pointer block truncate" style={{ backgroundColor: "#110e0b", border: "1px solid rgba(231,189,100,0.2)", color: "#f5f4f7" }}>
+            <label className="px-2.5 py-2 text-[11.5px] font-mono-tabular cursor-pointer block truncate" style={{ backgroundColor: "#0C0906", border: "1px solid rgba(231,189,100,0.2)", color: "#F7F2EA" }}>
               {diffV2 ? `v2: ${diffV2.name}` : "Upload Clean v2 (.pdf/.docx/.htm)"}
               <input type="file" accept=".pdf,.docx,.htm,.html,.txt" className="hidden" onChange={(e) => setDiffV2(e.target.files?.[0] ?? null)} />
             </label>
@@ -511,8 +511,8 @@ export function UniversalCompilerView({
               type="button"
               disabled={!diffV1 || !diffV2 || busy}
               onClick={() => void runCompareFiles()}
-              className="px-3 py-2 text-[10.5px] font-mono-tabular font-semibold cursor-pointer disabled:opacity-45"
-              style={{ background: "linear-gradient(135deg, #e7bd64, #a56e36)", color: "#0e0904" }}
+              className="px-3 py-2 text-[12px] font-mono-tabular font-semibold cursor-pointer disabled:opacity-45"
+              style={{ background: "linear-gradient(135deg, #F0C66E, #a56e36)", color: "#0e0904" }}
             >
               {busy ? "Diffing…" : "Catch Silent Edits →"}
             </button>
@@ -520,7 +520,7 @@ export function UniversalCompilerView({
         )}
 
         {errorMsg && (
-          <div className="px-3 py-2 text-[10.5px] font-mono-tabular" style={{ backgroundColor: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.34)", color: "#fde68a" }}>
+          <div className="px-3 py-2 text-[12px] font-mono-tabular" style={{ backgroundColor: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.34)", color: "#fde68a" }}>
             {errorMsg}
           </div>
         )}
@@ -531,45 +531,45 @@ export function UniversalCompilerView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
           <div
             className="lg:col-span-6 p-3.5 space-y-2.5"
-            style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.18)" }}
+            style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.18)" }}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-[11px] font-mono-tabular uppercase tracking-[0.12em]" style={{ color: "#e7bd64" }}>
+              <div className="text-[12px] font-mono-tabular uppercase tracking-[0.12em]" style={{ color: "#F0C66E" }}>
                 {activeDoc.doc_id}
               </div>
-              <span className="text-[9.5px] font-mono-tabular" style={{ color: "rgba(245,244,247,0.48)" }}>
+              <span className="text-[11.5px] font-mono-tabular" style={{ color: "#A39686" }}>
                 {activeDoc.source_format} · {activeDoc.byte_length.toLocaleString("en-US")} bytes
               </span>
             </div>
 
             <div className="grid grid-cols-4 gap-2 font-mono-tabular">
-              <div className="p-2" style={{ backgroundColor: "#110e0b" }}>
-                <div className="text-[9px]" style={{ color: "rgba(245,244,247,0.45)" }}>TOTAL</div>
-                <div className="text-sm font-medium mt-0.5" style={{ color: "#f5f4f7" }}>
+              <div className="p-2" style={{ backgroundColor: "#0C0906" }}>
+                <div className="text-[11.5px]" style={{ color: "#A39686" }}>TOTAL</div>
+                <div className="text-sm font-medium mt-0.5" style={{ color: "#F7F2EA" }}>
                   {activeDoc.stats.total_spans.toLocaleString()}
                 </div>
               </div>
-              <div className="p-2" style={{ backgroundColor: "#110e0b" }}>
-                <div className="text-[9px]" style={{ color: "#fca5a5" }}>DELETED</div>
-                <div className="text-sm font-medium mt-0.5" style={{ color: "#ef4444" }}>
+              <div className="p-2" style={{ backgroundColor: "#0C0906" }}>
+                <div className="text-[11.5px]" style={{ color: "#fca5a5" }}>DELETED</div>
+                <div className="text-sm font-medium mt-0.5" style={{ color: "#FF6B5B" }}>
                   {activeDoc.stats.deleted_spans.toLocaleString()}
                 </div>
               </div>
-              <div className="p-2" style={{ backgroundColor: "#110e0b" }}>
-                <div className="text-[9px]" style={{ color: "#e7bd64" }}>INSERTED</div>
-                <div className="text-sm font-medium mt-0.5" style={{ color: "#f7e6c4" }}>
+              <div className="p-2" style={{ backgroundColor: "#0C0906" }}>
+                <div className="text-[11.5px]" style={{ color: "#F0C66E" }}>INSERTED</div>
+                <div className="text-sm font-medium mt-0.5" style={{ color: "#F7F2EA" }}>
                   {activeDoc.stats.inserted_spans.toLocaleString()}
                 </div>
               </div>
-              <div className="p-2" style={{ backgroundColor: "#110e0b" }}>
-                <div className="text-[9px]" style={{ color: "rgba(245,244,247,0.45)" }}>Z3 AUDIT</div>
+              <div className="p-2" style={{ backgroundColor: "#0C0906" }}>
+                <div className="text-[11.5px]" style={{ color: "#A39686" }}>Z3 AUDIT</div>
                 <div
-                  className="text-[11px] font-semibold mt-1"
+                  className="text-[12px] font-semibold mt-1"
                   style={{
                     color:
                       activeDoc.z3_audit?.audit.status === "UNSAT"
-                        ? "#ef4444"
-                        : "#f7e6c4",
+                        ? "#FF6B5B"
+                        : "#F7F2EA",
                   }}
                 >
                   {activeDoc.z3_audit ? activeDoc.z3_audit.audit.status : "—"}
@@ -577,17 +577,17 @@ export function UniversalCompilerView({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] font-mono-tabular">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px] font-mono-tabular">
               <div className="p-2 space-y-1" style={{ backgroundColor: "rgba(239,68,68,0.05)", border: "1px solid rgba(239,68,68,0.22)" }}>
-                <div className="uppercase text-[9px]" style={{ color: "#ef4444" }}>Stricken (DELETED)</div>
+                <div className="uppercase text-[11.5px]" style={{ color: "#FF6B5B" }}>Stricken (DELETED)</div>
                 {activeDoc.sample_deleted.slice(0, 4).map((t, i) => (
                   <div key={i} className="line-through truncate" style={{ color: "#fca5a5" }}>{t}</div>
                 ))}
               </div>
               <div className="p-2 space-y-1" style={{ backgroundColor: "rgba(231,189,100,0.05)", border: "1px solid rgba(231,189,100,0.22)" }}>
-                <div className="uppercase text-[9px]" style={{ color: "#e7bd64" }}>Active (INSERTED)</div>
+                <div className="uppercase text-[11.5px]" style={{ color: "#F0C66E" }}>Active (INSERTED)</div>
                 {activeDoc.sample_inserted.slice(0, 4).map((t, i) => (
-                  <div key={i} className="truncate" style={{ color: "#f7e6c4", textDecorationLine: "underline", textDecorationStyle: "double", textDecorationColor: "#e7bd64" }}>{t}</div>
+                  <div key={i} className="truncate" style={{ color: "#F7F2EA", textDecorationLine: "underline", textDecorationStyle: "double", textDecorationColor: "#F0C66E" }}>{t}</div>
                 ))}
               </div>
             </div>
@@ -598,16 +598,16 @@ export function UniversalCompilerView({
                 type="button"
                 disabled={annotating}
                 onClick={() => void handleDownloadAnnotatedDocx()}
-                className="px-2.5 py-1.5 text-[10px] font-mono-tabular font-semibold cursor-pointer disabled:opacity-50"
-                style={{ background: "linear-gradient(135deg, #e7bd64, #a56e36)", color: "#0e0904" }}
+                className="px-2.5 py-1.5 text-[11.5px] font-mono-tabular font-semibold cursor-pointer disabled:opacity-50"
+                style={{ background: "linear-gradient(135deg, #F0C66E, #a56e36)", color: "#0e0904" }}
               >
                 {annotating ? "Injecting Comments…" : "Download Annotated .docx (Word Comments)"}
               </button>
               <button
                 type="button"
                 onClick={handleDownloadBrief}
-                className="px-2.5 py-1.5 text-[10px] font-mono-tabular cursor-pointer"
-                style={{ backgroundColor: "#110e0b", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.34)" }}
+                className="px-2.5 py-1.5 text-[11.5px] font-mono-tabular cursor-pointer"
+                style={{ backgroundColor: "#0C0906", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.34)" }}
               >
                 Download Audit Brief (.html)
               </button>
@@ -619,34 +619,34 @@ export function UniversalCompilerView({
             <div
               className="lg:col-span-6 p-3.5 space-y-2"
               style={{
-                backgroundColor: activeDoc.z3_audit.audit.status === "UNSAT" ? "rgba(239,68,68,0.06)" : "#1c1713",
+                backgroundColor: activeDoc.z3_audit.audit.status === "UNSAT" ? "rgba(239,68,68,0.06)" : "#130F0A",
                 border: activeDoc.z3_audit.audit.status === "UNSAT" ? "1px solid rgba(239,68,68,0.4)" : "1px solid rgba(231,189,100,0.22)",
               }}
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="text-[11px] font-mono-tabular uppercase tracking-[0.12em]" style={{ color: activeDoc.z3_audit.audit.status === "UNSAT" ? "#fca5a5" : "#e7bd64" }}>
+                <div className="text-[12px] font-mono-tabular uppercase tracking-[0.12em]" style={{ color: activeDoc.z3_audit.audit.status === "UNSAT" ? "#fca5a5" : "#F0C66E" }}>
                   Zero-LLM Dynamic Z3 Audit
                 </div>
                 <span
-                  className="text-[9.5px] font-mono-tabular font-semibold px-2 py-0.5"
+                  className="text-[11.5px] font-mono-tabular font-semibold px-2 py-0.5"
                   style={
                     activeDoc.z3_audit.audit.status === "UNSAT"
-                      ? { backgroundColor: "rgba(239,68,68,0.2)", color: "#fecaca", border: "1px solid #ef4444" }
-                      : { backgroundColor: "rgba(231,189,100,0.16)", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.4)" }
+                      ? { backgroundColor: "rgba(239,68,68,0.2)", color: "#fecaca", border: "1px solid #FF6B5B" }
+                      : { backgroundColor: "rgba(231,189,100,0.16)", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.4)" }
                   }
                 >
                   Z3: {activeDoc.z3_audit.audit.status}
                 </span>
               </div>
-              <div className="text-[10.5px]" style={{ color: "rgba(245,244,247,0.72)" }}>
+              <div className="text-[12px]" style={{ color: "#CBC0B0" }}>
                 {activeDoc.z3_audit.audit.summary}
               </div>
               {activeDoc.z3_audit.covenants.length > 0 && (
-                <div className="space-y-1 text-[10px] font-mono-tabular">
+                <div className="space-y-1 text-[11.5px] font-mono-tabular">
                   {activeDoc.z3_audit.covenants.map((c) => (
-                    <div key={c.var_name} className="p-1.5 flex items-center justify-between gap-2" style={{ backgroundColor: "#110e0b" }}>
-                      <span style={{ color: "#f5f4f7" }}>{c.label} ({c.section_ref})</span>
-                      <span style={{ color: "#f7e6c4" }}>
+                    <div key={c.var_name} className="p-1.5 flex items-center justify-between gap-2" style={{ backgroundColor: "#0C0906" }}>
+                      <span style={{ color: "#F7F2EA" }}>{c.label} ({c.section_ref})</span>
+                      <span style={{ color: "#F7F2EA" }}>
                         {c.base_value !== null && c.base_value !== c.amended_value ? `${c.base_value.toLocaleString()} → ` : ""}
                         <strong>{c.amended_value?.toLocaleString()}</strong> {c.unit}
                       </span>
@@ -655,17 +655,17 @@ export function UniversalCompilerView({
                 </div>
               )}
               {activeDoc.z3_audit.audit.unsat_core.length > 0 && (
-                <div className="space-y-1 text-[10px] font-mono-tabular pt-1">
-                  <div className="uppercase text-[9px]" style={{ color: "#ef4444" }}>Minimal Conflict Core (unsat_core)</div>
+                <div className="space-y-1 text-[11.5px] font-mono-tabular pt-1">
+                  <div className="uppercase text-[11.5px]" style={{ color: "#FF6B5B" }}>Minimal Conflict Core (unsat_core)</div>
                   {activeDoc.z3_audit.audit.unsat_core.map((core) => (
-                    <div key={core.constraint_id} className="p-1.5" style={{ backgroundColor: "#110e0b", borderLeft: "2px solid #ef4444", color: "#fecaca" }}>
+                    <div key={core.constraint_id} className="p-1.5" style={{ backgroundColor: "#0C0906", borderLeft: "2px solid #FF6B5B", color: "#fecaca" }}>
                       {core.section_ref}: {core.label}
                     </div>
                   ))}
                 </div>
               )}
               {activeDoc.z3_audit.non_formalizable_clauses.length > 0 && (
-                <div className="text-[9.5px] font-mono-tabular pt-1" style={{ color: "#fde68a" }}>
+                <div className="text-[11.5px] font-mono-tabular pt-1" style={{ color: "#fde68a" }}>
                   NON_FORMALIZABLE: {activeDoc.z3_audit.non_formalizable_clauses.map((n) => n.term).join(", ")}
                 </div>
               )}
@@ -674,34 +674,34 @@ export function UniversalCompilerView({
             br && (
               <div
                 className="lg:col-span-6 p-3.5 space-y-2.5"
-                style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.18)" }}
+                style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.18)" }}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-mono-tabular uppercase tracking-[0.12em]" style={{ color: "#e7bd64" }}>
+                    <div className="text-[12px] font-mono-tabular uppercase tracking-[0.12em]" style={{ color: "#F0C66E" }}>
                       Stealth Blast-Radius · “{br.editedTerm}”
                     </div>
-                    <div className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.48)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
                       {br.report.total_nodes} symbol nodes · {br.report.total_edges} edges · {br.shift.backend} classifier
                     </div>
                   </div>
                   <div className="text-right font-mono-tabular">
-                    <div className="text-[10px] px-2 py-0.5 font-semibold" style={{ backgroundColor: "rgba(239,68,68,0.14)", color: "#fecaca", border: "1px solid rgba(239,68,68,0.38)" }}>
+                    <div className="text-[11.5px] px-2 py-0.5 font-semibold" style={{ backgroundColor: "rgba(239,68,68,0.14)", color: "#fecaca", border: "1px solid rgba(239,68,68,0.38)" }}>
                       {br.shift.label}
                     </div>
-                    <div className="text-[10px] mt-0.5" style={{ color: "#f7e6c4" }}>
+                    <div className="text-[11.5px] mt-0.5" style={{ color: "#F7F2EA" }}>
                       Risk Score: {br.shift.stealth_risk_score.toFixed(1)}
                     </div>
                   </div>
                 </div>
-                <div className="space-y-1.5 max-h-[195px] overflow-y-auto rvm-scroll text-[10.5px]">
-                  <div className="text-[9.5px] font-mono-tabular uppercase" style={{ color: "#fca5a5" }}>
+                <div className="space-y-1.5 max-h-[195px] overflow-y-auto rvm-scroll text-[12px]">
+                  <div className="text-[11.5px] font-mono-tabular uppercase" style={{ color: "#fca5a5" }}>
                     1-Hop Direct Unmarked References ({br.report.direct_hits_1hop.length})
                   </div>
                   {br.report.direct_hits_1hop.slice(0, 5).map((h) => (
-                    <div key={h.target_id} className="p-2" style={{ backgroundColor: "#110e0b", borderLeft: "2px solid #ef4444" }}>
-                      <div className="font-mono-tabular font-semibold" style={{ color: "#f7e6c4" }}>{h.target_label}</div>
-                      <div className="text-[10px] mt-0.5 line-clamp-2" style={{ color: "rgba(245,244,247,0.62)" }}>{h.snippet}</div>
+                    <div key={h.target_id} className="p-2" style={{ backgroundColor: "#0C0906", borderLeft: "2px solid #FF6B5B" }}>
+                      <div className="font-mono-tabular font-semibold" style={{ color: "#F7F2EA" }}>{h.target_label}</div>
+                      <div className="text-[11.5px] mt-0.5 line-clamp-2" style={{ color: "#CBC0B0" }}>{h.snippet}</div>
                     </div>
                   ))}
                 </div>

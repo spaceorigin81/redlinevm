@@ -89,39 +89,39 @@ function nodePalette(
   if (!provenancePassed) {
     return {
       fill: "#261010",
-      stroke: selected ? "#f87171" : "#dc2626",
-      badge: "#991b1b",
-      badgeText: "#fee2e2",
-      valueText: "#fca5a5",
+      stroke: selected ? "#FF6B5B" : "#dc2626",
+      badge: "#7f1d1d",
+      badgeText: "#FFE4E0",
+      valueText: "#FF6B5B",
       label: "REJECTED",
     };
   }
   switch (status) {
     case "SUPERSEDED":
       return {
-        fill: "#1b1815",
-        stroke: selected ? "#a8a29e" : "#57534e",
+        fill: "#16120E",
+        stroke: selected ? "#CBC0B0" : "#57534e",
         badge: "#292524",
-        badgeText: "#a8a29e",
-        valueText: "#a8a29e",
+        badgeText: "#CBC0B0",
+        valueText: "#A39686",
         label: "SUPERSEDED",
       };
     case "STALE":
       return {
         fill: "#24190a",
-        stroke: selected ? "#fbbf24" : "#d97706",
-        badge: "#92400e",
-        badgeText: "#fef3c7",
-        valueText: "#fcd34d",
+        stroke: selected ? "#FBBF24" : "#d97706",
+        badge: "#78350f",
+        badgeText: "#FEF3C7",
+        valueText: "#FBBF24",
         label: "STALE",
       };
     default:
       return {
-        fill: "#1c1713",
-        stroke: selected ? "#f7e6c4" : "rgba(231, 189, 100, 0.55)",
-        badge: "rgba(231, 189, 100, 0.2)",
-        badgeText: "#f7e6c4",
-        valueText: "#e7bd64",
+        fill: "#130F0A",
+        stroke: selected ? "#F7F2EA" : "rgba(240, 198, 110, 0.58)",
+        badge: "rgba(74, 222, 128, 0.16)",
+        badgeText: "#4ADE80",
+        valueText: "#F0C66E",
         label: "ACTIVE",
       };
   }
@@ -145,14 +145,14 @@ export function DagCanvas({
 
   return (
     <div className="flex flex-col h-full min-w-0">
-      <div className="flex items-center justify-between gap-2 pb-2 mb-2" style={{ borderBottom: "1px solid rgba(231,189,100,0.12)" }}>
-        <div className="text-[11px] font-medium uppercase tracking-[0.16em]" style={{ color: "rgba(245,244,247,0.72)" }}>
+      <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5" style={{ borderBottom: "1px solid rgba(240,198,110,0.16)" }}>
+        <div className="text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: "#CBC0B0" }}>
           Interactive Dependency Graph
         </div>
-        <div className="text-[11px] font-mono-tabular" style={{ color: "rgba(245,244,247,0.52)" }}>
+        <div className="text-[12px] font-mono-tabular" style={{ color: "#A39686" }}>
           {visibleNodes.length} nodes
           {report.failedProvenanceIds.length > 0 && (
-            <span className="ml-2 font-semibold" style={{ color: "#ef4444" }}>
+            <span className="ml-2 font-semibold" style={{ color: "#FF6B5B" }}>
               · {report.failedProvenanceIds.length} rejected
             </span>
           )}
@@ -160,15 +160,15 @@ export function DagCanvas({
       </div>
 
       <div
-        className="overflow-x-auto rvm-scroll rounded-xl flex-1"
+        className="overflow-x-auto rvm-scroll rounded-xl flex-1 min-h-[380px] flex items-center"
         style={{
-          backgroundColor: "#110e0b",
-          border: "1px solid rgba(231, 189, 100, 0.12)",
+          backgroundColor: "#0C0906",
+          border: "1px solid rgba(240, 198, 110, 0.16)",
         }}
       >
         <svg
           viewBox={`0 0 716 ${viewBoxH}`}
-          className={`w-full h-auto block ${expanded ? "min-w-[660px]" : "min-w-[560px]"}`}
+          className={`w-full h-auto min-h-[380px] block ${expanded ? "min-w-[680px]" : "min-w-[580px]"}`}
           role="img"
           aria-label="RedlineVM compiled dependency graph"
         >
@@ -273,42 +273,42 @@ export function DagCanvas({
                 />
                 <text
                   x={13}
-                  y={16.5}
-                  fontSize={8.2}
+                  y={17}
+                  fontSize={9.2}
                   fontWeight={600}
                   fill={colors.badgeText}
-                  fontFamily="'Geist Mono', monospace"
+                  fontFamily="'JetBrains Mono', monospace"
                 >
                   {colors.label}
                 </text>
                 <text
                   x={NODE_W - 8}
-                  y={16.5}
-                  fontSize={8.2}
-                  fill="rgba(245,244,247,0.48)"
+                  y={17}
+                  fontSize={8.8}
+                  fill="#A39686"
                   textAnchor="end"
-                  fontFamily="'Geist Mono', monospace"
+                  fontFamily="'JetBrains Mono', monospace"
                 >
                   v{node.version} · {node.kind === "SCENARIO_INPUT" ? "INPUT" : node.kind}
                 </text>
                 <text
                   x={9}
-                  y={35}
-                  fontSize={10.2}
-                  fontWeight={500}
-                  fill="#f5f4f7"
-                  fontFamily="'Geist Sans', sans-serif"
+                  y={36}
+                  fontSize={11}
+                  fontWeight={600}
+                  fill="#F7F2EA"
+                  fontFamily="'Inter', sans-serif"
                 >
-                  {truncateLabel(node.label, 30)}
+                  {truncateLabel(node.label, 28)}
                 </text>
                 {valueStr && (
                   <text
                     x={9}
-                    y={49}
-                    fontSize={9.6}
+                    y={50}
+                    fontSize={10.4}
                     fontWeight={600}
                     fill={colors.valueText}
-                    fontFamily="'Geist Mono', monospace"
+                    fontFamily="'JetBrains Mono', monospace"
                   >
                     {valueStr}
                   </text>
@@ -319,24 +319,24 @@ export function DagCanvas({
         </svg>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 text-[10px] font-mono-tabular" style={{ color: "rgba(245,244,247,0.56)" }}>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2.5 text-[11.5px] font-mono-tabular" style={{ color: "#CBC0B0" }}>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#e7bd64" }} /> ACTIVE
+          <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: "#4ADE80" }} /> ACTIVE
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#78716c" }} /> SUPERSEDED
+          <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: "#78716c" }} /> SUPERSEDED
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#f59e0b" }} /> STALE
+          <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: "#FBBF24" }} /> STALE
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#dc2626" }} /> REJECTED
+          <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: "#FF6B5B" }} /> REJECTED
         </span>
         <span className="ml-auto inline-flex items-center gap-1.5">
-          <span className="w-4 border-t" style={{ borderColor: "rgba(231,189,100,0.55)" }} /> DEPENDS_ON
+          <span className="w-4 border-t" style={{ borderColor: "rgba(240,198,110,0.65)" }} /> DEPENDS_ON
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-4 border-t border-dashed" style={{ borderColor: "#78716c" }} /> OVERRIDES
+          <span className="w-4 border-t border-dashed" style={{ borderColor: "#A39686" }} /> OVERRIDES
         </span>
       </div>
     </div>

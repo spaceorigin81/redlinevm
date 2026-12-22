@@ -127,38 +127,38 @@ export function ReceiptVerifierModal({
         className="w-full max-w-2xl max-h-[82vh] flex flex-col overflow-hidden"
         style={{
           backgroundColor: "#151210",
-          border: failed > 0 ? "1px solid #ef4444" : "1px solid rgba(231,189,100,0.34)",
+          border: failed > 0 ? "1px solid #FF6B5B" : "1px solid rgba(231,189,100,0.34)",
           borderRadius: "14px",
         }}
       >
         <div
           className="px-4 py-3 flex items-center justify-between gap-2"
-          style={{ backgroundColor: "#110e0b", borderBottom: "1px solid rgba(231,189,100,0.16)" }}
+          style={{ backgroundColor: "#0C0906", borderBottom: "1px solid rgba(231,189,100,0.16)" }}
         >
           <div>
-            <h3 className="text-[13px] font-semibold" style={{ color: "#f5f4f7" }}>
+            <h3 className="text-[14.5px] font-semibold" style={{ color: "#F7F2EA" }}>
               In-Browser Cryptographic Receipt Verifier
             </h3>
-            <p className="text-[10px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.52)" }}>
+            <p className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
               Re-verifies SHA-256 byte slices &amp; SpanGate rules locally — zero terminal needed.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="px-2.5 py-1 text-[11px] font-mono-tabular cursor-pointer"
-            style={{ backgroundColor: "#1c1713", color: "#f5f4f7", border: "1px solid rgba(231,189,100,0.22)" }}
+            className="px-2.5 py-1 text-[12px] font-mono-tabular cursor-pointer"
+            style={{ backgroundColor: "#130F0A", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.22)" }}
           >
             Close ×
           </button>
         </div>
 
-        <div className="p-4 space-y-3 overflow-y-auto rvm-scroll text-xs">
+        <div className="p-4 space-y-3 overflow-y-auto rvm-scroll text-[14px]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <label
-                className="px-2.5 py-1 text-[10.5px] font-mono-tabular font-semibold cursor-pointer"
-                style={{ backgroundColor: "#1c1713", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.3)" }}
+                className="px-2.5 py-1 text-[12px] font-mono-tabular font-semibold cursor-pointer"
+                style={{ backgroundColor: "#130F0A", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.3)" }}
               >
                 Load Receipt (.json)
                 <input
@@ -177,18 +177,18 @@ export function ReceiptVerifierModal({
                   setReceipt(currentReceipt);
                   setTampered(false);
                 }}
-                className="px-2.5 py-1 text-[10.5px] font-mono-tabular cursor-pointer"
-                style={{ backgroundColor: "#110e0b", color: "rgba(245,244,247,0.78)", border: "1px solid rgba(231,189,100,0.18)" }}
+                className="px-2.5 py-1 text-[12px] font-mono-tabular cursor-pointer"
+                style={{ backgroundColor: "#0C0906", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.18)" }}
               >
                 Use Active Deal
               </button>
               <button
                 type="button"
                 onClick={() => setTampered((p) => !p)}
-                className="px-2.5 py-1 text-[10.5px] font-mono-tabular font-semibold cursor-pointer"
+                className="px-2.5 py-1 text-[12px] font-mono-tabular font-semibold cursor-pointer"
                 style={
                   tampered
-                    ? { backgroundColor: "#dc2626", color: "#fef2f2", border: "1px solid #ef4444" }
+                    ? { backgroundColor: "#dc2626", color: "#fef2f2", border: "1px solid #FF6B5B" }
                     : { backgroundColor: "rgba(239,68,68,0.12)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.42)" }
                 }
               >
@@ -196,11 +196,11 @@ export function ReceiptVerifierModal({
               </button>
             </div>
             <span
-              className="text-[10px] font-mono-tabular font-semibold px-2 py-0.5"
+              className="text-[11.5px] font-mono-tabular font-semibold px-2 py-0.5"
               style={
                 failed === 0
-                  ? { backgroundColor: "rgba(231,189,100,0.14)", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.4)" }
-                  : { backgroundColor: "rgba(239,68,68,0.16)", color: "#fecaca", border: "1px solid #ef4444" }
+                  ? { backgroundColor: "rgba(231,189,100,0.14)", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.4)" }
+                  : { backgroundColor: "rgba(239,68,68,0.16)", color: "#fecaca", border: "1px solid #FF6B5B" }
               }
             >
               {failed === 0 ? `ALL ${results.length} CHECKS VERIFIED` : `${failed} CHECK(S) REJECTED`}
@@ -208,26 +208,26 @@ export function ReceiptVerifierModal({
           </div>
 
           {fileError && (
-            <div className="p-2 text-[10.5px] font-mono-tabular" style={{ backgroundColor: "rgba(239,68,68,0.1)", color: "#fecaca" }}>
+            <div className="p-2 text-[12px] font-mono-tabular" style={{ backgroundColor: "rgba(239,68,68,0.1)", color: "#fecaca" }}>
               {fileError}
             </div>
           )}
 
-          <div className="space-y-1.5 font-mono-tabular text-[10px]">
+          <div className="space-y-1.5 font-mono-tabular text-[11.5px]">
             {results.map((r) => (
               <div
                 key={r.id}
                 className="p-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
                 style={{
-                  backgroundColor: r.passed ? "#110e0b" : "rgba(239,68,68,0.08)",
-                  borderLeft: `2px solid ${r.passed ? "#e7bd64" : "#ef4444"}`,
+                  backgroundColor: r.passed ? "#0C0906" : "rgba(239,68,68,0.08)",
+                  borderLeft: `2px solid ${r.passed ? "#F0C66E" : "#FF6B5B"}`,
                 }}
               >
                 <div>
-                  <div className="font-semibold" style={{ color: r.passed ? "#f7e6c4" : "#fecaca" }}>
+                  <div className="font-semibold" style={{ color: r.passed ? "#F7F2EA" : "#fecaca" }}>
                     {r.passed ? "PASS" : "FAIL"} · {r.label}
                   </div>
-                  <div style={{ color: "rgba(245,244,247,0.58)" }}>{r.detail}</div>
+                  <div style={{ color: "#CBC0B0" }}>{r.detail}</div>
                 </div>
               </div>
             ))}

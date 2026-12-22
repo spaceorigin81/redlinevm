@@ -131,52 +131,52 @@ export function BlastRadiusView({
   const constraints = DEAL_CONSTRAINTS[deal];
 
   return (
-    <div className="space-y-3 text-xs">
+    <div className="space-y-3 text-[14px]">
       {/* Header strip */}
       <div
         className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2"
         style={{
-          backgroundColor: "#110e0b",
+          backgroundColor: "#0C0906",
           border: "1px solid rgba(231,189,100,0.16)",
         }}
       >
         <div>
-          <div className="text-[11px] font-mono-tabular uppercase tracking-[0.14em]" style={{ color: "#e7bd64" }}>
+          <div className="text-[12px] font-mono-tabular uppercase tracking-[0.14em]" style={{ color: "#F0C66E" }}>
             Amendment Blast-Radius Diff · {deal === "itt" ? "ITT Inc. (v1 → v2)" : "Autodesk, Inc. (v1 → v2)"}
           </div>
-          <div className="text-[11px] mt-0.5" style={{ color: "rgba(245,244,247,0.58)" }}>
+          <div className="text-[12px] mt-0.5" style={{ color: "#CBC0B0" }}>
             Deterministic ripple audit across <code className="font-mono-tabular">OVERRIDES</code> and <code className="font-mono-tabular">DEPENDS_ON</code> edges. Click any row to open its Cryptographic Span Inspector.
           </div>
         </div>
-        <div className="flex items-center gap-2 text-[10px] font-mono-tabular">
+        <div className="flex items-center gap-2 text-[11.5px] font-mono-tabular">
           <span className="px-2 py-0.5" style={{ border: "1px solid rgba(239,68,68,0.4)", color: "#fca5a5" }}>
             {overrideRows.length} OVERRIDDEN
           </span>
           <span className="px-2 py-0.5" style={{ border: "1px solid rgba(245,158,11,0.4)", color: "#fde68a" }}>
             {staleNodes.length} STALE
           </span>
-          <span className="px-2 py-0.5" style={{ border: "1px solid rgba(231,189,100,0.35)", color: "#f7e6c4" }}>
+          <span className="px-2 py-0.5" style={{ border: "1px solid rgba(231,189,100,0.35)", color: "#F7F2EA" }}>
             {constraints.length} NEW RULES
           </span>
         </div>
       </div>
 
       {/* 1. OVERRIDDEN CLAUSES */}
-      <section style={{ border: "1px solid rgba(231,189,100,0.16)", backgroundColor: "#1c1713" }}>
+      <section style={{ border: "1px solid rgba(231,189,100,0.16)", backgroundColor: "#130F0A" }}>
         <div
-          className="px-3 py-2 text-[10px] font-mono-tabular uppercase tracking-[0.16em]"
-          style={{ borderBottom: "1px solid rgba(231,189,100,0.14)", color: "#fca5a5", backgroundColor: "#14100d" }}
+          className="px-3 py-2 text-[11.5px] font-mono-tabular uppercase tracking-[0.16em]"
+          style={{ borderBottom: "1px solid rgba(231,189,100,0.14)", color: "#fca5a5", backgroundColor: "#0C0906" }}
         >
           1 · Overridden Clauses (v1 Struck / Superseded → v2 Active)
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
-            <thead className="text-[10px] font-mono-tabular uppercase" style={{ color: "rgba(245,244,247,0.48)", borderBottom: "1px solid rgba(231,189,100,0.1)" }}>
+            <thead className="text-[11.5px] font-mono-tabular uppercase" style={{ color: "#A39686", borderBottom: "1px solid rgba(231,189,100,0.1)" }}>
               <tr>
-                <th className="py-2 px-3 font-medium">v1 Prior Clause</th>
-                <th className="py-2 px-3 font-medium">v1 Value / Quote</th>
-                <th className="py-2 px-3 font-medium">v2 Replacement Clause</th>
-                <th className="py-2 px-3 font-medium">v2 Active Value / Quote</th>
+                <th className="py-3 px-4 font-medium">v1 Prior Clause</th>
+                <th className="py-3 px-4 font-medium">v1 Value / Quote</th>
+                <th className="py-3 px-4 font-medium">v2 Replacement Clause</th>
+                <th className="py-3 px-4 font-medium">v2 Active Value / Quote</th>
               </tr>
             </thead>
             <tbody>
@@ -187,34 +187,34 @@ export function BlastRadiusView({
                   className="cursor-pointer transition-colors hover:bg-[rgba(231,189,100,0.06)]"
                   style={{ borderBottom: "1px solid rgba(231,189,100,0.08)" }}
                 >
-                  <td className="py-2.5 px-3 align-top">
+                  <td className="py-3 px-4 align-top">
                     <div className="font-medium line-through" style={{ color: "#fca5a5" }}>
                       {oldNode.label}
                     </div>
-                    <div className="text-[9.5px] font-mono-tabular mt-0.5" style={{ color: "rgba(245,244,247,0.42)" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#A39686" }}>
                       {oldNode.id}
                     </div>
                   </td>
-                  <td className="py-2.5 px-3 align-top font-mono-tabular text-[10.5px]" style={{ color: "#ef4444" }}>
+                  <td className="py-3 px-4 align-top font-mono-tabular text-[12px]" style={{ color: "#FF6B5B" }}>
                     <span className="line-through">
                       {oldVal !== "—" ? oldVal : oldNode.span?.verbatimQuote.slice(0, 56) ?? "—"}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 align-top">
-                    <div className="font-medium" style={{ color: "#f7e6c4" }}>
+                  <td className="py-3 px-4 align-top">
+                    <div className="font-medium" style={{ color: "#F7F2EA" }}>
                       {newNode.label}
                     </div>
-                    <div className="text-[9.5px] font-mono-tabular mt-0.5" style={{ color: "#e7bd64" }}>
+                    <div className="text-[11.5px] font-mono-tabular mt-0.5" style={{ color: "#F0C66E" }}>
                       {newNode.span?.sectionRef ?? newNode.id}
                     </div>
                   </td>
                   <td
-                    className="py-2.5 px-3 align-top font-mono-tabular text-[10.5px]"
+                    className="py-3 px-4 align-top font-mono-tabular text-[12px]"
                     style={{
-                      color: "#f7e6c4",
+                      color: "#F7F2EA",
                       textDecorationLine: "underline",
                       textDecorationStyle: "double",
-                      textDecorationColor: "#e7bd64",
+                      textDecorationColor: "#F0C66E",
                       textUnderlineOffset: "3px",
                     }}
                   >
@@ -228,26 +228,26 @@ export function BlastRadiusView({
       </section>
 
       {/* 2. INVALIDATED (STALE) DOWNSTREAM FORMULAS */}
-      <section style={{ border: "1px solid rgba(231,189,100,0.16)", backgroundColor: "#1c1713" }}>
+      <section style={{ border: "1px solid rgba(231,189,100,0.16)", backgroundColor: "#130F0A" }}>
         <div
-          className="px-3 py-2 text-[10px] font-mono-tabular uppercase tracking-[0.16em]"
-          style={{ borderBottom: "1px solid rgba(231,189,100,0.14)", color: "#fde68a", backgroundColor: "#14100d" }}
+          className="px-3 py-2 text-[11.5px] font-mono-tabular uppercase tracking-[0.16em]"
+          style={{ borderBottom: "1px solid rgba(231,189,100,0.14)", color: "#fde68a", backgroundColor: "#0C0906" }}
         >
           2 · Invalidated (STALE) Downstream Formulas
         </div>
         {staleNodes.length === 0 ? (
-          <div className="px-3 py-3 text-[11px] font-mono-tabular" style={{ color: "rgba(245,244,247,0.55)" }}>
+          <div className="px-3 py-3 text-[12px] font-mono-tabular" style={{ color: "#A39686" }}>
             Switch contract version to <strong>v2 Amended</strong> in the sidebar to see live stale-premise propagation (on {deal === "itt" ? "ITT v1 baseline formulas are directly SUPERSEDED; on Autodesk the v1 Facility Fee turns STALE" : "Autodesk v1 Facility Fee turns STALE"}).
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
-              <thead className="text-[10px] font-mono-tabular uppercase" style={{ color: "rgba(245,244,247,0.48)", borderBottom: "1px solid rgba(231,189,100,0.1)" }}>
+              <thead className="text-[11.5px] font-mono-tabular uppercase" style={{ color: "#A39686", borderBottom: "1px solid rgba(231,189,100,0.1)" }}>
                 <tr>
-                  <th className="py-2 px-3 font-medium">Node</th>
-                  <th className="py-2 px-3 font-medium">Status</th>
-                  <th className="py-2 px-3 font-medium">Formula</th>
-                  <th className="py-2 px-3 font-medium">Propagation Reason</th>
+                  <th className="py-3 px-4 font-medium">Node</th>
+                  <th className="py-3 px-4 font-medium">Status</th>
+                  <th className="py-3 px-4 font-medium">Formula</th>
+                  <th className="py-3 px-4 font-medium">Propagation Reason</th>
                 </tr>
               </thead>
               <tbody>
@@ -260,19 +260,19 @@ export function BlastRadiusView({
                       className="cursor-pointer hover:bg-[rgba(245,158,11,0.06)]"
                       style={{ borderBottom: "1px solid rgba(231,189,100,0.08)" }}
                     >
-                      <td className="py-2.5 px-3 font-medium" style={{ color: "#f5f4f7" }}>
+                      <td className="py-3 px-4 font-medium" style={{ color: "#F7F2EA" }}>
                         {sn.label}
-                        <div className="text-[9.5px] font-mono-tabular" style={{ color: "rgba(245,244,247,0.42)" }}>
+                        <div className="text-[11.5px] font-mono-tabular" style={{ color: "#A39686" }}>
                           {sn.id}
                         </div>
                       </td>
-                      <td className="py-2.5 px-3 font-mono-tabular text-[10px]" style={{ color: "#f59e0b" }}>
+                      <td className="py-3 px-4 font-mono-tabular text-[11.5px]" style={{ color: "#FBBF24" }}>
                         STALE
                       </td>
-                      <td className="py-2.5 px-3 font-mono-tabular text-[10px]" style={{ color: "rgba(245,244,247,0.72)" }}>
+                      <td className="py-3 px-4 font-mono-tabular text-[11.5px]" style={{ color: "#CBC0B0" }}>
                         {sn.formula ?? "—"}
                       </td>
-                      <td className="py-2.5 px-3 text-[10.5px]" style={{ color: "#fde68a" }}>
+                      <td className="py-3 px-4 text-[12px]" style={{ color: "#fde68a" }}>
                         {ev?.rejectionReason ?? "Upstream premise superseded or failed provenance."}
                       </td>
                     </tr>
@@ -285,21 +285,21 @@ export function BlastRadiusView({
       </section>
 
       {/* 3. NEW CONSTRAINTS / DEADLINES */}
-      <section style={{ border: "1px solid rgba(231,189,100,0.16)", backgroundColor: "#1c1713" }}>
+      <section style={{ border: "1px solid rgba(231,189,100,0.16)", backgroundColor: "#130F0A" }}>
         <div
-          className="px-3 py-2 text-[10px] font-mono-tabular uppercase tracking-[0.16em]"
-          style={{ borderBottom: "1px solid rgba(231,189,100,0.14)", color: "#e7bd64", backgroundColor: "#14100d" }}
+          className="px-3 py-2 text-[11.5px] font-mono-tabular uppercase tracking-[0.16em]"
+          style={{ borderBottom: "1px solid rgba(231,189,100,0.14)", color: "#F0C66E", backgroundColor: "#0C0906" }}
         >
           3 · New Constraints, Deadlines &amp; Ownership
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
-            <thead className="text-[10px] font-mono-tabular uppercase" style={{ color: "rgba(245,244,247,0.48)", borderBottom: "1px solid rgba(231,189,100,0.1)" }}>
+            <thead className="text-[11.5px] font-mono-tabular uppercase" style={{ color: "#A39686", borderBottom: "1px solid rgba(231,189,100,0.1)" }}>
               <tr>
-                <th className="py-2 px-3 font-medium">Constraint / Deadline</th>
-                <th className="py-2 px-3 font-medium">Rule Summary</th>
-                <th className="py-2 px-3 font-medium">Owner</th>
-                <th className="py-2 px-3 font-medium">Section</th>
+                <th className="py-3 px-4 font-medium">Constraint / Deadline</th>
+                <th className="py-3 px-4 font-medium">Rule Summary</th>
+                <th className="py-3 px-4 font-medium">Owner</th>
+                <th className="py-3 px-4 font-medium">Section</th>
               </tr>
             </thead>
             <tbody>
@@ -310,16 +310,16 @@ export function BlastRadiusView({
                   className="cursor-pointer hover:bg-[rgba(231,189,100,0.06)]"
                   style={{ borderBottom: "1px solid rgba(231,189,100,0.08)" }}
                 >
-                  <td className="py-2.5 px-3 font-medium align-top" style={{ color: "#f7e6c4" }}>
+                  <td className="py-3 px-4 font-medium align-top" style={{ color: "#F7F2EA" }}>
                     {c.clause}
                   </td>
-                  <td className="py-2.5 px-3 align-top leading-snug" style={{ color: "rgba(245,244,247,0.74)" }}>
+                  <td className="py-3 px-4 align-top leading-snug" style={{ color: "#CBC0B0" }}>
                     {c.constraint}
                   </td>
-                  <td className="py-2.5 px-3 align-top font-mono-tabular text-[9.5px] whitespace-nowrap" style={{ color: "#e7bd64" }}>
+                  <td className="py-3 px-4 align-top font-mono-tabular text-[11.5px] whitespace-nowrap" style={{ color: "#F0C66E" }}>
                     {c.owner}
                   </td>
-                  <td className="py-2.5 px-3 align-top font-mono-tabular text-[10px] whitespace-nowrap" style={{ color: "rgba(245,244,247,0.52)" }}>
+                  <td className="py-3 px-4 align-top font-mono-tabular text-[11.5px] whitespace-nowrap" style={{ color: "#A39686" }}>
                     {c.sectionRef}
                   </td>
                 </tr>

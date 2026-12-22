@@ -14,7 +14,8 @@ import { WebGLFibresEngine } from "./engine/webgl-fibres";
 export function App(): ReactElement {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<WebGLFibresEngine | null>(null);
-  const [wbTab, setWbTab] = useState<WorkbenchTab>("itt");
+  const [wbTab, setWbTab] = useState<WorkbenchTab>("universal");
+  const [wbFullscreen, setWbFullscreen] = useState<boolean>(false);
   const [timeline, setTimeline] = useState<TimelineFrameState>(() =>
     computeTimelineState(
       0,
@@ -90,9 +91,12 @@ export function App(): ReactElement {
     window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
   }
 
-  function openWorkbench(tab: WorkbenchTab): void {
+  function openWorkbench(tab: WorkbenchTab, enterFullscreen = false): void {
     setWbTab(tab);
     scrollToTau(22.6);
+    if (enterFullscreen) {
+      setWbFullscreen(true);
+    }
   }
 
   const primaryWipePct = Math.round((1 - timeline.heroPrimaryWipe) * 1000) / 10;
@@ -153,10 +157,10 @@ export function App(): ReactElement {
               <span className="max-[820px]:text-[16px]">RedlineVM</span>
             </span>
             <span
-              className="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded"
+              className="font-mono-tabular text-[11.5px] px-2 py-0.5 rounded"
               style={{
-                color: "rgba(245,244,247,0.52)",
-                border: "1px solid rgba(231,189,100,0.2)",
+                color: "#CBC0B0",
+                border: "1px solid rgba(240,198,110,0.22)",
               }}
             >
               MIT
@@ -206,7 +210,7 @@ export function App(): ReactElement {
 
           <button
             type="button"
-            onClick={() => openWorkbench("itt")}
+            onClick={() => openWorkbench("universal", true)}
             className="rvm-pill-dark shrink-0"
           >
             Launch Workbench
@@ -270,7 +274,7 @@ export function App(): ReactElement {
           <div className="flex flex-wrap items-center gap-[calc(14*var(--u))] max-[820px]:gap-2.5 mt-[calc(28*var(--u))] max-[820px]:mt-5">
             <button
               type="button"
-              onClick={() => openWorkbench("itt")}
+              onClick={() => openWorkbench("universal", false)}
               className="rvm-pill-primary"
               style={{
                 clipPath: `inset(0 ${primaryWipePct}% 0 0 round 999px)`,
@@ -397,27 +401,41 @@ export function App(): ReactElement {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: "calc(82 * var(--u)) calc(16 * var(--u)) calc(20 * var(--u))",
-            perspective: "calc(1400 * var(--u))",
+            padding: wbFullscreen
+              ? "0"
+              : "calc(76 * var(--u)) 2vw calc(18 * var(--u))",
+            perspective: wbFullscreen ? "none" : "calc(1400 * var(--u))",
             pointerEvents: "none",
-            zIndex: 20,
+            zIndex: wbFullscreen ? 50 : 20,
           }}
-          className="max-[820px]:!pt-[70px] max-[820px]:!px-3 max-[820px]:!pb-3"
+          className="max-[820px]:!pt-[70px] max-[820px]:!px-2 max-[820px]:!pb-2"
         >
           <div
-            style={{
-              width: "min(96vw, calc(1262 * var(--u)))",
-              opacity: timeline.wbOpacity,
-              visibility: timeline.wbOpacity > 0.005 ? "visible" : "hidden",
-              transformOrigin: "top center",
-              transform: `translate3d(0, ${timeline.wbTranslateYVh}vh, 0) rotateX(${timeline.wbRotateXDeg}deg)`,
-              willChange: "transform, opacity",
-            }}
+            style={
+              wbFullscreen
+                ? {
+                    width: "100vw",
+                    height: "100vh",
+                    opacity: 1,
+                    visibility: "visible",
+                  }
+                : {
+                    width: "96vw",
+                    maxWidth: "1600px",
+                    opacity: timeline.wbOpacity,
+                    visibility: timeline.wbOpacity > 0.005 ? "visible" : "hidden",
+                    transformOrigin: "top center",
+                    transform: `translate3d(0, ${timeline.wbTranslateYVh}vh, 0) rotateX(${timeline.wbRotateXDeg}deg)`,
+                    willChange: "transform, opacity",
+                  }
+            }
           >
             <Workbench
               tab={wbTab}
               onTabChange={setWbTab}
-              interactive={timeline.wbInteractive}
+              interactive={wbFullscreen || timeline.wbInteractive}
+              fullscreen={wbFullscreen}
+              onToggleFullscreen={() => setWbFullscreen((p) => !p)}
             />
           </div>
         </div>

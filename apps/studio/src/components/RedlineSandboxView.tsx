@@ -64,7 +64,7 @@ function renderHighlightedFusions(text: string): ReactElement[] {
         style={{
           backgroundColor: "rgba(239,68,68,0.28)",
           color: "#fecaca",
-          borderBottom: "1px solid #ef4444",
+          borderBottom: "1px solid #FF6B5B",
         }}
       >
         {part}
@@ -99,17 +99,17 @@ export function RedlineSandboxView(): ReactElement {
   const insCount = nonBoundarySegs.filter((s) => s.markup === "INSERTED").length;
 
   return (
-    <div className="space-y-3 text-xs">
+    <div className="space-y-3 text-[14px]">
       {/* Presets & legend bar */}
       <div
         className="px-3.5 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5"
         style={{
-          backgroundColor: "#110e0b",
+          backgroundColor: "#0C0906",
           border: "1px solid rgba(231,189,100,0.16)",
         }}
       >
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] font-mono-tabular uppercase tracking-[0.14em] mr-1" style={{ color: "#e7bd64" }}>
+          <span className="text-[11.5px] font-mono-tabular uppercase tracking-[0.14em] mr-1" style={{ color: "#F0C66E" }}>
             Real SEC Presets:
           </span>
           {STUDIO_BUNDLE.sandboxPresets.map((p) => (
@@ -121,17 +121,17 @@ export function RedlineSandboxView(): ReactElement {
                 setLegendKey(p.legendId);
                 setActivePresetLabel(p.sourceRef);
               }}
-              className="px-2.5 py-1 text-[10.5px] font-mono-tabular cursor-pointer transition"
+              className="px-2.5 py-1 text-[12px] font-mono-tabular cursor-pointer transition"
               style={
                 activePresetLabel === p.sourceRef
                   ? {
-                      background: "linear-gradient(135deg, #e7bd64, #a56e36)",
+                      background: "linear-gradient(135deg, #F0C66E, #a56e36)",
                       color: "#0e0904",
                       fontWeight: 600,
                     }
                   : {
-                      backgroundColor: "#1c1713",
-                      color: "rgba(245,244,247,0.78)",
+                      backgroundColor: "#130F0A",
+                      color: "#F7F2EA",
                       border: "1px solid rgba(231,189,100,0.2)",
                     }
               }
@@ -141,19 +141,19 @@ export function RedlineSandboxView(): ReactElement {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 text-[10.5px] font-mono-tabular shrink-0">
-          <label htmlFor="sb-legend" style={{ color: "rgba(245,244,247,0.52)" }}>
+        <div className="flex items-center gap-2 text-[12px] font-mono-tabular shrink-0">
+          <label htmlFor="sb-legend" style={{ color: "#A39686" }}>
             Legend:
           </label>
           <select
             id="sb-legend"
             value={legendKey}
             onChange={(e) => setLegendKey(e.target.value as SandboxLegendKey)}
-            className="px-2 py-1 text-[10.5px] font-mono-tabular focus:outline-none"
+            className="px-2 py-1 text-[12px] font-mono-tabular focus:outline-none"
             style={{
-              backgroundColor: "#1c1713",
+              backgroundColor: "#130F0A",
               border: "1px solid rgba(231,189,100,0.28)",
-              color: "#f7e6c4",
+              color: "#F7F2EA",
             }}
           >
             <option value="autodesk">AUTODESK_LEGEND</option>
@@ -164,15 +164,15 @@ export function RedlineSandboxView(): ReactElement {
       </div>
 
       {/* Paste box */}
-      <div style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.14)" }}>
+      <div style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.14)" }}>
         <div
-          className="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tabular"
-          style={{ borderBottom: "1px solid rgba(231,189,100,0.12)", color: "rgba(245,244,247,0.56)", backgroundColor: "#14100d" }}
+          className="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono-tabular"
+          style={{ borderBottom: "1px solid rgba(231,189,100,0.12)", color: "#CBC0B0", backgroundColor: "#0C0906" }}
         >
           <span>RAW SEC REDLINE HTML INPUT · {activePresetLabel}</span>
           <span>
             {parsed.byteLength} bytes · SHA-256{" "}
-            <span style={{ color: "#f7e6c4" }}>{parsed.docHash.slice(0, 16)}…</span>
+            <span style={{ color: "#F7F2EA" }}>{parsed.docHash.slice(0, 16)}…</span>
           </span>
         </div>
         <textarea
@@ -184,10 +184,10 @@ export function RedlineSandboxView(): ReactElement {
           }}
           rows={4}
           spellCheck={false}
-          className="w-full p-3 text-[11px] font-mono-tabular leading-relaxed focus:outline-none resize-y"
+          className="w-full p-3 text-[12px] font-mono-tabular leading-relaxed focus:outline-none resize-y"
           style={{
             backgroundColor: "#0e0904",
-            color: "rgba(245,244,247,0.84)",
+            color: "#F7F2EA",
           }}
         />
       </div>
@@ -201,10 +201,10 @@ export function RedlineSandboxView(): ReactElement {
             border: "1px solid rgba(239,68,68,0.32)",
           }}
         >
-          <div className="text-[9.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#ef4444" }}>
+          <div className="text-[11.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#FF6B5B" }}>
             1 · Plain-Text Fetch (Broken)
           </div>
-          <div className="text-[11px] font-mono-tabular leading-relaxed whitespace-pre-wrap break-words" style={{ color: "rgba(245,244,247,0.82)" }}>
+          <div className="text-[12px] font-mono-tabular leading-relaxed whitespace-pre-wrap break-words" style={{ color: "#F7F2EA" }}>
             {renderHighlightedFusions(parsed.plainNaive || "(empty)")}
           </div>
         </div>
@@ -212,19 +212,19 @@ export function RedlineSandboxView(): ReactElement {
         <div
           className="p-3 space-y-1.5"
           style={{
-            backgroundColor: "#1c1713",
+            backgroundColor: "#130F0A",
             border: "1px solid rgba(231,189,100,0.18)",
           }}
         >
-          <div className="text-[9.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#fca5a5" }}>
+          <div className="text-[11.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#fca5a5" }}>
             2 · Reconstructed Base (INSERTED stripped)
           </div>
-          <div className="text-[11px] font-mono-tabular leading-relaxed whitespace-pre-wrap break-words" style={{ color: "rgba(245,244,247,0.82)" }}>
+          <div className="text-[12px] font-mono-tabular leading-relaxed whitespace-pre-wrap break-words" style={{ color: "#F7F2EA" }}>
             {nonBoundarySegs
               .filter((s) => s.markup !== "INSERTED")
               .map((s, i) =>
                 s.markup === "DELETED" ? (
-                  <span key={i} className="line-through" style={{ color: "#ef4444" }}>
+                  <span key={i} className="line-through" style={{ color: "#FF6B5B" }}>
                     {s.text}
                   </span>
                 ) : (
@@ -241,10 +241,10 @@ export function RedlineSandboxView(): ReactElement {
             border: "1px solid rgba(231,189,100,0.32)",
           }}
         >
-          <div className="text-[9.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#e7bd64" }}>
+          <div className="text-[11.5px] font-mono-tabular uppercase tracking-[0.14em] font-semibold" style={{ color: "#F0C66E" }}>
             3 · Active Amended (DELETED stripped)
           </div>
-          <div className="text-[11px] font-mono-tabular leading-relaxed whitespace-pre-wrap break-words" style={{ color: "#f5f4f7" }}>
+          <div className="text-[12px] font-mono-tabular leading-relaxed whitespace-pre-wrap break-words" style={{ color: "#F7F2EA" }}>
             {nonBoundarySegs
               .filter((s) => s.markup !== "DELETED")
               .map((s, i) =>
@@ -252,10 +252,10 @@ export function RedlineSandboxView(): ReactElement {
                   <span
                     key={i}
                     style={{
-                      color: "#f7e6c4",
+                      color: "#F7F2EA",
                       textDecorationLine: "underline",
                       textDecorationStyle: "double",
-                      textDecorationColor: "#e7bd64",
+                      textDecorationColor: "#F0C66E",
                       textUnderlineOffset: "3px",
                     }}
                   >
@@ -270,54 +270,54 @@ export function RedlineSandboxView(): ReactElement {
       </div>
 
       {/* Live Segment Byte-Offset & SHA-256 Table */}
-      <div style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.14)" }}>
+      <div style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.14)" }}>
         <div
-          className="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tabular"
-          style={{ borderBottom: "1px solid rgba(231,189,100,0.12)", color: "rgba(245,244,247,0.56)", backgroundColor: "#14100d" }}
+          className="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono-tabular"
+          style={{ borderBottom: "1px solid rgba(231,189,100,0.12)", color: "#CBC0B0", backgroundColor: "#0C0906" }}
         >
           <span>PARSED SEGMENTS ({nonBoundarySegs.length})</span>
           <span>
-            <span style={{ color: "#ef4444" }}>DELETED={delCount}</span> ·{" "}
-            <span style={{ color: "#e7bd64" }}>INSERTED={insCount}</span> · runs live via @redlinevm/core
+            <span style={{ color: "#FF6B5B" }}>DELETED={delCount}</span> ·{" "}
+            <span style={{ color: "#F0C66E" }}>INSERTED={insCount}</span> · runs live via @redlinevm/core
           </span>
         </div>
         <div className="overflow-x-auto max-h-[190px] overflow-y-auto rvm-scroll">
-          <table className="w-full text-left border-collapse text-[10px] font-mono-tabular">
-            <thead style={{ color: "rgba(245,244,247,0.45)", borderBottom: "1px solid rgba(231,189,100,0.1)" }}>
+          <table className="w-full text-left border-collapse text-[11.5px] font-mono-tabular">
+            <thead className="sticky top-0 z-10" style={{ backgroundColor: "#0C0906", color: "#A39686", borderBottom: "1px solid rgba(231,189,100,0.1)" }}>
               <tr>
-                <th className="py-1.5 px-2.5 font-medium">Markup</th>
-                <th className="py-1.5 px-2.5 font-medium">Text</th>
-                <th className="py-1.5 px-2.5 font-medium">HTML Bytes</th>
-                <th className="py-1.5 px-2.5 font-medium">Evidence</th>
-                <th className="py-1.5 px-2.5 font-medium">SHA-256</th>
+                <th className="py-3 px-4 font-medium">Markup</th>
+                <th className="py-3 px-4 font-medium">Text</th>
+                <th className="py-3 px-4 font-medium">HTML Bytes</th>
+                <th className="py-3 px-4 font-medium">Evidence</th>
+                <th className="py-3 px-4 font-medium">SHA-256</th>
               </tr>
             </thead>
             <tbody>
               {nonBoundarySegs.slice(0, 24).map((s, idx) => (
                 <tr key={idx} style={{ borderBottom: "1px solid rgba(231,189,100,0.06)" }}>
                   <td
-                    className="py-1.5 px-2.5 whitespace-nowrap font-semibold"
+                    className="py-3 px-4 whitespace-nowrap font-semibold"
                     style={{
                       color:
                         s.markup === "DELETED"
-                          ? "#ef4444"
+                          ? "#FF6B5B"
                           : s.markup === "INSERTED"
-                            ? "#e7bd64"
-                            : "rgba(245,244,247,0.58)",
+                            ? "#F0C66E"
+                            : "#CBC0B0",
                     }}
                   >
                     {s.markup}
                   </td>
-                  <td className="py-1.5 px-2.5 max-w-[220px] truncate" style={{ color: "#f5f4f7" }}>
+                  <td className="py-3 px-4 max-w-[220px] truncate" style={{ color: "#F7F2EA" }}>
                     {s.text.trim()}
                   </td>
-                  <td className="py-1.5 px-2.5 whitespace-nowrap" style={{ color: "rgba(245,244,247,0.62)" }}>
+                  <td className="py-3 px-4 whitespace-nowrap" style={{ color: "#CBC0B0" }}>
                     [{s.htmlByteStart}..{s.htmlByteEnd}]
                   </td>
-                  <td className="py-1.5 px-2.5 max-w-[180px] truncate" style={{ color: "rgba(245,244,247,0.5)" }}>
+                  <td className="py-3 px-4 max-w-[180px] truncate" style={{ color: "#A39686" }}>
                     {s.htmlEvidence}
                   </td>
-                  <td className="py-1.5 px-2.5 whitespace-nowrap" style={{ color: "#f7e6c4" }}>
+                  <td className="py-3 px-4 whitespace-nowrap" style={{ color: "#F7F2EA" }}>
                     {s.rawHtmlSpanSha256.slice(0, 12)}…
                   </td>
                 </tr>

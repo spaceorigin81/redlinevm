@@ -37,7 +37,7 @@ export function Z3ProverView({
 
   if (!snap) {
     return (
-      <div className="p-4 text-xs" style={{ color: "rgba(245,244,247,0.65)" }}>
+      <div className="p-4 text-[14px]" style={{ color: "#CBC0B0" }}>
         Pre-computed Z3 snapshots not bundled. Run <code>services/engine/scripts/export_snapshots.py</code> and rebuild.
       </div>
     );
@@ -143,27 +143,27 @@ export function Z3ProverView({
   const activeMetrics = customBbMetrics ?? iq?.metrics;
 
   return (
-    <div className="space-y-3 text-xs">
+    <div className="space-y-3 text-[14px]">
       {/* Z3 Formal Prover */}
       <section
         className="p-3.5 space-y-2.5"
-        style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.24)" }}
+        style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.24)" }}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-[13px] font-medium" style={{ color: "#f5f4f7" }}>
+            <h3 className="text-[14.5px] font-medium" style={{ color: "#F7F2EA" }}>
               Z3 SMT Formal Prover &amp; Dynamic Auto-Covenant Compiler
             </h3>
-            <p className="text-[10.5px] mt-0.5" style={{ color: "rgba(245,244,247,0.56)" }}>
+            <p className="text-[12px] mt-0.5" style={{ color: "#CBC0B0" }}>
               Runs zero-LLM <code className="font-mono-tabular">z3-solver</code> proofs on ITT §2.01(d) <strong>and</strong> auto-extracted covenants from any uploaded <code className="font-mono-tabular">.docx</code> / <code className="font-mono-tabular">.pdf</code>.
             </p>
           </div>
           <span
-            className="text-[11px] font-mono-tabular font-semibold px-2.5 py-0.5"
+            className="text-[12px] font-mono-tabular font-semibold px-2.5 py-0.5"
             style={
               activeProof.status === "SAT"
-                ? { backgroundColor: "rgba(231,189,100,0.16)", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.45)" }
-                : { backgroundColor: "rgba(239,68,68,0.18)", color: "#fecaca", border: "1px solid #ef4444" }
+                ? { backgroundColor: "rgba(231,189,100,0.16)", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.45)" }
+                : { backgroundColor: "rgba(239,68,68,0.18)", color: "#fecaca", border: "1px solid #FF6B5B" }
             }
           >
             Z3: {activeProof.status}
@@ -184,12 +184,12 @@ export function Z3ProverView({
                 className="text-left px-2.5 py-1.5 cursor-pointer transition"
                 style={
                   active
-                    ? { background: "linear-gradient(135deg, #e7bd64, #a56e36)", color: "#0e0904" }
-                    : { backgroundColor: "#110e0b", color: "rgba(245,244,247,0.78)", border: "1px solid rgba(231,189,100,0.18)" }
+                    ? { background: "linear-gradient(135deg, #F0C66E, #a56e36)", color: "#0e0904" }
+                    : { backgroundColor: "#0C0906", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.18)" }
                 }
               >
-                <div className="text-[10.5px] font-semibold">{btn.label}</div>
-                <div className="text-[9.5px] font-mono-tabular" style={{ color: active ? "rgba(14,9,4,0.7)" : "rgba(245,244,247,0.46)" }}>
+                <div className="text-[12px] font-semibold">{btn.label}</div>
+                <div className="text-[11.5px] font-mono-tabular" style={{ color: active ? "rgba(14,9,4,0.7)" : "#A39686" }}>
                   {btn.sub}
                 </div>
               </button>
@@ -198,8 +198,8 @@ export function Z3ProverView({
         </div>
 
         {selectedProof === "leaseRate18Unsat" && (
-          <div className="flex flex-wrap items-center gap-2 p-2 font-mono-tabular text-[10.5px]" style={{ backgroundColor: "#110e0b", border: "1px solid rgba(231,189,100,0.2)" }}>
-            <span style={{ color: "rgba(245,244,247,0.7)" }}>Test billed late-fee rate (%):</span>
+          <div className="flex flex-wrap items-center gap-2 p-2 font-mono-tabular text-[12px]" style={{ backgroundColor: "#0C0906", border: "1px solid rgba(231,189,100,0.2)" }}>
+            <span style={{ color: "#CBC0B0" }}>Test billed late-fee rate (%):</span>
             <input
               type="number"
               min={1}
@@ -207,50 +207,50 @@ export function Z3ProverView({
               value={customRate}
               onChange={(e) => setCustomRate(Number(e.target.value))}
               className="w-16 px-2 py-0.5 text-right"
-              style={{ backgroundColor: "#1c1713", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.28)" }}
+              style={{ backgroundColor: "#130F0A", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.28)" }}
             />
             <button
               type="button"
               disabled={engineStatus !== "online"}
               onClick={() => void testCustomRate()}
               className="px-2.5 py-0.5 cursor-pointer font-semibold disabled:opacity-45"
-              style={{ background: "linear-gradient(135deg, #e7bd64, #a56e36)", color: "#0e0904" }}
+              style={{ background: "linear-gradient(135deg, #F0C66E, #a56e36)", color: "#0e0904" }}
             >
               Prove Live (/prove/dynamic)
             </button>
             {liveLeaseStatus && (
-              <span style={{ color: liveLeaseStatus.status === "UNSAT" ? "#fca5a5" : "#f7e6c4" }}>
+              <span style={{ color: liveLeaseStatus.status === "UNSAT" ? "#fca5a5" : "#F7F2EA" }}>
                 → Z3: {liveLeaseStatus.status} ({liveLeaseStatus.summary})
               </span>
             )}
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 text-[10.5px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 text-[12px]">
           {activeProof.status === "UNSAT" ? (
             <div className="p-3 space-y-1.5" style={{ backgroundColor: "rgba(239,68,68,0.06)", border: "1px solid rgba(239,68,68,0.32)" }}>
-              <div className="font-mono-tabular uppercase text-[9.5px] font-semibold" style={{ color: "#ef4444" }}>
+              <div className="font-mono-tabular uppercase text-[11.5px] font-semibold" style={{ color: "#FF6B5B" }}>
                 Minimal Conflict Core (solver.unsat_core)
               </div>
               {activeProof.unsat_core.map((c) => (
-                <div key={c.constraint_id} className="p-2" style={{ backgroundColor: "#110e0b" }}>
+                <div key={c.constraint_id} className="p-2" style={{ backgroundColor: "#0C0906" }}>
                   <div className="font-mono-tabular font-semibold" style={{ color: "#fecaca" }}>
                     {c.constraint_id} · {c.section_ref}
                   </div>
-                  <div style={{ color: "rgba(245,244,247,0.72)" }}>{c.label}</div>
+                  <div style={{ color: "#CBC0B0" }}>{c.label}</div>
                 </div>
               ))}
             </div>
           ) : (
             <div className="p-3 space-y-1.5" style={{ backgroundColor: "rgba(231,189,100,0.06)", border: "1px solid rgba(231,189,100,0.28)" }}>
-              <div className="font-mono-tabular uppercase text-[9.5px] font-semibold" style={{ color: "#e7bd64" }}>
+              <div className="font-mono-tabular uppercase text-[11.5px] font-semibold" style={{ color: "#F0C66E" }}>
                 SAT Mathematical Witness
               </div>
-              <div className="grid grid-cols-2 gap-1.5 font-mono-tabular text-[10px]">
+              <div className="grid grid-cols-2 gap-1.5 font-mono-tabular text-[11.5px]">
                 {Object.entries(activeProof.witness).map(([k, v]) => (
-                  <div key={k} className="px-2 py-1" style={{ backgroundColor: "#110e0b" }}>
-                    <span style={{ color: "rgba(245,244,247,0.48)" }}>{k}:</span>{" "}
-                    <span style={{ color: "#f7e6c4" }}>{typeof v === "number" ? v.toLocaleString("en-US") : String(v)}</span>
+                  <div key={k} className="px-2 py-1" style={{ backgroundColor: "#0C0906" }}>
+                    <span style={{ color: "#A39686" }}>{k}:</span>{" "}
+                    <span style={{ color: "#F7F2EA" }}>{typeof v === "number" ? v.toLocaleString("en-US") : String(v)}</span>
                   </div>
                 ))}
               </div>
@@ -259,27 +259,27 @@ export function Z3ProverView({
 
           <div className="space-y-2">
             {activeProof.counterfactual_repairs.length > 0 && (
-              <div className="p-3 space-y-1.5" style={{ backgroundColor: "#110e0b", border: "1px solid rgba(231,189,100,0.28)" }}>
-                <div className="font-mono-tabular uppercase text-[9.5px] font-semibold" style={{ color: "#e7bd64" }}>
+              <div className="p-3 space-y-1.5" style={{ backgroundColor: "#0C0906", border: "1px solid rgba(231,189,100,0.28)" }}>
+                <div className="font-mono-tabular uppercase text-[11.5px] font-semibold" style={{ color: "#F0C66E" }}>
                   Counterfactual Repair (z3.Optimize)
                 </div>
                 {Object.entries(activeProof.counterfactual_repairs[0]!.adjustments).map(([k, adj]) => (
-                  <div key={k} className="font-mono-tabular text-[10px]" style={{ color: "#f5f4f7" }}>
+                  <div key={k} className="font-mono-tabular text-[11.5px]" style={{ color: "#F7F2EA" }}>
                     <span style={{ color: "#fca5a5" }}>{k}</span>: {Number(adj.requested).toLocaleString("en-US")} →{" "}
-                    <span style={{ color: "#f7e6c4", fontWeight: 600 }}>{Number(adj.nearest_valid).toLocaleString("en-US")}</span>{" "}
-                    <span style={{ color: "rgba(245,244,247,0.48)" }}>(Δ {adj.delta > 0 ? "+" : ""}{adj.delta.toLocaleString("en-US")})</span>
+                    <span style={{ color: "#F7F2EA", fontWeight: 600 }}>{Number(adj.nearest_valid).toLocaleString("en-US")}</span>{" "}
+                    <span style={{ color: "#A39686" }}>(Δ {adj.delta > 0 ? "+" : ""}{adj.delta.toLocaleString("en-US")})</span>
                   </div>
                 ))}
               </div>
             )}
             {activeProof.non_formalizable.length > 0 && (
               <div className="p-3 space-y-1" style={{ backgroundColor: "rgba(245,158,11,0.06)", border: "1px solid rgba(245,158,11,0.3)" }}>
-                <div className="font-mono-tabular uppercase text-[9.5px] font-semibold" style={{ color: "#fde68a" }}>
+                <div className="font-mono-tabular uppercase text-[11.5px] font-semibold" style={{ color: "#fde68a" }}>
                   NON_FORMALIZABLE Boundary (Never Faked as Math)
                 </div>
                 {activeProof.non_formalizable.slice(0, 3).map((nf) => (
-                  <div key={nf.constraint_id} className="text-[10px]" style={{ color: "rgba(245,244,247,0.72)" }}>
-                    <strong style={{ color: "#f7e6c4" }}>{nf.label}</strong> ({nf.section_ref})
+                  <div key={nf.constraint_id} className="text-[11.5px]" style={{ color: "#CBC0B0" }}>
+                    <strong style={{ color: "#F7F2EA" }}>{nf.label}</strong> ({nf.section_ref})
                   </div>
                 ))}
               </div>
@@ -292,38 +292,38 @@ export function Z3ProverView({
       {iq && activeBb && activeMetrics && (
         <section
           className="p-3.5 space-y-2.5"
-          style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.18)" }}
+          style={{ backgroundColor: "#130F0A", border: "1px solid rgba(231,189,100,0.18)" }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-[13px] font-medium" style={{ color: "#f5f4f7" }}>
-                Native <code className="font-mono-tabular text-[#e7bd64]">@iqidis/blackboard-mcp</code> (v0.2.4) Amendment Mutator
+              <h3 className="text-[14.5px] font-medium" style={{ color: "#F7F2EA" }}>
+                Native <code className="font-mono-tabular text-[#F0C66E]">@iqidis/blackboard-mcp</code> (v0.2.4) Amendment Mutator
               </h3>
-              <p className="text-[10.5px] mt-0.5" style={{ color: "rgba(245,244,247,0.56)" }}>
+              <p className="text-[12px] mt-0.5" style={{ color: "#CBC0B0" }}>
                 Append-only mutation: invalidated v1 entries become <code className="font-mono-tabular">superseded</code>, dependents cascade to <code className="font-mono-tabular">disputed / stale_cascade</code>, and untouched clauses stay <code className="font-mono-tabular">active</code>.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5 font-mono-tabular">
-              <span className="px-2 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: "rgba(231,189,100,0.16)", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.38)" }}>
+              <span className="px-2 py-0.5 text-[11.5px] font-semibold" style={{ backgroundColor: "rgba(231,189,100,0.16)", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.38)" }}>
                 {mutated ? `${activeMetrics.recompute_saved_pct}% WARM SAVED (${activeMetrics.elapsed_ms}ms)` : "v1 BASE (24 ACTIVE)"}
               </span>
               <button
                 type="button"
                 onClick={() => setMutated((p) => !p)}
-                className="px-2.5 py-1 text-[10px] font-semibold cursor-pointer"
-                style={{ backgroundColor: "#110e0b", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.28)" }}
+                className="px-2.5 py-1 text-[11.5px] font-semibold cursor-pointer"
+                style={{ backgroundColor: "#0C0906", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.28)" }}
               >
                 {mutated ? "Show v1 Before" : "Apply v2 Mutation"}
               </button>
-              <label className="px-2.5 py-1 text-[10px] cursor-pointer" style={{ backgroundColor: "#110e0b", color: "rgba(245,244,247,0.78)", border: "1px solid rgba(231,189,100,0.2)" }}>
+              <label className="px-2.5 py-1 text-[11.5px] cursor-pointer" style={{ backgroundColor: "#0C0906", color: "#F7F2EA", border: "1px solid rgba(231,189,100,0.2)" }}>
                 Drop .blackboard JSON
                 <input type="file" accept=".json,application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleUploadBlackboard(f); }} />
               </label>
               <button
                 type="button"
                 onClick={downloadMutatedBlackboard}
-                className="px-2.5 py-1 text-[10px] font-semibold cursor-pointer"
-                style={{ background: "linear-gradient(135deg, #e7bd64, #a56e36)", color: "#0e0904" }}
+                className="px-2.5 py-1 text-[11.5px] font-semibold cursor-pointer"
+                style={{ background: "linear-gradient(135deg, #F0C66E, #a56e36)", color: "#0e0904" }}
               >
                 Download Mutated JSON
               </button>
@@ -331,33 +331,33 @@ export function Z3ProverView({
           </div>
 
           {bbError && (
-            <div className="p-2 text-[10px] font-mono-tabular" style={{ backgroundColor: "rgba(239,68,68,0.1)", color: "#fecaca" }}>{bbError}</div>
+            <div className="p-2 text-[11.5px] font-mono-tabular" style={{ backgroundColor: "rgba(239,68,68,0.1)", color: "#fecaca" }}>{bbError}</div>
           )}
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-1.5 text-[9.5px] font-mono-tabular max-h-[195px] overflow-y-auto rvm-scroll">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-1.5 text-[11.5px] font-mono-tabular max-h-[195px] overflow-y-auto rvm-scroll">
             {activeBb.entries.map((e) => {
               const style =
                 e.status === "superseded"
-                  ? { bg: "rgba(239,68,68,0.14)", border: "#ef4444", color: "#fecaca" }
+                  ? { bg: "rgba(239,68,68,0.14)", border: "#FF6B5B", color: "#fecaca" }
                   : e.status === "disputed"
-                    ? { bg: "rgba(245,158,11,0.12)", border: "#f59e0b", color: "#fde68a" }
+                    ? { bg: "rgba(245,158,11,0.12)", border: "#FBBF24", color: "#fde68a" }
                     : e.tags.includes("redlinevm_v2")
-                      ? { bg: "rgba(231,189,100,0.18)", border: "#e7bd64", color: "#f7e6c4" }
-                      : { bg: "#110e0b", border: "rgba(231,189,100,0.16)", color: "rgba(245,244,247,0.72)" };
+                      ? { bg: "rgba(231,189,100,0.18)", border: "#F0C66E", color: "#F7F2EA" }
+                      : { bg: "#0C0906", border: "rgba(231,189,100,0.16)", color: "#CBC0B0" };
               return (
                 <div key={e.id} className="p-1.5 space-y-0.5" style={{ backgroundColor: style.bg, border: `1px solid ${style.border}` }}>
                   <div className="font-semibold" style={{ color: style.color }}>
                     {e.id} · {e.status}
                   </div>
-                  <div className="truncate" style={{ color: "#f5f4f7" }}>{e.label || e.type}</div>
-                  <div className="text-[8.5px]" style={{ color: "rgba(245,244,247,0.45)" }}>{e.type} · {(e.confidence * 100).toFixed(0)}%</div>
+                  <div className="truncate" style={{ color: "#F7F2EA" }}>{e.label || e.type}</div>
+                  <div className="text-[11.5px]" style={{ color: "#A39686" }}>{e.type} · {(e.confidence * 100).toFixed(0)}%</div>
                 </div>
               );
             })}
           </div>
           {mutated && (
-            <div className="text-[10px] font-mono-tabular" style={{ color: "rgba(245,244,247,0.62)" }}>
-              Emitted <strong style={{ color: "#f7e6c4" }}>{activeMetrics.emitted_signals}</strong> targeted open signals (iteration {activeBb.iteration}) · total history: {activeBb.entries.length} entries (0 deleted).
+            <div className="text-[11.5px] font-mono-tabular" style={{ color: "#CBC0B0" }}>
+              Emitted <strong style={{ color: "#F7F2EA" }}>{activeMetrics.emitted_signals}</strong> targeted open signals (iteration {activeBb.iteration}) · total history: {activeBb.entries.length} entries (0 deleted).
             </div>
           )}
         </section>
