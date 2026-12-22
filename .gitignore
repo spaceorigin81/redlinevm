@@ -7,3 +7,7 @@ Thumbs.db
 .env.*
 !.env.example
 export_pdfs/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,8 +1,25 @@
 > *"RedlineVM verifies quote provenance, redline view integrity (deleted vs. active text), and deterministic Decimal arithmetic—not legal interpretation or enforceability. Not legal advice."*
 
-# RedlineVM
+# RedlineVM — Neuro-Symbolic Contract Compiler & Stealth-Risk Engine
 
-Open-source (MIT) living contract compiler that parses real SEC EDGAR credit-agreement redline HTML without stripping strikethrough or double-underline formatting, verifies every extracted clause against exact raw file bytes (SHA-256), and compiles rules into a live `Decimal` dependency graph running both in Node CLI and in the browser.
+Open-source (MIT) dual-stack contract compiler pairing a **browser/Node TypeScript deterministic core** (`SpanGate`, `DecimalVM`, `AmendmentDAG`) with a **Python Formal-Methods & ML Engine** (`PyMuPDF` vector-geometry PDF redlines, native OOXML `.docx` Track Changes, `NetworkX` Stealth Blast-Radius symbol graph, `z3-solver` SMT prover + `Optimize()` counterfactual repairs, Stateful Blackboard Tombstoner, RLVR reward verifier, and local-first MCP server).
+
+```text
+[ ANY INPUT: Flattened Redline PDF | Word .docx Track Changes | Scanned PDF | SEC .htm ]
+                                      │
+         ┌────────────────────────────┴────────────────────────────┐
+         ▼                                                         ▼
+  TS Deterministic Core (packages/core)            Python Engine (services/engine)
+  • Redline HTML Parser (98.88% oracle)            • PyMuPDF Vector-Overlap (89p PDF: 143 DEL / 317 INS)
+  • SHA-256 SpanGate & Audit Receipts              • OOXML .docx Track Changes + comments.xml
+  • DecimalVM (Pratt, precision 34)                • NetworkX Symbol Graph + Stealth Risk Score
+  • AmendmentDAG Override/Stale Engine             • z3-solver (unsat_core + Optimize MaxSMT)
+                                                   • Stateful Blackboard Tombstoner + MCP Server
+                                                   • RLVR Reward Verifier (GRPO harness)
+         └────────────────────────────┬────────────────────────────┘
+                                      ▼
+    [ Web Studio UI (apps/studio) · Offline CLI · FastAPI (Render/Vercel) · FastMCP ]
+```
 
 ## Live Hook Experiment (`gemini-3.8-flash`)
 

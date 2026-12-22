@@ -9,8 +9,10 @@ import { DagCanvas, type DealKey } from "./DagCanvas";
 import { OracleAblationView } from "./OracleAblationView";
 import { RedlineSandboxView } from "./RedlineSandboxView";
 import { SpanInspector } from "./SpanInspector";
+import { UniversalCompilerView } from "./UniversalCompilerView";
+import { Z3ProverView } from "./Z3ProverView";
 
-export type WorkbenchTab = "itt" | "autodesk" | "blast" | "sandbox" | "oracle";
+export type WorkbenchTab = "itt" | "autodesk" | "blast" | "sandbox" | "universal" | "z3" | "oracle";
 
 interface WorkbenchProps {
   tab: WorkbenchTab;
@@ -240,7 +242,9 @@ export function Workbench({
     { id: "autodesk", label: "Autodesk · Jun 2026", sub: "Redline HTML" },
     { id: "blast", label: "Blast-Radius Diff", sub: "Overrides & Stale" },
     { id: "sandbox", label: "Live Redline Sandbox", sub: "Paste SEC HTML" },
-    { id: "oracle", label: "Oracle & Ablation", sub: "98.88% · 2×2 Live" },
+    { id: "universal", label: "Universal Compiler", sub: "PDF · DOCX · Symbol" },
+    { id: "z3", label: "Z3 Prover & Memory", sub: "SMT · Tombstoner" },
+    { id: "oracle", label: "Oracle & Ablation", sub: "98.88% · 6 Cells" },
   ];
 
   return (
@@ -421,6 +425,10 @@ export function Workbench({
         <div className="flex-1 min-w-0 min-h-0 overflow-y-auto rvm-scroll p-3.5 md:p-4 space-y-3">
           {tab === "oracle" ? (
             <OracleAblationView />
+          ) : tab === "universal" ? (
+            <UniversalCompilerView />
+          ) : tab === "z3" ? (
+            <Z3ProverView />
           ) : tab === "sandbox" ? (
             <RedlineSandboxView />
           ) : tab === "blast" ? (

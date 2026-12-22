@@ -1,0 +1,585 @@
+{
+  "generatedAtUtc": "2026-12-22T05:47:14.135217+00:00",
+  "autodeskPdfOracle": {
+    "docId": "autodesk_redline.pdf",
+    "sourceFormat": "pdf_vector",
+    "docSha256": "599ec93c44c2e7d9bea299734c521b399f3e31c49d26ad4bb1f7c6f77a1ea922",
+    "byteLength": 1514617,
+    "pageCount": 89,
+    "stats": {
+      "total_spans": 8727,
+      "deleted_spans": 143,
+      "inserted_spans": 317,
+      "unchanged_spans": 8267,
+      "comments": 0
+    },
+    "sampleDeleted": [
+      "stricken text",
+      "Execution Version",
+      "1,500,000,000",
+      "36852248",
+      "first alternative set forth",
+      "below that can be determined by the Agent for the applicable Benchmark Replacement Date:",
+      "(1) Daily Simple SOFR; and",
+      "(2) the",
+      "Schedule",
+      "I hereto"
+    ],
+    "sampleInserted": [
+      "double-underlined text",
+      "Exhibit A to Amendment No. 1",
+      "2,000,000,000",
+      "as amended by Amendment No. 1 to Credit Agreement, dated as of June 15, 2026,",
+      "SECTION 3.05",
+      "Matterhorn Certain Funds Advance",
+      "\u201cAcquisition Indebtedness\u201d means any Debt of the Borrower or any Subsidiary that has been incurred for the purpose",
+      "of financing, in whole or in part, a Material Acquisition and any related transactions (including for the purpose of refinancing",
+      "or replacing all or a portion of any related bridge facilities or any pre-existing Debt of the Persons or assets to be acquired);",
+      "provided that either (x) the release of the proceeds thereof to the Borrower and the Subsidiaries is contingent upon the"
+    ],
+    "warnings": []
+  },
+  "stealthBlastRadius": {
+    "editedTerm": "Immaterial Subsidiary",
+    "report": {
+      "seed_symbols": [
+        "TERM:Immaterial Subsidiary"
+      ],
+      "total_nodes": 239,
+      "total_edges": 694,
+      "direct_hits_1hop": [
+        {
+          "target_id": "SEC:2.17",
+          "target_kind": "SECTION",
+          "target_label": "Section 2.17 (Increase in the Aggregate Commitments)",
+          "hop": 1,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:2.17"
+          ],
+          "snippet": "SECTION 2.17 Increase in the Aggregate Commitments 34",
+          "char_start": 14337,
+          "char_end": 14393
+        },
+        {
+          "target_id": "SEC:6.01",
+          "target_kind": "SECTION",
+          "target_label": "Section 6.01 (Events of Default)",
+          "hop": 1,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:6.01"
+          ],
+          "snippet": "69/89 (e) The Borrower or any of its Subsidiaries (other than an Immaterial Subsidiary) shall generally not pay its debts as such debts become due, or shall admit in writing its inability to pay i",
+          "char_start": 211814,
+          "char_end": 211835
+        }
+      ],
+      "indirect_hits_2hop": [
+        {
+          "target_id": "SEC:1.01",
+          "target_kind": "SECTION",
+          "target_label": "Section 1.01 (Certain Defined Terms)",
+          "hop": 2,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:2.17",
+            "SEC:1.01"
+          ],
+          "snippet": "SECTION 1.01 Certain Defined Terms 1",
+          "char_start": 13437,
+          "char_end": 13484
+        },
+        {
+          "target_id": "SEC:2.12",
+          "target_kind": "SECTION",
+          "target_label": "Section 2.12 (Payments and Computations)",
+          "hop": 2,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:2.17",
+            "SEC:2.12"
+          ],
+          "snippet": "SECTION 2.12 Payments and Computations 28",
+          "char_start": 14157,
+          "char_end": 14201
+        },
+        {
+          "target_id": "SEC:5.01",
+          "target_kind": "SECTION",
+          "target_label": "Section 5.01 ((i)(ii) of the Credit Agreement, and (b) no D)",
+          "hop": 2,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:2.17",
+            "SEC:5.01"
+          ],
+          "snippet": "Section 5.01(i)(ii) of the Credit Agreement, and (b) no Default or Event of Default has occurred and is continuing. 5. Continuing Effect of the Credit Agreement. This Amendment is limited solely to the matters expressly set forth herein",
+          "char_start": 7466,
+          "char_end": 7706
+        },
+        {
+          "target_id": "SEC:8.01",
+          "target_kind": "SECTION",
+          "target_label": "Section 8.01 (Amendments, Etc)",
+          "hop": 2,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:2.17",
+            "SEC:8.01"
+          ],
+          "snippet": "SECTION 8.01 Amendments, Etc 61",
+          "char_start": 16027,
+          "char_end": 16069
+        },
+        {
+          "target_id": "SEC:2.06",
+          "target_kind": "SECTION",
+          "target_label": "Section 2.06 (Interest on Advances)",
+          "hop": 2,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:6.01",
+            "SEC:2.06"
+          ],
+          "snippet": "SECTION 2.06 Interest on Advances 24",
+          "char_start": 13900,
+          "char_end": 13939
+        },
+        {
+          "target_id": "SEC:2.07",
+          "target_kind": "SECTION",
+          "target_label": "Section 2.07 (Interest Rate Determination)",
+          "hop": 2,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:6.01",
+            "SEC:2.07"
+          ],
+          "snippet": "SECTION 2.07 Interest Rate Determination 25",
+          "char_start": 13939,
+          "char_end": 13985
+        },
+        {
+          "target_id": "SEC:3.05",
+          "target_kind": "SECTION",
+          "target_label": "Section 3.05 (Matterhorn Certain Funds Advance)",
+          "hop": 2,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:6.01",
+            "SEC:3.05"
+          ],
+          "snippet": "SECTION 3.05 Matterhorn Certain Funds Advance 42 ARTICLE IV REPRESENTATIONS AND WARRANTIES 43",
+          "char_start": 14893,
+          "char_end": 15007
+        },
+        {
+          "target_id": "SEC:5.02",
+          "target_kind": "SECTION",
+          "target_label": "Section 5.02 (Negative Covenants)",
+          "hop": 2,
+          "path": [
+            "TERM:Immaterial Subsidiary",
+            "SEC:6.01",
+            "SEC:5.02"
+          ],
+          "snippet": "SECTION 5.02 Negative Covenants 47",
+          "char_start": 15300,
+          "char_end": 15337
+        }
+      ]
+    },
+    "shift": {
+      "label": "MUTUALLY_EXCLUSIVE",
+      "semantic_weight": 3.5,
+      "downstream_fanout": 10,
+      "quantitative_weight": 3.0,
+      "stealth_risk_score": 63.0,
+      "backend": "deterministic",
+      "rationale": "Replaces quantitative threshold with qualitative standard (or vice versa)."
+    }
+  },
+  "z3Proofs": {
+    "ittBaseCheck": {
+      "status": "SAT",
+      "deal_id": "itt_2026_amendment1_z3",
+      "witness": {
+        "ext_initial": 2570000000,
+        "non_ext_initial": 220000000,
+        "bnp_elections": 0,
+        "directed_prepayment": 220000000,
+        "wall_2028": 0,
+        "non_ext_maturity_day": "2028-03-02",
+        "ext_maturity_day": "2030-07-30",
+        "election_deadline_day": "2027-01-08"
+      },
+      "unsat_core": [],
+      "non_formalizable": [
+        {
+          "constraint_id": "itt_borrower_acceptance_nonformal",
+          "label": "Borrower Representative Written Acceptance Discretion",
+          "section_ref": "Am. 1 Ex. A, \u00a72.01(d)",
+          "verbatim_quote": "accepted in writing by the Borrower Representative prior to such time"
+        }
+      ],
+      "counterfactual_repairs": [],
+      "summary": "Scenario satisfies all compiled contract constraints."
+    },
+    "ittPartial100mUnsat": {
+      "status": "UNSAT",
+      "deal_id": "itt_2026_amendment1_z3",
+      "witness": {},
+      "unsat_core": [
+        {
+          "constraint_id": "itt_bnp_all_or_nothing",
+          "label": "\u00a72.01(d) All-or-Nothing Lender Election (Sole Holder BNP Paribas)",
+          "section_ref": "Am. 1 Ex. A, \u00a72.01(d) + Sch. 2.01",
+          "verbatim_quote": "any Non-Extended Term Loan Lender may elect to extend the Maturity Date of all of its Non-Extended Term Loans"
+        },
+        {
+          "constraint_id": "SCENARIO::bnp_elections",
+          "label": "Proposed scenario: bnp_elections = 100000000",
+          "section_ref": "USER_SCENARIO",
+          "verbatim_quote": "bnp_elections == 100000000"
+        }
+      ],
+      "non_formalizable": [
+        {
+          "constraint_id": "itt_borrower_acceptance_nonformal",
+          "label": "Borrower Representative Written Acceptance Discretion",
+          "section_ref": "Am. 1 Ex. A, \u00a72.01(d)",
+          "verbatim_quote": "accepted in writing by the Borrower Representative prior to such time"
+        }
+      ],
+      "counterfactual_repairs": [
+        {
+          "strategy": "MINIMUM_SCENARIO_ADJUSTMENT (z3.Optimize)",
+          "adjustments": {
+            "bnp_elections": {
+              "requested": 100000000,
+              "nearest_valid": 0,
+              "delta": -100000000
+            },
+            "directed_prepayment": {
+              "requested": 120000000,
+              "nearest_valid": 220000000,
+              "delta": 100000000
+            }
+          },
+          "valid_witness": {
+            "ext_initial": 2570000000,
+            "non_ext_initial": 220000000,
+            "bnp_elections": 0,
+            "directed_prepayment": 220000000,
+            "wall_2028": 0,
+            "non_ext_maturity_day": "2028-03-02",
+            "ext_maturity_day": "2030-07-30",
+            "election_deadline_day": "2027-01-08"
+          }
+        }
+      ],
+      "summary": "Conflict proved UNSAT with minimal core of 2 clause(s)."
+    },
+    "ittZeroExtSat": {
+      "status": "SAT",
+      "deal_id": "itt_2026_amendment1_z3",
+      "witness": {
+        "ext_initial": 2570000000,
+        "non_ext_initial": 220000000,
+        "bnp_elections": 0,
+        "directed_prepayment": 220000000,
+        "wall_2028": 0,
+        "non_ext_maturity_day": "2028-03-02",
+        "ext_maturity_day": "2030-07-30",
+        "election_deadline_day": "2027-01-08"
+      },
+      "unsat_core": [],
+      "non_formalizable": [
+        {
+          "constraint_id": "itt_borrower_acceptance_nonformal",
+          "label": "Borrower Representative Written Acceptance Discretion",
+          "section_ref": "Am. 1 Ex. A, \u00a72.01(d)",
+          "verbatim_quote": "accepted in writing by the Borrower Representative prior to such time"
+        }
+      ],
+      "counterfactual_repairs": [],
+      "summary": "Scenario satisfies all compiled contract constraints."
+    },
+    "ittFull220mSat": {
+      "status": "SAT",
+      "deal_id": "itt_2026_amendment1_z3",
+      "witness": {
+        "ext_initial": 2570000000,
+        "non_ext_initial": 220000000,
+        "bnp_elections": 220000000,
+        "directed_prepayment": 0,
+        "wall_2028": 0,
+        "non_ext_maturity_day": "2028-03-02",
+        "ext_maturity_day": "2030-07-30",
+        "election_deadline_day": "2027-01-08"
+      },
+      "unsat_core": [],
+      "non_formalizable": [
+        {
+          "constraint_id": "itt_borrower_acceptance_nonformal",
+          "label": "Borrower Representative Written Acceptance Discretion",
+          "section_ref": "Am. 1 Ex. A, \u00a72.01(d)",
+          "verbatim_quote": "accepted in writing by the Borrower Representative prior to such time"
+        }
+      ],
+      "counterfactual_repairs": [],
+      "summary": "Scenario satisfies all compiled contract constraints."
+    },
+    "draftingBugScan": {
+      "status": "UNSAT",
+      "deal_id": "drafting_bug_sublimit_exceeds_cap",
+      "witness": {},
+      "unsat_core": [
+        {
+          "constraint_id": "c_sub_cap",
+          "label": "Sublimit must not exceed Aggregate Cap",
+          "section_ref": "\u00a72.04",
+          "verbatim_quote": "part of, and not in addition to, the Commitments"
+        },
+        {
+          "constraint_id": "c_sub",
+          "label": "Swingline Sublimit ($1.5B)",
+          "section_ref": "\u00a72.04",
+          "verbatim_quote": "Sublimit equals $1,500,000,000."
+        },
+        {
+          "constraint_id": "c_cap",
+          "label": "Aggregate Facility Cap ($1.0B)",
+          "section_ref": "\u00a71.01",
+          "verbatim_quote": "Aggregate Commitments equal $1,000,000,000."
+        }
+      ],
+      "non_formalizable": [],
+      "counterfactual_repairs": [],
+      "summary": "Conflict proved UNSAT with minimal core of 3 clause(s)."
+    }
+  },
+  "blackboardTrace": {
+    "beforeSnapshot": {
+      "adsk_commitment": {
+        "clause_id": "adsk_commitment",
+        "version": 1,
+        "value": "$1,500,000,000",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133004+00:00",
+        "reason": null
+      },
+      "adsk_immaterial_sub": {
+        "clause_id": "adsk_immaterial_sub",
+        "version": 1,
+        "value": "$200M book value",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133074+00:00",
+        "reason": null
+      },
+      "adsk_facility_fee_365": {
+        "clause_id": "adsk_facility_fee_365",
+        "version": 1,
+        "value": "$1,520,833.33",
+        "status": "WARM",
+        "depends_on": [
+          "adsk_commitment"
+        ],
+        "updated_at_utc": "2026-12-22T05:47:14.133105+00:00",
+        "reason": null
+      },
+      "adsk_annual_budget": {
+        "clause_id": "adsk_annual_budget",
+        "version": 1,
+        "value": "$1,520,833.33",
+        "status": "WARM",
+        "depends_on": [
+          "adsk_facility_fee_365"
+        ],
+        "updated_at_utc": "2026-12-22T05:47:14.133134+00:00",
+        "reason": null
+      },
+      "adsk_event_of_default_503": {
+        "clause_id": "adsk_event_of_default_503",
+        "version": 1,
+        "value": "Uses Immaterial Subsidiary",
+        "status": "WARM",
+        "depends_on": [
+          "adsk_immaterial_sub"
+        ],
+        "updated_at_utc": "2026-12-22T05:47:14.133161+00:00",
+        "reason": null
+      },
+      "adsk_day_count_360": {
+        "clause_id": "adsk_day_count_360",
+        "version": 1,
+        "value": "actual/360 (\u00a72.12(b))",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133184+00:00",
+        "reason": null
+      },
+      "adsk_rating_grid": {
+        "clause_id": "adsk_rating_grid",
+        "version": 1,
+        "value": "0.050%\u20130.125% (\u00a71.01)",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133203+00:00",
+        "reason": null
+      },
+      "adsk_governing_law": {
+        "clause_id": "adsk_governing_law",
+        "version": 1,
+        "value": "New York",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133220+00:00",
+        "reason": null
+      },
+      "adsk_agent_bank": {
+        "clause_id": "adsk_agent_bank",
+        "version": 1,
+        "value": "Citibank, N.A.",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133236+00:00",
+        "reason": null
+      },
+      "adsk_notice_mechanics": {
+        "clause_id": "adsk_notice_mechanics",
+        "version": 1,
+        "value": "Standard \u00a79.02",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133253+00:00",
+        "reason": null
+      }
+    },
+    "report": {
+      "mutated_ids": [
+        "adsk_commitment",
+        "adsk_immaterial_sub"
+      ],
+      "tombstoned_ids": [
+        "adsk_commitment",
+        "adsk_immaterial_sub"
+      ],
+      "cascaded_stale_ids": [
+        "adsk_annual_budget",
+        "adsk_event_of_default_503",
+        "adsk_facility_fee_365"
+      ],
+      "warm_preserved_ids": [
+        "adsk_agent_bank",
+        "adsk_day_count_360",
+        "adsk_governing_law",
+        "adsk_notice_mechanics",
+        "adsk_rating_grid"
+      ]
+    },
+    "afterSnapshot": {
+      "adsk_commitment": {
+        "clause_id": "adsk_commitment",
+        "version": 1,
+        "value": "$1,500,000,000",
+        "status": "TOMBSTONED",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+        "reason": "Amendment No. 1 (June 15, 2026) overrode v1 definition and cap"
+      },
+      "adsk_immaterial_sub": {
+        "clause_id": "adsk_immaterial_sub",
+        "version": 1,
+        "value": "$200M book value",
+        "status": "TOMBSTONED",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+        "reason": "Amendment No. 1 (June 15, 2026) overrode v1 definition and cap"
+      },
+      "adsk_facility_fee_365": {
+        "clause_id": "adsk_facility_fee_365",
+        "version": 1,
+        "value": "$1,520,833.33",
+        "status": "STALE",
+        "depends_on": [
+          "adsk_commitment"
+        ],
+        "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+        "reason": "Upstream 'adsk_commitment' tombstoned."
+      },
+      "adsk_annual_budget": {
+        "clause_id": "adsk_annual_budget",
+        "version": 1,
+        "value": "$1,520,833.33",
+        "status": "STALE",
+        "depends_on": [
+          "adsk_facility_fee_365"
+        ],
+        "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+        "reason": "Upstream 'adsk_commitment' tombstoned."
+      },
+      "adsk_event_of_default_503": {
+        "clause_id": "adsk_event_of_default_503",
+        "version": 1,
+        "value": "Uses Immaterial Subsidiary",
+        "status": "STALE",
+        "depends_on": [
+          "adsk_immaterial_sub"
+        ],
+        "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+        "reason": "Upstream 'adsk_immaterial_sub' tombstoned."
+      },
+      "adsk_day_count_360": {
+        "clause_id": "adsk_day_count_360",
+        "version": 1,
+        "value": "actual/360 (\u00a72.12(b))",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133184+00:00",
+        "reason": null
+      },
+      "adsk_rating_grid": {
+        "clause_id": "adsk_rating_grid",
+        "version": 1,
+        "value": "0.050%\u20130.125% (\u00a71.01)",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133203+00:00",
+        "reason": null
+      },
+      "adsk_governing_law": {
+        "clause_id": "adsk_governing_law",
+        "version": 1,
+        "value": "New York",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133220+00:00",
+        "reason": null
+      },
+      "adsk_agent_bank": {
+        "clause_id": "adsk_agent_bank",
+        "version": 1,
+        "value": "Citibank, N.A.",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133236+00:00",
+        "reason": null
+      },
+      "adsk_notice_mechanics": {
+        "clause_id": "adsk_notice_mechanics",
+        "version": 1,
+        "value": "Standard \u00a79.02",
+        "status": "WARM",
+        "depends_on": [],
+        "updated_at_utc": "2026-12-22T05:47:14.133253+00:00",
+        "reason": null
+      }
+    },
+    "totalNodes": 10,
+    "recomputeSavingsPct": 50.0
+  }
+}
