@@ -10,6 +10,7 @@
   "dependencies": {
     "@noble/hashes": "^2.0.1",
     "decimal.js": "^10.5.0",
+    "fflate": "^0.8.4",
     "htmlparser2": "^10.0.0"
   }
 }

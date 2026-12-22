@@ -1,23 +1,44 @@
 > *"RedlineVM verifies quote provenance, redline view integrity (deleted vs. active text), and deterministic Decimal arithmetic—not legal interpretation or enforceability. Not legal advice."*
 
-# RedlineVM — Neuro-Symbolic Contract Compiler & Stealth-Risk Engine
+# RedlineVM v1.0 — Neuro-Symbolic Contract Compiler & Stealth-Risk Engine
 
-Open-source (MIT) dual-stack contract compiler pairing a **browser/Node TypeScript deterministic core** (`SpanGate`, `DecimalVM`, `AmendmentDAG`) with a **Python Formal-Methods Engine** (`PyMuPDF` vector-geometry PDF redlines, native OOXML `.docx` Track Changes, `NetworkX` Stealth Blast-Radius symbol graph, `z3-solver` SMT prover + `Optimize()` counterfactual repairs, Stateful Blackboard Tombstoner, and local-first MCP server).
+Open-source (MIT) dual-stack contract compiler combining **silent-edit 2-doc diffing**, **raw PDF vector geometry**, **zero-LLM Z3 formal covenant proofs**, **native Word `.docx` margin-comment export**, and **append-only `@iqidis/blackboard-mcp` (`v0.2.4`) memory mutation** in one deterministic engine.
+
+- **Browser/Node TypeScript Core (`packages/core`):** Instant local `<50ms` parsing for SEC `.htm` **and** OOXML `.docx` Track Changes (`fflate` + `htmlparser2`), `SpanGate` SHA-256 verification, `DecimalVM` (Pratt, precision 34), `AmendmentDAG`, and in-browser Audit Receipt Verifier.
+- **Python Formal-Methods Engine (`services/engine` — Live at https://redlinevm-engine.vercel.app):**
+  - **Pillar 1 — Dual-Mode Redline & Silent-Edit Reconstruction:** `PyMuPDF` vector-geometry PDF redlines (`89p Autodesk PDF: 143 DEL / 317 INS`), native OOXML `.docx` Track Changes, **Clean-vs-Clean 2-Doc Silent-Edit Comparator** (`/compare`), and pure-`lxml` **Word Margin-Comment Annotator** (`/annotate-docx`).
+  - **Pillar 2 — Stealth Blast-Radius Engine:** `NetworkX` definition symbol graph + cross-reference ripples + deterministic legal-shift classifier (`MUTUALLY_EXCLUSIVE`, `OBLIGATION_TIGHTENED`, `OBLIGATION_LOOSENED`, `COSMETIC_NOISE`).
+  - **Pillar 3 — Universal Zero-LLM Covenant Compiler & Z3 Prover:** Auto-extracts dollar caps, sublimits, fee/interest ceilings, notice/cure windows, and `NON_FORMALIZABLE` prose from any uploaded document; executes `z3-solver` contradiction scans, minimal `unsat_core()`, and `z3.Optimize()` counterfactual repairs (`/prove/dynamic`).
+  - **Pillar 4 — Native `@iqidis/blackboard-mcp@0.2.4` Mutator, FastAPI & MCP:** Append-only amendment mutation preserving full history (`superseded` + `disputed/stale_cascade` + targeted `open` signals + `75%` warm saved in `2.06ms`), 8 MCP tools, and unified CLI (`python -m redline_engine.cli`).
+
+## Deterministic Systems Benchmark (`0` LLM Calls — [systems_benchmark.json](artifacts/systems_benchmark.json))
+
+| Suite | Result | Latency | Notes |
+|---|---|---:|---|
+| **Redline Integrity** | **`4/4` fixtures** | — | Autodesk 89p PDF (`143 DEL / 317 INS`), SaaS MSA `.docx`, Lease `.docx`, 2-Doc Silent-Edit Diff |
+| **Z3 Formal Prover & MaxSMT** | **`12/12` proofs** | `192.74 ms` | ITT-19 BNP all-or-nothing, SaaS `$1M > $500K` drafting bug, Lease `18% vs 12%` cap, synthetic sublimit |
+| **`@iqidis/blackboard-mcp@0.2.4`** | **`75.0%` warm saved** | `2.06 ms` | 24-entry Autodesk v1 blackboard, valid v0.2.4 schema enums, append-only history preserved |
+| **Annotated `.docx` Export** | **`3` Word comments** | `7.3 ms` | Valid `word/comments.xml` + `commentRangeStart/End` + `commentReference` round-trip |
+
+### Real-World Presets (`examples/`)
+- **`saas_msa_redline.docx`** — Counterparty cuts liability cap `$5,000,000 → $500,000` while `$1,000,000` data-breach sublimit stays untouched (auto Z3 `UNSAT` + repair) + stealth edit to `"Confidential Information"`.
+- **`lease_fee_amendment.docx`** — Late-fee interest ceiling drops `21% → 12%`, cure period `30 → 10` days (`18%` charge proves Z3 `UNSAT` → `12%` repair).
+- **`saas_msa_v1_clean.docx` vs `saas_msa_v2_clean.docx`** — Track Changes stripped; 2-Doc Silent-Edit Diff catches every hidden edit automatically.
+- **`autodesk_v1_blackboard.json`** — 24-entry valid `@iqidis/blackboard-mcp@0.2.4` `state.json` ready to mutate and download.
 
 ```text
-[ ANY INPUT: Flattened Redline PDF | Word .docx Track Changes | Scanned PDF | SEC .htm ]
+[ INPUT: Flattened Redline PDF | Word .docx | Clean v1 + v2 Pair | SEC .htm ]
                                       │
          ┌────────────────────────────┴────────────────────────────┐
          ▼                                                         ▼
-  TS Deterministic Core (packages/core)            Python Engine (services/engine)
-  • Redline HTML Parser (98.88% oracle)            • PyMuPDF Vector-Overlap (89p PDF: 143 DEL / 317 INS)
-  • SHA-256 SpanGate & Audit Receipts              • OOXML .docx Track Changes + comments.xml
-  • DecimalVM (Pratt, precision 34)                • NetworkX Symbol Graph + Stealth Risk Score
-  • AmendmentDAG Override/Stale Engine             • z3-solver (unsat_core + Optimize MaxSMT)
-                                                   • Stateful Blackboard Tombstoner + MCP Server
+  TS Core (packages/core — <50ms local)            Python Engine (services/engine)
+  • .htm & .docx Parser (fflate + xml)             • PyMuPDF Vector-Overlap + 2-Doc Diff
+  • SHA-256 SpanGate & Receipt Verifier            • Auto-Covenant Extractor + z3-solver
+  • DecimalVM (Pratt, precision 34)                • Native Word Margin-Comment .docx Export
+  • AmendmentDAG Override/Stale Engine             • @iqidis/blackboard-mcp v0.2.4 Mutator + MCP
          └────────────────────────────┬────────────────────────────┘
                                       ▼
-    [ Web Studio UI (apps/studio) · Offline CLI · FastAPI (Render/Vercel) · FastMCP ]
+ [ Web Studio (apps/studio) · Annotated .docx · Audit Brief .html · CLI · FastAPI · MCP ]
 ```
 
 ## Live Hook Experiment (`gemini-3.8-flash`)

@@ -1,0 +1,177 @@
+{
+  "generatedAtUtc": "2026-12-22T17:11:28.819087+00:00",
+  "llmCalls": 0,
+  "redlineIntegrity": {
+    "passed": 4,
+    "total": 4,
+    "elapsedMs": 3431.48,
+    "fixtures": [
+      {
+        "fixture": "saas_msa_redline.docx",
+        "format": "docx_ooxml",
+        "plain_text_corrupts": "$5,000,000$500,000 fused",
+        "redlinevm_base_ok": true,
+        "redlinevm_amended_ok": true,
+        "deleted_spans": 3,
+        "inserted_spans": 3
+      },
+      {
+        "fixture": "lease_fee_amendment.docx",
+        "format": "docx_ooxml",
+        "plain_text_corrupts": "21%12% fused",
+        "redlinevm_base_ok": true,
+        "redlinevm_amended_ok": true,
+        "deleted_spans": 2,
+        "inserted_spans": 2
+      },
+      {
+        "fixture": "saas_msa_v1_clean vs v2_clean",
+        "format": "silent_edit_2doc_diff",
+        "plain_text_corrupts": "0 Track Changes visible",
+        "redlinevm_base_ok": true,
+        "redlinevm_amended_ok": true,
+        "deleted_spans": 3,
+        "inserted_spans": 3
+      },
+      {
+        "fixture": "autodesk_redline.pdf (89p)",
+        "format": "pdf_vector",
+        "plain_text_corrupts": "1,500,000,0002,000,000,000 fused",
+        "redlinevm_base_ok": true,
+        "redlinevm_amended_ok": true,
+        "deleted_spans": 143,
+        "inserted_spans": 317
+      }
+    ]
+  },
+  "z3ProverSuite": {
+    "passed": 12,
+    "total": 12,
+    "elapsedMs": 192.74,
+    "cases": [
+      {
+        "name": "ITT base internal consistency",
+        "expected": "SAT",
+        "actual": "SAT",
+        "passed": true
+      },
+      {
+        "name": "ITT-19 partial $100M BNP election",
+        "expected": "UNSAT",
+        "actual": "UNSAT",
+        "passed": true
+      },
+      {
+        "name": "ITT $0 election + $220M prepay",
+        "expected": "SAT",
+        "actual": "SAT",
+        "passed": true
+      },
+      {
+        "name": "ITT $220M full BNP election",
+        "expected": "SAT",
+        "actual": "SAT",
+        "passed": true
+      },
+      {
+        "name": "ITT partial $50M BNP election",
+        "expected": "UNSAT",
+        "actual": "UNSAT",
+        "passed": true
+      },
+      {
+        "name": "ITT negative prepayment",
+        "expected": "UNSAT",
+        "actual": "UNSAT",
+        "passed": true
+      },
+      {
+        "name": "SaaS MSA Track Changes ($1M sublimit > $500K cap)",
+        "expected": "UNSAT",
+        "actual": "UNSAT",
+        "passed": true
+      },
+      {
+        "name": "SaaS MSA 2-Doc Silent-Edit Diff ($1M > $500K)",
+        "expected": "UNSAT",
+        "actual": "UNSAT",
+        "passed": true
+      },
+      {
+        "name": "Lease amended internal consistency",
+        "expected": "SAT",
+        "actual": "SAT",
+        "passed": true
+      },
+      {
+        "name": "Lease 18% billed rate vs 12% cap",
+        "expected": "UNSAT",
+        "actual": "UNSAT",
+        "passed": true
+      },
+      {
+        "name": "Lease 12% billed rate vs 12% cap",
+        "expected": "SAT",
+        "actual": "SAT",
+        "passed": true
+      },
+      {
+        "name": "Synthetic sublimit > aggregate cap",
+        "expected": "UNSAT",
+        "actual": "UNSAT",
+        "passed": true
+      }
+    ]
+  },
+  "blackboardMutation": {
+    "schemaCompat": "@iqidis/blackboard-mcp@0.2.4",
+    "schemaValid": true,
+    "entries_total": 26,
+    "v1_active_before": 24,
+    "v1_entries_original": 24,
+    "superseded": 2,
+    "superseded_ids": [
+      "e1",
+      "e2"
+    ],
+    "cascaded_stale": 4,
+    "cascaded_stale_ids": [
+      "e15",
+      "e16",
+      "e17",
+      "e18"
+    ],
+    "appended_v2": 2,
+    "emitted_signals": 6,
+    "preserved_warm": 18,
+    "preserved_warm_ids": [
+      "e10",
+      "e11",
+      "e12",
+      "e13",
+      "e14",
+      "e19",
+      "e20",
+      "e21",
+      "e22",
+      "e23",
+      "e24",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9"
+    ],
+    "recompute_saved_pct": 75.0,
+    "elapsed_ms": 2.06
+  },
+  "docxAnnotation": {
+    "commentsInjected": 3,
+    "anchorRefs": 3,
+    "roundTripValid": true,
+    "outputBytes": 2655,
+    "elapsedMs": 7.3
+  }
+}

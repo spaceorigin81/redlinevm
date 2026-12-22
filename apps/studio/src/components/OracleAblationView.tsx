@@ -6,9 +6,65 @@ export function OracleAblationView(): ReactElement {
   const visk = STUDIO_BUNDLE.viskaseOracle;
   const abl = STUDIO_BUNDLE.ablationSummary;
   const hook = STUDIO_BUNDLE.hookExperiment;
+  const bench = STUDIO_BUNDLE.systemsBenchmark;
 
   return (
     <div className="space-y-3 text-xs">
+      {/* Deterministic Systems Benchmark (v1.0) */}
+      {bench && (
+        <section
+          className="p-3.5 space-y-2.5"
+          style={{
+            backgroundColor: "#110e0b",
+            border: "1px solid rgba(231,189,100,0.34)",
+          }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-[13px] font-medium" style={{ color: "#f7e6c4" }}>
+                Deterministic Systems Benchmark (0 LLM Calls · <code className="font-mono-tabular text-[#e7bd64]">artifacts/systems_benchmark.json</code>)
+              </h3>
+              <p className="text-[10.5px] mt-0.5" style={{ color: "rgba(245,244,247,0.56)" }}>
+                Reproducible offline verification across flattened PDF, OOXML <code className="font-mono-tabular">.docx</code>, 2-Doc Silent-Edit Diff, Z3 SMT, <code className="font-mono-tabular">@iqidis/blackboard-mcp@0.2.4</code>, and Word comment injection.
+              </p>
+            </div>
+            <span className="text-[9.5px] font-mono-tabular font-semibold px-2 py-0.5" style={{ backgroundColor: "rgba(231,189,100,0.16)", color: "#f7e6c4", border: "1px solid rgba(231,189,100,0.42)" }}>
+              0 LLM CALLS
+            </span>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 font-mono-tabular">
+            <div className="p-2.5" style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.18)" }}>
+              <div className="text-[9px] uppercase" style={{ color: "rgba(245,244,247,0.5)" }}>Redline Recovery</div>
+              <div className="text-base font-semibold mt-0.5" style={{ color: "#f7e6c4" }}>
+                {bench.redlineIntegrity.passed}/{bench.redlineIntegrity.total} Fixtures
+              </div>
+              <div className="text-[9.5px]" style={{ color: "#e7bd64" }}>PDF · DOCX · 2-Doc Diff</div>
+            </div>
+            <div className="p-2.5" style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.18)" }}>
+              <div className="text-[9px] uppercase" style={{ color: "rgba(245,244,247,0.5)" }}>Z3 Formal Prover</div>
+              <div className="text-base font-semibold mt-0.5" style={{ color: "#f7e6c4" }}>
+                {bench.z3ProverSuite.passed}/{bench.z3ProverSuite.total} Proofs
+              </div>
+              <div className="text-[9.5px]" style={{ color: "#e7bd64" }}>{bench.z3ProverSuite.elapsedMs}ms total</div>
+            </div>
+            <div className="p-2.5" style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.18)" }}>
+              <div className="text-[9px] uppercase" style={{ color: "rgba(245,244,247,0.5)" }}>Blackboard v0.2.4</div>
+              <div className="text-base font-semibold mt-0.5" style={{ color: "#f7e6c4" }}>
+                {bench.blackboardMutation.recompute_saved_pct}% Warm Saved
+              </div>
+              <div className="text-[9.5px]" style={{ color: "#e7bd64" }}>{bench.blackboardMutation.superseded} sup · {bench.blackboardMutation.cascaded_stale} stale ({bench.blackboardMutation.elapsed_ms}ms)</div>
+            </div>
+            <div className="p-2.5" style={{ backgroundColor: "#1c1713", border: "1px solid rgba(231,189,100,0.18)" }}>
+              <div className="text-[9px] uppercase" style={{ color: "rgba(245,244,247,0.5)" }}>Word .docx Export</div>
+              <div className="text-base font-semibold mt-0.5" style={{ color: "#f7e6c4" }}>
+                {bench.docxAnnotation.commentsInjected} Comments
+              </div>
+              <div className="text-[9.5px]" style={{ color: "#e7bd64" }}>OOXML valid ({bench.docxAnnotation.elapsedMs}ms)</div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Live 2x2 Ablation Matrix (Full Width) */}
       <section
         className="p-3.5 space-y-2.5"

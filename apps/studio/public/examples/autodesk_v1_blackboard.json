@@ -1,0 +1,639 @@
+{
+  "id": "autodesk-v1-revolver",
+  "task": "Track Autodesk, Inc. Credit Agreement commitments, facility fee carry, and subsidiary covenant baskets across amendments.",
+  "iteration": 1,
+  "entries": [
+    {
+      "id": "e1",
+      "type": "observation",
+      "label": "Aggregate Commitments ($1.5B Base)",
+      "content": "Revolving credit facility aggregate commitments equal U.S. $1,500,000,000.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "Cover / \u00a71.01",
+        "evidence": "1,500,000,000"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [
+        "e15",
+        "e16"
+      ],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e2",
+      "type": "observation",
+      "label": "Immaterial Subsidiary $200M Test",
+      "content": "Immaterial Subsidiary defined using a $200,000,000 book value asset threshold.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a71.01",
+        "evidence": "200,000,000 or less"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [
+        "e17",
+        "e18"
+      ],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e3",
+      "type": "observation",
+      "label": "Base TOC Accounting Terms Page",
+      "content": "Table of contents references Accounting Terms at page 18.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "TOC",
+        "evidence": "Accounting Terms 18"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [
+        "e19"
+      ],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e4",
+      "type": "observation",
+      "label": "Facility Fee Day-Count Basis",
+      "content": "Facility fee computes on actual/360 basis under \u00a72.12(b).",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a72.12(b)",
+        "evidence": "actual/360"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [
+        "e15"
+      ],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e5",
+      "type": "observation",
+      "label": "Facility Fee Pricing Grid Low",
+      "content": "Level 1 rating tier facility fee is 0.050% per annum.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a71.01",
+        "evidence": "0.050%"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e6",
+      "type": "observation",
+      "label": "Facility Fee Pricing Grid High",
+      "content": "Level 5 rating tier facility fee is 0.125% per annum.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a71.01",
+        "evidence": "0.125%"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e7",
+      "type": "observation",
+      "label": "Governing Law (New York)",
+      "content": "Credit agreement governed by the laws of the State of New York.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a79.09",
+        "evidence": "State of New York"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e8",
+      "type": "observation",
+      "label": "Administrative Agent",
+      "content": "Citibank, N.A. serves as Administrative Agent.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "Preamble",
+        "evidence": "Citibank, N.A."
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e9",
+      "type": "observation",
+      "label": "Borrower Legal Name",
+      "content": "Borrower is Autodesk, Inc., a Delaware corporation.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "Preamble",
+        "evidence": "Autodesk, Inc."
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e10",
+      "type": "observation",
+      "label": "Notice Mechanics",
+      "content": "Notices delivered per standard written/electronic methods in \u00a79.02.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a79.02",
+        "evidence": "Notices"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e11",
+      "type": "observation",
+      "label": "Base Agreement Execution Date",
+      "content": "Original Credit Agreement executed May 8, 2025.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "Preamble",
+        "evidence": "May 8, 2025"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e12",
+      "type": "observation",
+      "label": "Currency Denomination",
+      "content": "Revolving borrowings denominated in U.S. Dollars.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a71.01",
+        "evidence": "Dollars"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e13",
+      "type": "observation",
+      "label": "Counterparts Clause",
+      "content": "Agreement may be executed in electronic counterparts.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a79.11",
+        "evidence": "counterparts"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e14",
+      "type": "observation",
+      "label": "Severability Clause",
+      "content": "Invalidity of one provision does not invalidate remaining terms.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a79.12",
+        "evidence": "severability"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e15",
+      "type": "calculation",
+      "label": "Annual Facility Fee (365/360 at 0.100%)",
+      "content": "365/360 \u00d7 0.00100 \u00d7 $1,500,000,000 = $1,520,833.33.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a72.03(a) / \u00a72.12(b)",
+        "evidence": "$1,520,833.33"
+      },
+      "confidence": 0.98,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [
+        "e16"
+      ],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e16",
+      "type": "analysis",
+      "label": "Treasury Liquidity Budget FY27",
+      "content": "FY27 committed revolver carry budget relies on $1,520,833.33 annual fee.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "Internal Memo",
+        "evidence": "FY27 budget"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e17",
+      "type": "analysis",
+      "label": "Subsidiary Covenant Basket Scope",
+      "content": "Excluded subsidiary covenant baskets rely on the $200M book value carve-out.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a75.03",
+        "evidence": "Immaterial Subsidiary baskets"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [
+        "e18"
+      ],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e18",
+      "type": "strategy",
+      "label": "M&A Target Onboarding Checklist",
+      "content": "Use $200M asset threshold to determine whether acquired targets trigger guaranties.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "Deal Playbook",
+        "evidence": "M&A onboarding"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e19",
+      "type": "analysis",
+      "label": "Cross-Reference Pagination Index",
+      "content": "Internal navigation anchors link Accounting Terms to page 18.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "TOC Index",
+        "evidence": "page 18 anchor"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e20",
+      "type": "analysis",
+      "label": "Dispute Venue Assessment",
+      "content": "New York federal/state venue risk evaluated as standard institutional baseline.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a79.09",
+        "evidence": "NY venue"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e21",
+      "type": "calculation",
+      "label": "Rating Spread Floor Ratio",
+      "content": "0.050% / 0.125% = 40% pricing floor ratio across tiers.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a71.01",
+        "evidence": "0.40 ratio"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e22",
+      "type": "gap",
+      "label": "Public Debt Rating Input Owner",
+      "content": "Rating tier is an external agency input, not a contract constant.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a71.01",
+        "evidence": "ASSUMED_RATING"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e23",
+      "type": "strategy",
+      "label": "Annual Compliance Calendar",
+      "content": "Quarterly compliance certificates due 45 days post-quarter.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "\u00a75.01",
+        "evidence": "compliance schedule"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e24",
+      "type": "observation",
+      "label": "Severability Survival Check",
+      "content": "No conflicts detected in boilerplate article IX clauses.",
+      "source": {
+        "document": "autodesk_base_20250508",
+        "section": "Article IX",
+        "evidence": "boilerplate OK"
+      },
+      "confidence": 0.94,
+      "status": "active",
+      "tags": [
+        "v1_base",
+        "autodesk"
+      ],
+      "created_by": "credit-analyst-agent",
+      "iteration": 1,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "type": "question",
+      "content": "Confirm current Moody's/S&P public debt rating tier for Level 4 fee pricing.",
+      "origin_entry": "e22",
+      "priority": "medium",
+      "status": "open",
+      "addressed_by": null,
+      "iteration_created": 1
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc_v1_base",
+      "name": "autodesk_base_20250508",
+      "text": "Autodesk Credit Agreement dated May 8, 2025 ($1,500,000,000 Revolving Facility).",
+      "sections": [
+        "Cover",
+        "\u00a71.01",
+        "\u00a72.03(a)",
+        "\u00a72.12(b)",
+        "\u00a75.03",
+        "\u00a79.09"
+      ],
+      "sections_read": [
+        "Cover",
+        "\u00a71.01",
+        "\u00a72.03(a)",
+        "\u00a72.12(b)",
+        "\u00a75.03",
+        "\u00a79.09"
+      ],
+      "read_status": "fully_read"
+    }
+  ],
+  "metadata": {
+    "schema_compat": "@iqidis/blackboard-mcp@0.2.4",
+    "deal": "autodesk"
+  },
+  "created_at": "2026-12-22T17:08:23.507358+00:00",
+  "updated_at": "2026-12-22T17:08:23.507358+00:00"
+}

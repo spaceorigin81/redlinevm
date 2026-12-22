@@ -25,3 +25,20 @@ cd D:\redlinevm\services\engine
 .venv\Scripts\python.exe -m pytest -v
 .venv\Scripts\python.exe -m uvicorn redline_engine.api:app --reload
 ```
+
+## Verified `@iqidis/blackboard-mcp` (`v0.2.4`) Schema Mapping
+
+Inspected directly from published tarball `@iqidis/blackboard-mcp@0.2.4` (`dist/types.d.ts`, `dist/store.js`, `dist/logic.js`):
+
+- **Store layout:** `.blackboard/<bbId>/state.json` (atomic `.tmp` → `state.json` write).
+- **ID format:** Sequential `e1, e2, ...` for entries and `s1, s2, ...` for signals.
+- **Root `Blackboard`:** `{ id, task, iteration, entries[], signals[], documents[], metadata, created_at, updated_at }`.
+- **`Entry`:** `{ id, type, label, content, source: { document, section, evidence } | null, confidence (0..1), status, tags[], created_by, iteration, opens_questions[], supports_entries[], contradicts_entries[], supersedes_entries[], addresses_signals[] }`.
+  - Valid `type`: `"observation" | "analysis" | "calculation" | "strategy" | "gap"`.
+  - Valid `status`: `"active" | "disputed" | "superseded" | "retracted"`.
+  - Append-only staleness propagation: `mutate_blackboard_from_redline()` never deletes history. Invalidated v1 entries are marked `"superseded"`, SHA-256 byte-pinned v2 observations are appended with `supersedes_entries: [oldId]`, dependent `calculation`/`analysis`/`strategy` entries linked via `supports_entries` are marked `"disputed"` with confidence decay (`-0.25`) + `"stale_cascade"` tag (preserving strict `@iqidis/blackboard-mcp` status enum validity!), and targeted `"open"` signals (`type: "contradiction_resolution"`, `priority: "high" | "critical"`) are emitted only for impacted branches.
+- **`Signal`:** `{ id, type, content, origin_entry, priority, status, addressed_by, iteration_created }`.
+  - Valid `type`: `"question" | "convergence_gap" | "contradiction_resolution" | "source_gap"`.
+  - Valid `priority`: `"low" | "medium" | "high" | "critical"`.
+  - Valid `status`: `"open" | "addressed" | "expired"`.
+- **`Document`:** `{ id, name, text, sections[], sections_read[], read_status: "unread" | "partially_read" | "fully_read" }`.

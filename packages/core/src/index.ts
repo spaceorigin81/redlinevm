@@ -33,6 +33,9 @@ export {
 export { parseRedlineHtml } from "./redline-parser.js";
 export type { ParseRedlineOptions } from "./redline-parser.js";
 
+export { parseDocxRedlineBytes } from "./docx-redline-parser.js";
+export type { ParsedDocxComment, ParsedDocxResult } from "./docx-redline-parser.js";
+
 export {
   anchorSpan,
   findOverlappingSegments,

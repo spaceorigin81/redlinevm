@@ -402,3 +402,124 @@ def build_itt_amendment1_ir() -> ContractIR:
             ),
         ],
     )
+
+
+def audit_document_z3(doc: Any) -> dict[str, Any]:
+    """Zero-prompt automated Z3 covenant extraction + internal contradiction audit on ANY doc."""
+    from .auto_covenants import extract_covenants_from_document
+
+    extracted = extract_covenants_from_document(doc)
+    audit = find_contract_contradictions(extracted.ir)
+    # If internally UNSAT (e.g. sublimit > aggregate cap), compute minimum repair via z3.Optimize!
+    repairs: list[dict[str, Any]] = []
+    if audit.status == "UNSAT" and extracted.ir.variables:
+        repairs = _compute_ir_relaxation_repair(extracted.ir)
+    return {
+        "deal_id": extracted.deal_id,
+        "has_v1_v2_deltas": extracted.has_v1_v2_deltas,
+        "covenants": [c.model_dump() for c in extracted.covenants],
+        "non_formalizable_clauses": extracted.non_formalizable_clauses,
+        "ir": extracted.ir.model_dump(),
+        "audit": {
+            **audit.model_dump(),
+            "counterfactual_repairs": repairs if repairs else audit.counterfactual_repairs,
+        },
+    }
+
+
+def _compute_ir_relaxation_repair(ir: ContractIR) -> list[dict[str, Any]]:
+    """When an amended contract is internally UNSAT, relax EQUALITY constants via z3.Optimize()."""
+    opt = z3.Optimize()
+    zvars = _build_z3_vars(ir)
+    eq_targets: list[tuple[str, str, int]] = []
+    for c in ir.constraints:
+        if c.kind == "NON_FORMALIZABLE":
+            continue
+        if c.kind == "EQUALITY" and len(c.vars) == 1 and c.constant is not None:
+            vname = c.vars[0]
+            eq_targets.append((c.id, vname, c.constant))
+            diff = z3.Int(f"_relax_{c.id}")
+            opt.add(diff >= zvars[vname] - c.constant)
+            opt.add(diff >= c.constant - zvars[vname])
+            opt.add(diff >= 0)
+            # Soft preference to preserve value unless forced to change for consistency
+            opt.add_soft(diff == 0, weight=max(1, c.relaxation_cost))
+            continue
+        expr = _compile_constraint(c, zvars)
+        if expr is not None:
+            opt.add(expr)
+
+    if opt.check() != z3.sat:
+        return []
+
+    model = opt.model()
+    nearest = _extract_witness(model, ir, zvars)
+    adjustments: dict[str, dict[str, Any]] = {}
+    for _, vname, orig in eq_targets:
+        new_val = int(model.eval(zvars[vname], model_completion=True).as_long())
+        if new_val != orig:
+            adjustments[vname] = {
+                "requested": orig,
+                "nearest_valid": new_val,
+                "delta": new_val - orig,
+            }
+    return [
+        {
+            "strategy": "MINIMUM_DRAFTING_REPAIR (z3.Optimize)",
+            "adjustments": adjustments,
+            "valid_witness": nearest,
+        }
+    ]
+
+
+def prove_dynamic_scenario(
+    constraints_or_ir: ContractIR | dict[str, Any] | list[dict[str, Any]],
+    proposed_values: dict[str, int | float | bool | str] | None = None,
+) -> ProofResult:
+    """Prove a user-proposed scenario against any dynamically compiled ContractIR.
+
+    Note: for percentage variables ending in `_bps`, floats like `18` or `18.5` are
+    automatically scaled to integer basis points (`1800`, `1850`) when passed via UI.
+    Also relaxes EQUALITY constraints matching a user-proposed override variable so
+    testing e.g. `billed_rate_bps=1800` against `rate_cap_bps=1200` checks the cap cleanly.
+    """
+    if isinstance(constraints_or_ir, ContractIR):
+        ir = constraints_or_ir
+    elif isinstance(constraints_or_ir, dict) and "constraints" in constraints_or_ir:
+        ir = ContractIR(**constraints_or_ir)
+    else:
+        raw_list = list(constraints_or_ir)
+        inferred_vars: dict[str, str] = {}
+        typed_constraints = [IRConstraint(**c) for c in raw_list]
+        for c in typed_constraints:
+            for v in c.vars:
+                inferred_vars.setdefault(v, "int")
+            if c.target_var:
+                inferred_vars.setdefault(c.target_var, "int")
+        ir = ContractIR(deal_id="dynamic_contract", version=2, variables=inferred_vars, constraints=typed_constraints)
+
+    scenario: dict[str, int | bool | str] = {}
+    for k, v in (proposed_values or {}).items():
+        if k not in ir.variables:
+            continue
+        if isinstance(v, float):
+            scenario[k] = int(round(v * 100)) if k.endswith("_bps") else int(round(v))
+        elif k.endswith("_bps") and isinstance(v, int) and 0 < v <= 100:
+            # Handle percentage input like 18 -> 1800 bps cleanly
+            scenario[k] = v * 100
+        else:
+            scenario[k] = v
+
+    # Keep relational invariants hard while relaxing exact EQUALITY constraints for overridden vars
+    override_keys = set(scenario.keys())
+    effective_constraints = [
+        c for c in ir.constraints
+        if not (c.kind == "EQUALITY" and len(c.vars) == 1 and c.vars[0] in override_keys)
+    ]
+    effective_ir = ContractIR(
+        deal_id=ir.deal_id,
+        version=ir.version,
+        variables=ir.variables,
+        constraints=effective_constraints,
+    )
+    return prove_scenario(effective_ir, scenario=scenario or None, compute_counterfactuals=True)

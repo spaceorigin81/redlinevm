@@ -15,22 +15,26 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .blackboard import StatefulBlackboard
+from .blackboard import StatefulBlackboard, mutate_blackboard_from_redline
 from .contract_ir import ContractIR
+from .diff_comparator import compare_document_files
 from .docx_ooxml import parse_docx_file
 from .nli_shift import classify_legal_shift
 from .pdf_vector import parse_pdf_vector_file
 from .symbol_graph import build_symbol_graph
-from .z3_prover import build_itt_amendment1_ir, find_contract_contradictions, prove_scenario
+from .z3_prover import audit_document_z3, build_itt_amendment1_ir, find_contract_contradictions, prove_scenario
 
 _BLACKBOARD = StatefulBlackboard()
 
 MCP_TOOL_NAMES = (
     "reconstruct_redline",
+    "compare_clean_documents",
     "trace_stealth_blast_radius",
+    "audit_contract_z3",
     "prove_scenario_z3",
     "find_contract_contradictions",
     "tombstone_blackboard",
+    "mutate_blackboard_from_redline",
 )
 
 
@@ -105,6 +109,34 @@ def tool_tombstone_blackboard(
     }
 
 
+def tool_compare_clean_documents(v1_path: str, v2_path: str) -> dict[str, Any]:
+    doc, meta = compare_document_files(v1_path, v2_path)
+    return {
+        "meta": meta,
+        "doc_id": doc.doc_id,
+        "doc_sha256": doc.doc_sha256,
+        "stats": doc.stats(),
+        "base_preview": doc.base_text[:600],
+        "amended_preview": doc.amended_text[:600],
+    }
+
+
+def tool_audit_contract_z3(file_path: str) -> dict[str, Any]:
+    p = Path(file_path)
+    doc = parse_pdf_vector_file(p) if p.suffix.lower() == ".pdf" else parse_docx_file(p)
+    return audit_document_z3(doc)
+
+
+def tool_mutate_blackboard_from_redline(
+    blackboard_json: dict[str, Any],
+    file_path: str,
+) -> dict[str, Any]:
+    p = Path(file_path)
+    doc = parse_pdf_vector_file(p) if p.suffix.lower() == ".pdf" else parse_docx_file(p)
+    mutated, metrics = mutate_blackboard_from_redline(blackboard_json, doc)
+    return {"blackboard": mutated, "metrics": metrics}
+
+
 def create_fastmcp_server() -> Any:
     """Instantiate MCPServer (mcp>=2) or FastMCP (mcp<2) when optional `mcp` package is installed."""
     server_cls: Any = None
@@ -124,10 +156,13 @@ def create_fastmcp_server() -> Any:
 
     server = server_cls("redlinevm-engine")
     server.tool()(tool_reconstruct_redline)
+    server.tool()(tool_compare_clean_documents)
     server.tool()(tool_trace_stealth_blast_radius)
+    server.tool()(tool_audit_contract_z3)
     server.tool()(tool_prove_scenario_z3)
     server.tool()(tool_find_contract_contradictions)
     server.tool()(tool_tombstone_blackboard)
+    server.tool()(tool_mutate_blackboard_from_redline)
     return server
 
 

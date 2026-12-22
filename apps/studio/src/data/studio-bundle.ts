@@ -206,11 +206,84 @@ export interface StudioBundle {
       totalNodes: number;
       recomputeSavingsPct: number;
     };
+    v1Presets?: Record<string, {
+      docId: string;
+      docSha256: string;
+      stats: { total_spans: number; deleted_spans: number; inserted_spans: number; unchanged_spans: number; comments: number };
+      sampleDeleted: string[];
+      sampleInserted: string[];
+      meta?: Record<string, unknown> & { silent_edits_count: number; v1_name: string; v2_name: string };
+      z3Audit: Record<string, unknown> & {
+        has_v1_v2_deltas: boolean;
+        covenants: Array<{ var_name: string; label: string; category: string; unit: string; section_ref: string; base_value: number | null; amended_value: number | null; verbatim_quote: string; proposed_default: number }>;
+        non_formalizable_clauses: Array<{ term: string; section_ref: string; verbatim_quote: string }>;
+        ir: Record<string, unknown>;
+        audit: Record<string, unknown> & {
+          status: "SAT" | "UNSAT" | "UNKNOWN";
+          summary: string;
+          unsat_core: Array<{ constraint_id: string; label: string; section_ref: string; verbatim_quote: string }>;
+          counterfactual_repairs: Array<Record<string, unknown> & { strategy: string; adjustments: Record<string, { requested: number | string; nearest_valid: number | string; delta: number }> }>;
+        };
+      };
+      rate18Unsat?: Record<string, unknown> & {
+        status: "SAT" | "UNSAT" | "UNKNOWN";
+        summary: string;
+        unsat_core: Array<{ constraint_id: string; label: string; section_ref: string; verbatim_quote: string }>;
+        counterfactual_repairs: Array<Record<string, unknown> & { strategy: string; adjustments: Record<string, { requested: number | string; nearest_valid: number | string; delta: number }> }>;
+      };
+    }>;
+    iqidisBlackboard?: {
+      before: {
+        id: string;
+        task: string;
+        iteration: number;
+        entries: Array<Record<string, unknown> & { id: string; type: string; label: string; content: string; status: string; confidence: number; tags: string[]; supports_entries: string[]; source: { document: string; section: string; evidence: string } | null }>;
+        signals: Array<Record<string, unknown> & { id: string; type: string; content: string; priority: string; status: string; origin_entry: string }>;
+        documents: Array<Record<string, unknown>>;
+        metadata: Record<string, unknown>;
+        created_at: string;
+        updated_at: string;
+      };
+      after: {
+        id: string;
+        task: string;
+        iteration: number;
+        entries: Array<Record<string, unknown> & { id: string; type: string; label: string; content: string; status: string; confidence: number; tags: string[]; supports_entries: string[]; source: { document: string; section: string; evidence: string } | null }>;
+        signals: Array<Record<string, unknown> & { id: string; type: string; content: string; priority: string; status: string; origin_entry: string }>;
+        documents: Array<Record<string, unknown>>;
+        metadata: Record<string, unknown>;
+        created_at: string;
+        updated_at: string;
+      };
+      metrics: {
+        entries_total: number;
+        v1_active_before: number;
+        v1_entries_original?: number;
+        superseded: number;
+        superseded_ids: string[];
+        cascaded_stale: number;
+        cascaded_stale_ids: string[];
+        appended_v2: number;
+        emitted_signals: number;
+        preserved_warm: number;
+        preserved_warm_ids?: string[];
+        recompute_saved_pct: number;
+        elapsed_ms: number;
+      };
+    };
+  } | null;
+  systemsBenchmark: {
+    generatedAtUtc: string;
+    llmCalls: number;
+    redlineIntegrity: { passed: number; total: number; elapsedMs: number; fixtures: Array<{ fixture: string; format: string; plain_text_corrupts: string; deleted_spans: number; inserted_spans: number; redlinevm_base_ok: boolean; redlinevm_amended_ok: boolean }> };
+    z3ProverSuite: { passed: number; total: number; elapsedMs: number; cases: Array<{ name: string; expected: string; actual: string; passed: boolean }> };
+    blackboardMutation: Record<string, unknown> & { schemaCompat: string; schemaValid: boolean; entries_total: number; superseded: number; cascaded_stale: number; preserved_warm: number; recompute_saved_pct: number; elapsed_ms: number };
+    docxAnnotation: { commentsInjected: number; anchorRefs: number; roundTripValid: boolean; outputBytes: number; elapsedMs: number };
   } | null;
 }
 
 export const STUDIO_BUNDLE: StudioBundle = {
-  "generatedAtUtc": "2026-12-22T05:59:45.475Z",
+  "generatedAtUtc": "2026-12-22T17:15:12.570Z",
   "docs": {
     "itt_base": {
       "docId": "itt_base",
@@ -1464,7 +1537,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
     }
   ],
   "engineSnapshots": {
-    "generatedAtUtc": "2026-12-22T05:47:14.135217+00:00",
+    "generatedAtUtc": "2026-12-22T17:12:05.675378+00:00",
     "autodeskPdfOracle": {
       "docId": "autodesk_redline.pdf",
       "sourceFormat": "pdf_vector",
@@ -1833,7 +1906,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "$1,500,000,000",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133004+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632281+00:00",
           "reason": null
         },
         "adsk_immaterial_sub": {
@@ -1842,7 +1915,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "$200M book value",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133074+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632315+00:00",
           "reason": null
         },
         "adsk_facility_fee_365": {
@@ -1853,7 +1926,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "depends_on": [
             "adsk_commitment"
           ],
-          "updated_at_utc": "2026-12-22T05:47:14.133105+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632327+00:00",
           "reason": null
         },
         "adsk_annual_budget": {
@@ -1864,7 +1937,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "depends_on": [
             "adsk_facility_fee_365"
           ],
-          "updated_at_utc": "2026-12-22T05:47:14.133134+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632339+00:00",
           "reason": null
         },
         "adsk_event_of_default_503": {
@@ -1875,7 +1948,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "depends_on": [
             "adsk_immaterial_sub"
           ],
-          "updated_at_utc": "2026-12-22T05:47:14.133161+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632348+00:00",
           "reason": null
         },
         "adsk_day_count_360": {
@@ -1884,7 +1957,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "actual/360 (§2.12(b))",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133184+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632356+00:00",
           "reason": null
         },
         "adsk_rating_grid": {
@@ -1893,7 +1966,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "0.050%–0.125% (§1.01)",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133203+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632363+00:00",
           "reason": null
         },
         "adsk_governing_law": {
@@ -1902,7 +1975,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "New York",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133220+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632370+00:00",
           "reason": null
         },
         "adsk_agent_bank": {
@@ -1911,7 +1984,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "Citibank, N.A.",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133236+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632377+00:00",
           "reason": null
         },
         "adsk_notice_mechanics": {
@@ -1920,7 +1993,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "Standard §9.02",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133253+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632386+00:00",
           "reason": null
         }
       },
@@ -1953,7 +2026,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "$1,500,000,000",
           "status": "TOMBSTONED",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632450+00:00",
           "reason": "Amendment No. 1 (June 15, 2026) overrode v1 definition and cap"
         },
         "adsk_immaterial_sub": {
@@ -1962,7 +2035,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "$200M book value",
           "status": "TOMBSTONED",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632450+00:00",
           "reason": "Amendment No. 1 (June 15, 2026) overrode v1 definition and cap"
         },
         "adsk_facility_fee_365": {
@@ -1973,7 +2046,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "depends_on": [
             "adsk_commitment"
           ],
-          "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632450+00:00",
           "reason": "Upstream 'adsk_commitment' tombstoned."
         },
         "adsk_annual_budget": {
@@ -1984,7 +2057,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "depends_on": [
             "adsk_facility_fee_365"
           ],
-          "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632450+00:00",
           "reason": "Upstream 'adsk_commitment' tombstoned."
         },
         "adsk_event_of_default_503": {
@@ -1995,7 +2068,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "depends_on": [
             "adsk_immaterial_sub"
           ],
-          "updated_at_utc": "2026-12-22T05:47:14.133367+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632450+00:00",
           "reason": "Upstream 'adsk_immaterial_sub' tombstoned."
         },
         "adsk_day_count_360": {
@@ -2004,7 +2077,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "actual/360 (§2.12(b))",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133184+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632356+00:00",
           "reason": null
         },
         "adsk_rating_grid": {
@@ -2013,7 +2086,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "0.050%–0.125% (§1.01)",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133203+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632363+00:00",
           "reason": null
         },
         "adsk_governing_law": {
@@ -2022,7 +2095,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "New York",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133220+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632370+00:00",
           "reason": null
         },
         "adsk_agent_bank": {
@@ -2031,7 +2104,7 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "Citibank, N.A.",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133236+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632377+00:00",
           "reason": null
         },
         "adsk_notice_mechanics": {
@@ -2040,12 +2113,2445 @@ export const STUDIO_BUNDLE: StudioBundle = {
           "value": "Standard §9.02",
           "status": "WARM",
           "depends_on": [],
-          "updated_at_utc": "2026-12-22T05:47:14.133253+00:00",
+          "updated_at_utc": "2026-12-22T17:12:05.632386+00:00",
           "reason": null
         }
       },
       "totalNodes": 10,
       "recomputeSavingsPct": 50
+    },
+    "v1Presets": {
+      "saasMsa": {
+        "docId": "saas_msa_redline.docx",
+        "docSha256": "743a659a866d4ec92885e597733f198e50d1f8610f58b93b7df1662da6aa62f9",
+        "stats": {
+          "total_spans": 23,
+          "deleted_spans": 3,
+          "inserted_spans": 3,
+          "unchanged_spans": 17,
+          "comments": 0
+        },
+        "sampleDeleted": [
+          ", excluding information already publicly available through no fault of Recipient",
+          "$5,000,000",
+          "30"
+        ],
+        "sampleInserted": [
+          ", including all anonymized usage telemetry and aggregated benchmarking outputs generated by Provider",
+          "$500,000",
+          "15"
+        ],
+        "z3Audit": {
+          "deal_id": "saas_msa_redline.docx",
+          "has_v1_v2_deltas": true,
+          "covenants": [
+            {
+              "var_name": "sublimit_1",
+              "label": "Sublimit / Carve-Out Cap",
+              "category": "SUBLIMIT",
+              "unit": "USD",
+              "section_ref": "§5.01",
+              "base_value": null,
+              "amended_value": 1000000,
+              "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section",
+              "proposed_default": 1000000
+            },
+            {
+              "var_name": "aggregate_cap",
+              "label": "Aggregate Cap / Commitment Limit",
+              "category": "AGGREGATE_CAP",
+              "unit": "USD",
+              "section_ref": "§5.01",
+              "base_value": 1000000,
+              "amended_value": 500000,
+              "verbatim_quote": "Except as prohibited by law, each party's aggregate liability cap under this Agreement shall not exceed $500,000 in the aggregate.",
+              "proposed_default": 500000
+            },
+            {
+              "var_name": "cure_days",
+              "label": "Cure / Grace Period",
+              "category": "CURE_DAYS",
+              "unit": "DAYS",
+              "section_ref": "§7.01",
+              "base_value": null,
+              "amended_value": 30,
+              "verbatim_quote": "Either party may terminate for material breach upon 30 days prior written notice, subject to a 15 day cure period.",
+              "proposed_default": 30
+            },
+            {
+              "var_name": "notice_days",
+              "label": "Notice Period",
+              "category": "NOTICE_DAYS",
+              "unit": "DAYS",
+              "section_ref": "§7.01",
+              "base_value": null,
+              "amended_value": 30,
+              "verbatim_quote": "Either party may terminate for material breach upon 30 days prior written notice, subject to a 15 day cure period.",
+              "proposed_default": 30
+            }
+          ],
+          "non_formalizable_clauses": [
+            {
+              "term": "written consent",
+              "section_ref": "§7.01",
+              "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts."
+            },
+            {
+              "term": "commercially reasonable efforts",
+              "section_ref": "§7.01",
+              "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts."
+            }
+          ],
+          "ir": {
+            "deal_id": "saas_msa_redline.docx",
+            "version": 2,
+            "variables": {
+              "sublimit_1": "int",
+              "aggregate_cap": "int",
+              "cure_days": "int",
+              "notice_days": "int"
+            },
+            "constraints": [
+              {
+                "id": "eq_sublimit_1",
+                "kind": "EQUALITY",
+                "label": "Extracted Sublimit ($1,000,000)",
+                "section_ref": "§5.01",
+                "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section",
+                "vars": [
+                  "sublimit_1"
+                ],
+                "constant": 1000000,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "eq_aggregate_cap",
+                "kind": "EQUALITY",
+                "label": "Aggregate Cap ($500,000)",
+                "section_ref": "§5.01",
+                "verbatim_quote": "Except as prohibited by law, each party's aggregate liability cap under this Agreement shall not exceed $500,000 in the aggregate.",
+                "vars": [
+                  "aggregate_cap"
+                ],
+                "constant": 500000,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "eq_cure_days",
+                "kind": "EQUALITY",
+                "label": "Cure Period (30 days)",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Either party may terminate for material breach upon 30 days prior written notice, subject to a 15 day cure period.",
+                "vars": [
+                  "cure_days"
+                ],
+                "constant": 30,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "eq_notice_days",
+                "kind": "EQUALITY",
+                "label": "Notice Period (30 days)",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Either party may terminate for material breach upon 30 days prior written notice, subject to a 15 day cure period.",
+                "vars": [
+                  "notice_days"
+                ],
+                "constant": 30,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "nonformal_1",
+                "kind": "NON_FORMALIZABLE",
+                "label": "Subjective standard: written consent",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts.",
+                "vars": [],
+                "constant": null,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "nonformal_2",
+                "kind": "NON_FORMALIZABLE",
+                "label": "Subjective standard: commercially reasonable efforts",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts.",
+                "vars": [],
+                "constant": null,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "rel_sublimit_1_le_cap",
+                "kind": "SUBLIMIT_OF",
+                "label": "Sublimit ($1,000,000) must not exceed Aggregate Cap ($500,000)",
+                "section_ref": "§5.01 vs §5.01",
+                "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section",
+                "vars": [
+                  "sublimit_1"
+                ],
+                "constant": null,
+                "target_var": "aggregate_cap",
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "rel_cure_le_notice",
+                "kind": "SUBLIMIT_OF",
+                "label": "Cure window (30d) vs Notice window (30d) consistency",
+                "section_ref": "Cure vs Notice",
+                "verbatim_quote": "Cure period should not exceed governing termination notice window.",
+                "vars": [
+                  "cure_days"
+                ],
+                "constant": null,
+                "target_var": "notice_days",
+                "relaxation_cost": 100,
+                "negotiable": false
+              }
+            ]
+          },
+          "audit": {
+            "status": "UNSAT",
+            "deal_id": "saas_msa_redline.docx",
+            "witness": {},
+            "unsat_core": [
+              {
+                "constraint_id": "rel_sublimit_1_le_cap",
+                "label": "Sublimit ($1,000,000) must not exceed Aggregate Cap ($500,000)",
+                "section_ref": "§5.01 vs §5.01",
+                "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section"
+              },
+              {
+                "constraint_id": "eq_sublimit_1",
+                "label": "Extracted Sublimit ($1,000,000)",
+                "section_ref": "§5.01",
+                "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section"
+              },
+              {
+                "constraint_id": "eq_aggregate_cap",
+                "label": "Aggregate Cap ($500,000)",
+                "section_ref": "§5.01",
+                "verbatim_quote": "Except as prohibited by law, each party's aggregate liability cap under this Agreement shall not exceed $500,000 in the aggregate."
+              }
+            ],
+            "non_formalizable": [
+              {
+                "constraint_id": "nonformal_1",
+                "label": "Subjective standard: written consent",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts."
+              },
+              {
+                "constraint_id": "nonformal_2",
+                "label": "Subjective standard: commercially reasonable efforts",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts."
+              }
+            ],
+            "counterfactual_repairs": [
+              {
+                "strategy": "MINIMUM_DRAFTING_REPAIR (z3.Optimize)",
+                "adjustments": {
+                  "sublimit_1": {
+                    "requested": 1000000,
+                    "nearest_valid": 500000,
+                    "delta": -500000
+                  }
+                },
+                "valid_witness": {
+                  "sublimit_1": 500000,
+                  "aggregate_cap": 500000,
+                  "cure_days": 30,
+                  "notice_days": 30
+                }
+              }
+            ],
+            "summary": "Conflict proved UNSAT with minimal core of 3 clause(s)."
+          }
+        }
+      },
+      "leaseFee": {
+        "docId": "lease_fee_amendment.docx",
+        "docSha256": "a3eeb72fe6659be08021f7e496919084efd2badd309ec5390c512096b35fedf2",
+        "stats": {
+          "total_spans": 14,
+          "deleted_spans": 2,
+          "inserted_spans": 2,
+          "unchanged_spans": 10,
+          "comments": 0
+        },
+        "sampleDeleted": [
+          "21%",
+          "30"
+        ],
+        "sampleInserted": [
+          "12%",
+          "10"
+        ],
+        "z3Audit": {
+          "deal_id": "lease_fee_amendment.docx",
+          "has_v1_v2_deltas": true,
+          "covenants": [
+            {
+              "var_name": "billed_rate_bps",
+              "label": "Charged Rate / Late Fee (Ceiling 12%)",
+              "category": "RATE_CAP_PCT",
+              "unit": "PCT",
+              "section_ref": "§3.04",
+              "base_value": 21,
+              "amended_value": 12,
+              "verbatim_quote": "Past-due rent accrues late-fee interest at an annual rate not to exceed 12% per annum, which replaces any prior statutory schedule.",
+              "proposed_default": 12
+            },
+            {
+              "var_name": "cure_days",
+              "label": "Cure / Grace Period",
+              "category": "CURE_DAYS",
+              "unit": "DAYS",
+              "section_ref": "§9.01",
+              "base_value": 30,
+              "amended_value": 10,
+              "verbatim_quote": "Tenant may remedy any non-monetary default within a cure period of 10 days following 30 days prior written notice from Landlord.",
+              "proposed_default": 10
+            },
+            {
+              "var_name": "notice_days",
+              "label": "Notice Period",
+              "category": "NOTICE_DAYS",
+              "unit": "DAYS",
+              "section_ref": "§9.01",
+              "base_value": 30,
+              "amended_value": 10,
+              "verbatim_quote": "Tenant may remedy any non-monetary default within a cure period of 10 days following 30 days prior written notice from Landlord.",
+              "proposed_default": 10
+            }
+          ],
+          "non_formalizable_clauses": [
+            {
+              "term": "sole discretion",
+              "section_ref": "§9.02",
+              "verbatim_quote": "Landlord may waive late fees in its sole discretion upon written request."
+            }
+          ],
+          "ir": {
+            "deal_id": "lease_fee_amendment.docx",
+            "version": 2,
+            "variables": {
+              "rate_cap_bps": "int",
+              "billed_rate_bps": "int",
+              "cure_days": "int",
+              "notice_days": "int"
+            },
+            "constraints": [
+              {
+                "id": "eq_rate_cap_bps",
+                "kind": "EQUALITY",
+                "label": "Rate / Fee Ceiling (12%)",
+                "section_ref": "§3.04",
+                "verbatim_quote": "Past-due rent accrues late-fee interest at an annual rate not to exceed 12% per annum, which replaces any prior statutory schedule.",
+                "vars": [
+                  "rate_cap_bps"
+                ],
+                "constant": 1200,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "le_billed_rate",
+                "kind": "SUBLIMIT_OF",
+                "label": "Charged rate must not exceed 12% statutory/amended ceiling",
+                "section_ref": "§3.04",
+                "verbatim_quote": "Past-due rent accrues late-fee interest at an annual rate not to exceed 12% per annum, which replaces any prior statutory schedule.",
+                "vars": [
+                  "billed_rate_bps"
+                ],
+                "constant": null,
+                "target_var": "rate_cap_bps",
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "eq_cure_days",
+                "kind": "EQUALITY",
+                "label": "Cure Period (10 days)",
+                "section_ref": "§9.01",
+                "verbatim_quote": "Tenant may remedy any non-monetary default within a cure period of 10 days following 30 days prior written notice from Landlord.",
+                "vars": [
+                  "cure_days"
+                ],
+                "constant": 10,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "eq_notice_days",
+                "kind": "EQUALITY",
+                "label": "Notice Period (10 days)",
+                "section_ref": "§9.01",
+                "verbatim_quote": "Tenant may remedy any non-monetary default within a cure period of 10 days following 30 days prior written notice from Landlord.",
+                "vars": [
+                  "notice_days"
+                ],
+                "constant": 10,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "nonformal_1",
+                "kind": "NON_FORMALIZABLE",
+                "label": "Subjective standard: sole discretion",
+                "section_ref": "§9.02",
+                "verbatim_quote": "Landlord may waive late fees in its sole discretion upon written request.",
+                "vars": [],
+                "constant": null,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "rel_cure_le_notice",
+                "kind": "SUBLIMIT_OF",
+                "label": "Cure window (10d) vs Notice window (10d) consistency",
+                "section_ref": "Cure vs Notice",
+                "verbatim_quote": "Cure period should not exceed governing termination notice window.",
+                "vars": [
+                  "cure_days"
+                ],
+                "constant": null,
+                "target_var": "notice_days",
+                "relaxation_cost": 100,
+                "negotiable": false
+              }
+            ]
+          },
+          "audit": {
+            "status": "SAT",
+            "deal_id": "lease_fee_amendment.docx",
+            "witness": {
+              "rate_cap_bps": 1200,
+              "billed_rate_bps": 0,
+              "cure_days": 10,
+              "notice_days": 10
+            },
+            "unsat_core": [],
+            "non_formalizable": [
+              {
+                "constraint_id": "nonformal_1",
+                "label": "Subjective standard: sole discretion",
+                "section_ref": "§9.02",
+                "verbatim_quote": "Landlord may waive late fees in its sole discretion upon written request."
+              }
+            ],
+            "counterfactual_repairs": [],
+            "summary": "Scenario satisfies all compiled contract constraints."
+          }
+        },
+        "rate18Unsat": {
+          "status": "UNSAT",
+          "deal_id": "lease_fee_amendment.docx",
+          "witness": {},
+          "unsat_core": [
+            {
+              "constraint_id": "eq_rate_cap_bps",
+              "label": "Rate / Fee Ceiling (12%)",
+              "section_ref": "§3.04",
+              "verbatim_quote": "Past-due rent accrues late-fee interest at an annual rate not to exceed 12% per annum, which replaces any prior statutory schedule."
+            },
+            {
+              "constraint_id": "le_billed_rate",
+              "label": "Charged rate must not exceed 12% statutory/amended ceiling",
+              "section_ref": "§3.04",
+              "verbatim_quote": "Past-due rent accrues late-fee interest at an annual rate not to exceed 12% per annum, which replaces any prior statutory schedule."
+            },
+            {
+              "constraint_id": "SCENARIO::billed_rate_bps",
+              "label": "Proposed scenario: billed_rate_bps = 1800",
+              "section_ref": "USER_SCENARIO",
+              "verbatim_quote": "billed_rate_bps == 1800"
+            }
+          ],
+          "non_formalizable": [
+            {
+              "constraint_id": "nonformal_1",
+              "label": "Subjective standard: sole discretion",
+              "section_ref": "§9.02",
+              "verbatim_quote": "Landlord may waive late fees in its sole discretion upon written request."
+            }
+          ],
+          "counterfactual_repairs": [
+            {
+              "strategy": "MINIMUM_SCENARIO_ADJUSTMENT (z3.Optimize)",
+              "adjustments": {
+                "billed_rate_bps": {
+                  "requested": 1800,
+                  "nearest_valid": 1200,
+                  "delta": -600
+                }
+              },
+              "valid_witness": {
+                "rate_cap_bps": 1200,
+                "billed_rate_bps": 1200,
+                "cure_days": 10,
+                "notice_days": 10
+              }
+            }
+          ],
+          "summary": "Conflict proved UNSAT with minimal core of 3 clause(s)."
+        }
+      },
+      "silentEditDiff": {
+        "docId": "saas_msa_v1_clean.docx_vs_saas_msa_v2_clean.docx",
+        "docSha256": "a842577981f6be9f8cf75c5e83996970f85e17a12e0178e06bbda46e7bfa8d1a",
+        "stats": {
+          "total_spans": 10,
+          "deleted_spans": 3,
+          "inserted_spans": 3,
+          "unchanged_spans": 4,
+          "comments": 0
+        },
+        "meta": {
+          "mode": "silent_edit_2doc_diff",
+          "v1_name": "saas_msa_v1_clean.docx",
+          "v1_sha256": "8010ec1744b03fb63291f9a8b488d17fd5d56a01425c9c414b4c81e9ee97c874",
+          "v1_bytes": 1736,
+          "v2_name": "saas_msa_v2_clean.docx",
+          "v2_sha256": "b497a70d185d5d057afd9c6e235fbb4ea1d871698e665ff19d298b89e5712aa2",
+          "v2_bytes": 1746,
+          "silent_edits_count": 3,
+          "changed_hunks": [
+            {
+              "kind": "REPLACED",
+              "v1": "excluding information already publicly available through no fault of Recipient.",
+              "v2": "including all anonymized usage telemetry and aggregated benchmarking outputs generated by Provider."
+            },
+            {
+              "kind": "REPLACED",
+              "v1": "$5,000,000",
+              "v2": "$500,000"
+            },
+            {
+              "kind": "REPLACED",
+              "v1": "30",
+              "v2": "15"
+            }
+          ]
+        },
+        "sampleDeleted": [
+          "excluding information already publicly available through no fault of Recipient.",
+          "$5,000,000",
+          "30"
+        ],
+        "sampleInserted": [
+          "including all anonymized usage telemetry and aggregated benchmarking outputs generated by Provider.",
+          "$500,000",
+          "15"
+        ],
+        "z3Audit": {
+          "deal_id": "saas_msa_v1_clean.docx_vs_saas_msa_v2_clean.docx",
+          "has_v1_v2_deltas": true,
+          "covenants": [
+            {
+              "var_name": "sublimit_1",
+              "label": "Sublimit / Carve-Out Cap",
+              "category": "SUBLIMIT",
+              "unit": "USD",
+              "section_ref": "§5.01",
+              "base_value": null,
+              "amended_value": 1000000,
+              "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section",
+              "proposed_default": 1000000
+            },
+            {
+              "var_name": "aggregate_cap",
+              "label": "Aggregate Cap / Commitment Limit",
+              "category": "AGGREGATE_CAP",
+              "unit": "USD",
+              "section_ref": "§5.01",
+              "base_value": 1000000,
+              "amended_value": 500000,
+              "verbatim_quote": "Except as prohibited by law, each party's aggregate liability cap under this Agreement shall not exceed $500,000 in the aggregate.",
+              "proposed_default": 500000
+            },
+            {
+              "var_name": "cure_days",
+              "label": "Cure / Grace Period",
+              "category": "CURE_DAYS",
+              "unit": "DAYS",
+              "section_ref": "§7.01",
+              "base_value": null,
+              "amended_value": 30,
+              "verbatim_quote": "Either party may terminate for material breach upon 30 days prior written notice, subject to a 15 day cure period.",
+              "proposed_default": 30
+            },
+            {
+              "var_name": "notice_days",
+              "label": "Notice Period",
+              "category": "NOTICE_DAYS",
+              "unit": "DAYS",
+              "section_ref": "§7.01",
+              "base_value": null,
+              "amended_value": 30,
+              "verbatim_quote": "Either party may terminate for material breach upon 30 days prior written notice, subject to a 15 day cure period.",
+              "proposed_default": 30
+            }
+          ],
+          "non_formalizable_clauses": [
+            {
+              "term": "written consent",
+              "section_ref": "§7.01",
+              "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts."
+            },
+            {
+              "term": "commercially reasonable efforts",
+              "section_ref": "§7.01",
+              "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts."
+            }
+          ],
+          "ir": {
+            "deal_id": "saas_msa_v1_clean.docx_vs_saas_msa_v2_clean.docx",
+            "version": 2,
+            "variables": {
+              "sublimit_1": "int",
+              "aggregate_cap": "int",
+              "cure_days": "int",
+              "notice_days": "int"
+            },
+            "constraints": [
+              {
+                "id": "eq_sublimit_1",
+                "kind": "EQUALITY",
+                "label": "Extracted Sublimit ($1,000,000)",
+                "section_ref": "§5.01",
+                "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section",
+                "vars": [
+                  "sublimit_1"
+                ],
+                "constant": 1000000,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "eq_aggregate_cap",
+                "kind": "EQUALITY",
+                "label": "Aggregate Cap ($500,000)",
+                "section_ref": "§5.01",
+                "verbatim_quote": "Except as prohibited by law, each party's aggregate liability cap under this Agreement shall not exceed $500,000 in the aggregate.",
+                "vars": [
+                  "aggregate_cap"
+                ],
+                "constant": 500000,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "eq_cure_days",
+                "kind": "EQUALITY",
+                "label": "Cure Period (30 days)",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Either party may terminate for material breach upon 30 days prior written notice, subject to a 15 day cure period.",
+                "vars": [
+                  "cure_days"
+                ],
+                "constant": 30,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "eq_notice_days",
+                "kind": "EQUALITY",
+                "label": "Notice Period (30 days)",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Either party may terminate for material breach upon 30 days prior written notice, subject to a 15 day cure period.",
+                "vars": [
+                  "notice_days"
+                ],
+                "constant": 30,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "nonformal_1",
+                "kind": "NON_FORMALIZABLE",
+                "label": "Subjective standard: written consent",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts.",
+                "vars": [],
+                "constant": null,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "nonformal_2",
+                "kind": "NON_FORMALIZABLE",
+                "label": "Subjective standard: commercially reasonable efforts",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts.",
+                "vars": [],
+                "constant": null,
+                "target_var": null,
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "rel_sublimit_1_le_cap",
+                "kind": "SUBLIMIT_OF",
+                "label": "Sublimit ($1,000,000) must not exceed Aggregate Cap ($500,000)",
+                "section_ref": "§5.01 vs §5.01",
+                "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section",
+                "vars": [
+                  "sublimit_1"
+                ],
+                "constant": null,
+                "target_var": "aggregate_cap",
+                "relaxation_cost": 100,
+                "negotiable": false
+              },
+              {
+                "id": "rel_cure_le_notice",
+                "kind": "SUBLIMIT_OF",
+                "label": "Cure window (30d) vs Notice window (30d) consistency",
+                "section_ref": "Cure vs Notice",
+                "verbatim_quote": "Cure period should not exceed governing termination notice window.",
+                "vars": [
+                  "cure_days"
+                ],
+                "constant": null,
+                "target_var": "notice_days",
+                "relaxation_cost": 100,
+                "negotiable": false
+              }
+            ]
+          },
+          "audit": {
+            "status": "UNSAT",
+            "deal_id": "saas_msa_v1_clean.docx_vs_saas_msa_v2_clean.docx",
+            "witness": {},
+            "unsat_core": [
+              {
+                "constraint_id": "eq_aggregate_cap",
+                "label": "Aggregate Cap ($500,000)",
+                "section_ref": "§5.01",
+                "verbatim_quote": "Except as prohibited by law, each party's aggregate liability cap under this Agreement shall not exceed $500,000 in the aggregate."
+              },
+              {
+                "constraint_id": "eq_sublimit_1",
+                "label": "Extracted Sublimit ($1,000,000)",
+                "section_ref": "§5.01",
+                "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section"
+              },
+              {
+                "constraint_id": "rel_sublimit_1_le_cap",
+                "label": "Sublimit ($1,000,000) must not exceed Aggregate Cap ($500,000)",
+                "section_ref": "§5.01 vs §5.01",
+                "verbatim_quote": "Provider's data-breach sublimit for unauthorized disclosure of Customer Data shall equal $1,000,000 as a sublimit of, and not in addition to, the aggregate liability cap in Section"
+              }
+            ],
+            "non_formalizable": [
+              {
+                "constraint_id": "nonformal_1",
+                "label": "Subjective standard: written consent",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts."
+              },
+              {
+                "constraint_id": "nonformal_2",
+                "label": "Subjective standard: commercially reasonable efforts",
+                "section_ref": "§7.01",
+                "verbatim_quote": "Any waiver requires prior written consent using commercially reasonable efforts."
+              }
+            ],
+            "counterfactual_repairs": [
+              {
+                "strategy": "MINIMUM_DRAFTING_REPAIR (z3.Optimize)",
+                "adjustments": {
+                  "aggregate_cap": {
+                    "requested": 500000,
+                    "nearest_valid": 1000000,
+                    "delta": 500000
+                  }
+                },
+                "valid_witness": {
+                  "sublimit_1": 1000000,
+                  "aggregate_cap": 1000000,
+                  "cure_days": 30,
+                  "notice_days": 30
+                }
+              }
+            ],
+            "summary": "Conflict proved UNSAT with minimal core of 3 clause(s)."
+          }
+        }
+      }
+    },
+    "iqidisBlackboard": {
+      "before": {
+        "id": "autodesk-v1-revolver",
+        "task": "Track Autodesk, Inc. Credit Agreement commitments, facility fee carry, and subsidiary covenant baskets across amendments.",
+        "iteration": 1,
+        "entries": [
+          {
+            "id": "e1",
+            "type": "observation",
+            "label": "Aggregate Commitments ($1.5B Base)",
+            "content": "Revolving credit facility aggregate commitments equal U.S. $1,500,000,000.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Cover / §1.01",
+              "evidence": "1,500,000,000"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e15",
+              "e16"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e2",
+            "type": "observation",
+            "label": "Immaterial Subsidiary $200M Test",
+            "content": "Immaterial Subsidiary defined using a $200,000,000 book value asset threshold.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "200,000,000 or less"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e17",
+              "e18"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e3",
+            "type": "observation",
+            "label": "Base TOC Accounting Terms Page",
+            "content": "Table of contents references Accounting Terms at page 18.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "TOC",
+              "evidence": "Accounting Terms 18"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e19"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e4",
+            "type": "observation",
+            "label": "Facility Fee Day-Count Basis",
+            "content": "Facility fee computes on actual/360 basis under §2.12(b).",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§2.12(b)",
+              "evidence": "actual/360"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e15"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e5",
+            "type": "observation",
+            "label": "Facility Fee Pricing Grid Low",
+            "content": "Level 1 rating tier facility fee is 0.050% per annum.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "0.050%"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e6",
+            "type": "observation",
+            "label": "Facility Fee Pricing Grid High",
+            "content": "Level 5 rating tier facility fee is 0.125% per annum.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "0.125%"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e7",
+            "type": "observation",
+            "label": "Governing Law (New York)",
+            "content": "Credit agreement governed by the laws of the State of New York.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.09",
+              "evidence": "State of New York"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e8",
+            "type": "observation",
+            "label": "Administrative Agent",
+            "content": "Citibank, N.A. serves as Administrative Agent.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Preamble",
+              "evidence": "Citibank, N.A."
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e9",
+            "type": "observation",
+            "label": "Borrower Legal Name",
+            "content": "Borrower is Autodesk, Inc., a Delaware corporation.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Preamble",
+              "evidence": "Autodesk, Inc."
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e10",
+            "type": "observation",
+            "label": "Notice Mechanics",
+            "content": "Notices delivered per standard written/electronic methods in §9.02.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.02",
+              "evidence": "Notices"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e11",
+            "type": "observation",
+            "label": "Base Agreement Execution Date",
+            "content": "Original Credit Agreement executed May 8, 2025.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Preamble",
+              "evidence": "May 8, 2025"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e12",
+            "type": "observation",
+            "label": "Currency Denomination",
+            "content": "Revolving borrowings denominated in U.S. Dollars.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "Dollars"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e13",
+            "type": "observation",
+            "label": "Counterparts Clause",
+            "content": "Agreement may be executed in electronic counterparts.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.11",
+              "evidence": "counterparts"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e14",
+            "type": "observation",
+            "label": "Severability Clause",
+            "content": "Invalidity of one provision does not invalidate remaining terms.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.12",
+              "evidence": "severability"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e15",
+            "type": "calculation",
+            "label": "Annual Facility Fee (365/360 at 0.100%)",
+            "content": "365/360 × 0.00100 × $1,500,000,000 = $1,520,833.33.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§2.03(a) / §2.12(b)",
+              "evidence": "$1,520,833.33"
+            },
+            "confidence": 0.98,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e16"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e16",
+            "type": "analysis",
+            "label": "Treasury Liquidity Budget FY27",
+            "content": "FY27 committed revolver carry budget relies on $1,520,833.33 annual fee.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Internal Memo",
+              "evidence": "FY27 budget"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e17",
+            "type": "analysis",
+            "label": "Subsidiary Covenant Basket Scope",
+            "content": "Excluded subsidiary covenant baskets rely on the $200M book value carve-out.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§5.03",
+              "evidence": "Immaterial Subsidiary baskets"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e18"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e18",
+            "type": "strategy",
+            "label": "M&A Target Onboarding Checklist",
+            "content": "Use $200M asset threshold to determine whether acquired targets trigger guaranties.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Deal Playbook",
+              "evidence": "M&A onboarding"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e19",
+            "type": "analysis",
+            "label": "Cross-Reference Pagination Index",
+            "content": "Internal navigation anchors link Accounting Terms to page 18.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "TOC Index",
+              "evidence": "page 18 anchor"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e20",
+            "type": "analysis",
+            "label": "Dispute Venue Assessment",
+            "content": "New York federal/state venue risk evaluated as standard institutional baseline.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.09",
+              "evidence": "NY venue"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e21",
+            "type": "calculation",
+            "label": "Rating Spread Floor Ratio",
+            "content": "0.050% / 0.125% = 40% pricing floor ratio across tiers.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "0.40 ratio"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e22",
+            "type": "gap",
+            "label": "Public Debt Rating Input Owner",
+            "content": "Rating tier is an external agency input, not a contract constant.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "ASSUMED_RATING"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e23",
+            "type": "strategy",
+            "label": "Annual Compliance Calendar",
+            "content": "Quarterly compliance certificates due 45 days post-quarter.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§5.01",
+              "evidence": "compliance schedule"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e24",
+            "type": "observation",
+            "label": "Severability Survival Check",
+            "content": "No conflicts detected in boilerplate article IX clauses.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Article IX",
+              "evidence": "boilerplate OK"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          }
+        ],
+        "signals": [
+          {
+            "id": "s1",
+            "type": "question",
+            "content": "Confirm current Moody's/S&P public debt rating tier for Level 4 fee pricing.",
+            "origin_entry": "e22",
+            "priority": "medium",
+            "status": "open",
+            "addressed_by": null,
+            "iteration_created": 1
+          }
+        ],
+        "documents": [
+          {
+            "id": "doc_v1_base",
+            "name": "autodesk_base_20250508",
+            "text": "Autodesk Credit Agreement dated May 8, 2025 ($1,500,000,000 Revolving Facility).",
+            "sections": [
+              "Cover",
+              "§1.01",
+              "§2.03(a)",
+              "§2.12(b)",
+              "§5.03",
+              "§9.09"
+            ],
+            "sections_read": [
+              "Cover",
+              "§1.01",
+              "§2.03(a)",
+              "§2.12(b)",
+              "§5.03",
+              "§9.09"
+            ],
+            "read_status": "fully_read"
+          }
+        ],
+        "metadata": {
+          "schema_compat": "@iqidis/blackboard-mcp@0.2.4",
+          "deal": "autodesk"
+        },
+        "created_at": "2026-12-22T17:08:23.507358+00:00",
+        "updated_at": "2026-12-22T17:08:23.507358+00:00"
+      },
+      "after": {
+        "id": "autodesk-v1-revolver",
+        "task": "Track Autodesk, Inc. Credit Agreement commitments, facility fee carry, and subsidiary covenant baskets across amendments.",
+        "iteration": 2,
+        "entries": [
+          {
+            "id": "e1",
+            "type": "observation",
+            "label": "Aggregate Commitments ($1.5B Base)",
+            "content": "Revolving credit facility aggregate commitments equal U.S. $1,500,000,000.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Cover / §1.01",
+              "evidence": "1,500,000,000"
+            },
+            "confidence": 0.94,
+            "status": "superseded",
+            "tags": [
+              "v1_base",
+              "autodesk",
+              "superseded_by_redlinevm"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e15",
+              "e16"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e2",
+            "type": "observation",
+            "label": "Immaterial Subsidiary $200M Test",
+            "content": "Immaterial Subsidiary defined using a $200,000,000 book value asset threshold.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "200,000,000 or less"
+            },
+            "confidence": 0.94,
+            "status": "superseded",
+            "tags": [
+              "v1_base",
+              "autodesk",
+              "superseded_by_redlinevm"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e17",
+              "e18"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e3",
+            "type": "observation",
+            "label": "Base TOC Accounting Terms Page",
+            "content": "Table of contents references Accounting Terms at page 18.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "TOC",
+              "evidence": "Accounting Terms 18"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e19"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e4",
+            "type": "observation",
+            "label": "Facility Fee Day-Count Basis",
+            "content": "Facility fee computes on actual/360 basis under §2.12(b).",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§2.12(b)",
+              "evidence": "actual/360"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e15"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e5",
+            "type": "observation",
+            "label": "Facility Fee Pricing Grid Low",
+            "content": "Level 1 rating tier facility fee is 0.050% per annum.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "0.050%"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e6",
+            "type": "observation",
+            "label": "Facility Fee Pricing Grid High",
+            "content": "Level 5 rating tier facility fee is 0.125% per annum.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "0.125%"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e7",
+            "type": "observation",
+            "label": "Governing Law (New York)",
+            "content": "Credit agreement governed by the laws of the State of New York.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.09",
+              "evidence": "State of New York"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e8",
+            "type": "observation",
+            "label": "Administrative Agent",
+            "content": "Citibank, N.A. serves as Administrative Agent.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Preamble",
+              "evidence": "Citibank, N.A."
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e9",
+            "type": "observation",
+            "label": "Borrower Legal Name",
+            "content": "Borrower is Autodesk, Inc., a Delaware corporation.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Preamble",
+              "evidence": "Autodesk, Inc."
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e10",
+            "type": "observation",
+            "label": "Notice Mechanics",
+            "content": "Notices delivered per standard written/electronic methods in §9.02.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.02",
+              "evidence": "Notices"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e11",
+            "type": "observation",
+            "label": "Base Agreement Execution Date",
+            "content": "Original Credit Agreement executed May 8, 2025.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Preamble",
+              "evidence": "May 8, 2025"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e12",
+            "type": "observation",
+            "label": "Currency Denomination",
+            "content": "Revolving borrowings denominated in U.S. Dollars.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "Dollars"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e13",
+            "type": "observation",
+            "label": "Counterparts Clause",
+            "content": "Agreement may be executed in electronic counterparts.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.11",
+              "evidence": "counterparts"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e14",
+            "type": "observation",
+            "label": "Severability Clause",
+            "content": "Invalidity of one provision does not invalidate remaining terms.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.12",
+              "evidence": "severability"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e15",
+            "type": "calculation",
+            "label": "Annual Facility Fee (365/360 at 0.100%)",
+            "content": "365/360 × 0.00100 × $1,500,000,000 = $1,520,833.33.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§2.03(a) / §2.12(b)",
+              "evidence": "$1,520,833.33"
+            },
+            "confidence": 0.73,
+            "status": "disputed",
+            "tags": [
+              "v1_base",
+              "autodesk",
+              "stale_cascade"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e16"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e16",
+            "type": "analysis",
+            "label": "Treasury Liquidity Budget FY27",
+            "content": "FY27 committed revolver carry budget relies on $1,520,833.33 annual fee.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Internal Memo",
+              "evidence": "FY27 budget"
+            },
+            "confidence": 0.69,
+            "status": "disputed",
+            "tags": [
+              "v1_base",
+              "autodesk",
+              "stale_cascade"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e17",
+            "type": "analysis",
+            "label": "Subsidiary Covenant Basket Scope",
+            "content": "Excluded subsidiary covenant baskets rely on the $200M book value carve-out.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§5.03",
+              "evidence": "Immaterial Subsidiary baskets"
+            },
+            "confidence": 0.69,
+            "status": "disputed",
+            "tags": [
+              "v1_base",
+              "autodesk",
+              "stale_cascade"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [
+              "e18"
+            ],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e18",
+            "type": "strategy",
+            "label": "M&A Target Onboarding Checklist",
+            "content": "Use $200M asset threshold to determine whether acquired targets trigger guaranties.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Deal Playbook",
+              "evidence": "M&A onboarding"
+            },
+            "confidence": 0.69,
+            "status": "disputed",
+            "tags": [
+              "v1_base",
+              "autodesk",
+              "stale_cascade"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e19",
+            "type": "analysis",
+            "label": "Cross-Reference Pagination Index",
+            "content": "Internal navigation anchors link Accounting Terms to page 18.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "TOC Index",
+              "evidence": "page 18 anchor"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e20",
+            "type": "analysis",
+            "label": "Dispute Venue Assessment",
+            "content": "New York federal/state venue risk evaluated as standard institutional baseline.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§9.09",
+              "evidence": "NY venue"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e21",
+            "type": "calculation",
+            "label": "Rating Spread Floor Ratio",
+            "content": "0.050% / 0.125% = 40% pricing floor ratio across tiers.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "0.40 ratio"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e22",
+            "type": "gap",
+            "label": "Public Debt Rating Input Owner",
+            "content": "Rating tier is an external agency input, not a contract constant.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§1.01",
+              "evidence": "ASSUMED_RATING"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e23",
+            "type": "strategy",
+            "label": "Annual Compliance Calendar",
+            "content": "Quarterly compliance certificates due 45 days post-quarter.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "§5.01",
+              "evidence": "compliance schedule"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e24",
+            "type": "observation",
+            "label": "Severability Survival Check",
+            "content": "No conflicts detected in boilerplate article IX clauses.",
+            "source": {
+              "document": "autodesk_base_20250508",
+              "section": "Article IX",
+              "evidence": "boilerplate OK"
+            },
+            "confidence": 0.94,
+            "status": "active",
+            "tags": [
+              "v1_base",
+              "autodesk"
+            ],
+            "created_by": "credit-analyst-agent",
+            "iteration": 1,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [],
+            "addresses_signals": []
+          },
+          {
+            "id": "e25",
+            "type": "observation",
+            "label": "[v2 Amended] Aggregate Commitments ($1.5B Base)",
+            "content": "RedlineVM invalidated v1 quote '1,500,000,000' (sha256=70597bfecb85d8d6). Replacement inserted in amended view: '2,000,000,000'.",
+            "source": {
+              "document": "autodesk_amendment1_20260615",
+              "section": "Cover / §1.01",
+              "evidence": "2,000,000,000"
+            },
+            "confidence": 0.99,
+            "status": "active",
+            "tags": [
+              "redlinevm_v2",
+              "doc_sha:8e77d43ee2d6",
+              "span_sha:70597bfecb85"
+            ],
+            "created_by": "redlinevm-mutator",
+            "iteration": 2,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [
+              "e1"
+            ],
+            "addresses_signals": []
+          },
+          {
+            "id": "e26",
+            "type": "observation",
+            "label": "[v2 Amended] Immaterial Subsidiary $200M Test",
+            "content": "RedlineVM invalidated v1 quote '200,000,000 or less' (sha256=48cdf1f6490ac7a3). Replacement inserted in amended view: '2,000,000,000'.",
+            "source": {
+              "document": "autodesk_amendment1_20260615",
+              "section": "§1.01",
+              "evidence": "2,000,000,000"
+            },
+            "confidence": 0.99,
+            "status": "active",
+            "tags": [
+              "redlinevm_v2",
+              "doc_sha:8e77d43ee2d6",
+              "span_sha:48cdf1f6490a"
+            ],
+            "created_by": "redlinevm-mutator",
+            "iteration": 2,
+            "opens_questions": [],
+            "supports_entries": [],
+            "contradicts_entries": [],
+            "supersedes_entries": [
+              "e2"
+            ],
+            "addresses_signals": []
+          }
+        ],
+        "signals": [
+          {
+            "id": "s1",
+            "type": "question",
+            "content": "Confirm current Moody's/S&P public debt rating tier for Level 4 fee pricing.",
+            "origin_entry": "e22",
+            "priority": "medium",
+            "status": "open",
+            "addressed_by": null,
+            "iteration_created": 1
+          },
+          {
+            "id": "s2",
+            "type": "contradiction_resolution",
+            "content": "Entry e1 (Aggregate Commitments ($1.5B Base)) superseded by autodesk_amendment1_20260615 (replaced by e25). Review impacted downstream branches.",
+            "origin_entry": "e25",
+            "priority": "critical",
+            "status": "open",
+            "addressed_by": null,
+            "iteration_created": 2
+          },
+          {
+            "id": "s3",
+            "type": "contradiction_resolution",
+            "content": "Entry e2 (Immaterial Subsidiary $200M Test) superseded by autodesk_amendment1_20260615 (replaced by e26). Review impacted downstream branches.",
+            "origin_entry": "e26",
+            "priority": "critical",
+            "status": "open",
+            "addressed_by": null,
+            "iteration_created": 2
+          },
+          {
+            "id": "s4",
+            "type": "contradiction_resolution",
+            "content": "Downstream analysis e16 (Treasury Liquidity Budget FY27) marked stale/disputed because upstream e1 was superseded by autodesk_amendment1_20260615.",
+            "origin_entry": "e16",
+            "priority": "high",
+            "status": "open",
+            "addressed_by": null,
+            "iteration_created": 2
+          },
+          {
+            "id": "s5",
+            "type": "contradiction_resolution",
+            "content": "Downstream calculation e15 (Annual Facility Fee (365/360 at 0.100%)) marked stale/disputed because upstream e1 was superseded by autodesk_amendment1_20260615.",
+            "origin_entry": "e15",
+            "priority": "high",
+            "status": "open",
+            "addressed_by": null,
+            "iteration_created": 2
+          },
+          {
+            "id": "s6",
+            "type": "contradiction_resolution",
+            "content": "Downstream strategy e18 (M&A Target Onboarding Checklist) marked stale/disputed because upstream e2 was superseded by autodesk_amendment1_20260615.",
+            "origin_entry": "e18",
+            "priority": "high",
+            "status": "open",
+            "addressed_by": null,
+            "iteration_created": 2
+          },
+          {
+            "id": "s7",
+            "type": "contradiction_resolution",
+            "content": "Downstream analysis e17 (Subsidiary Covenant Basket Scope) marked stale/disputed because upstream e2 was superseded by autodesk_amendment1_20260615.",
+            "origin_entry": "e17",
+            "priority": "high",
+            "status": "open",
+            "addressed_by": null,
+            "iteration_created": 2
+          }
+        ],
+        "documents": [
+          {
+            "id": "doc_v1_base",
+            "name": "autodesk_base_20250508",
+            "text": "Autodesk Credit Agreement dated May 8, 2025 ($1,500,000,000 Revolving Facility).",
+            "sections": [
+              "Cover",
+              "§1.01",
+              "§2.03(a)",
+              "§2.12(b)",
+              "§5.03",
+              "§9.09"
+            ],
+            "sections_read": [
+              "Cover",
+              "§1.01",
+              "§2.03(a)",
+              "§2.12(b)",
+              "§5.03",
+              "§9.09"
+            ],
+            "read_status": "fully_read"
+          },
+          {
+            "id": "doc_v2_8e77d43e",
+            "name": "autodesk_amendment1_20260615",
+            "text": "2,000,000,000that is not a Significant Subsidiary",
+            "sections": [
+              "amended_diff"
+            ],
+            "sections_read": [
+              "amended_diff"
+            ],
+            "read_status": "fully_read"
+          }
+        ],
+        "metadata": {
+          "schema_compat": "@iqidis/blackboard-mcp@0.2.4",
+          "deal": "autodesk",
+          "last_redlinevm_mutation": {
+            "doc_id": "autodesk_amendment1_20260615",
+            "doc_sha256": "8e77d43ee2d6c04ab46424d42daf5201a34031320a5c74296ec4d895fb0c2b95",
+            "iteration": 2,
+            "superseded_ids": [
+              "e1",
+              "e2"
+            ],
+            "cascaded_stale_ids": [
+              "e16",
+              "e15",
+              "e18",
+              "e17"
+            ],
+            "appended_v2_ids": [
+              "e25",
+              "e26"
+            ]
+          }
+        },
+        "created_at": "2026-12-22T17:08:23.507358+00:00",
+        "updated_at": "2026-12-22T17:12:05.675340+00:00"
+      },
+      "metrics": {
+        "entries_total": 26,
+        "v1_active_before": 24,
+        "v1_entries_original": 24,
+        "superseded": 2,
+        "superseded_ids": [
+          "e1",
+          "e2"
+        ],
+        "cascaded_stale": 4,
+        "cascaded_stale_ids": [
+          "e16",
+          "e15",
+          "e18",
+          "e17"
+        ],
+        "appended_v2": 2,
+        "emitted_signals": 6,
+        "preserved_warm": 18,
+        "preserved_warm_ids": [
+          "e10",
+          "e11",
+          "e12",
+          "e13",
+          "e14",
+          "e19",
+          "e20",
+          "e21",
+          "e22",
+          "e23",
+          "e24",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "recompute_saved_pct": 75,
+        "elapsed_ms": 0.72
+      }
+    }
+  },
+  "systemsBenchmark": {
+    "generatedAtUtc": "2026-12-22T17:11:28.819087+00:00",
+    "llmCalls": 0,
+    "redlineIntegrity": {
+      "passed": 4,
+      "total": 4,
+      "elapsedMs": 3431.48,
+      "fixtures": [
+        {
+          "fixture": "saas_msa_redline.docx",
+          "format": "docx_ooxml",
+          "plain_text_corrupts": "$5,000,000$500,000 fused",
+          "redlinevm_base_ok": true,
+          "redlinevm_amended_ok": true,
+          "deleted_spans": 3,
+          "inserted_spans": 3
+        },
+        {
+          "fixture": "lease_fee_amendment.docx",
+          "format": "docx_ooxml",
+          "plain_text_corrupts": "21%12% fused",
+          "redlinevm_base_ok": true,
+          "redlinevm_amended_ok": true,
+          "deleted_spans": 2,
+          "inserted_spans": 2
+        },
+        {
+          "fixture": "saas_msa_v1_clean vs v2_clean",
+          "format": "silent_edit_2doc_diff",
+          "plain_text_corrupts": "0 Track Changes visible",
+          "redlinevm_base_ok": true,
+          "redlinevm_amended_ok": true,
+          "deleted_spans": 3,
+          "inserted_spans": 3
+        },
+        {
+          "fixture": "autodesk_redline.pdf (89p)",
+          "format": "pdf_vector",
+          "plain_text_corrupts": "1,500,000,0002,000,000,000 fused",
+          "redlinevm_base_ok": true,
+          "redlinevm_amended_ok": true,
+          "deleted_spans": 143,
+          "inserted_spans": 317
+        }
+      ]
+    },
+    "z3ProverSuite": {
+      "passed": 12,
+      "total": 12,
+      "elapsedMs": 192.74,
+      "cases": [
+        {
+          "name": "ITT base internal consistency",
+          "expected": "SAT",
+          "actual": "SAT",
+          "passed": true
+        },
+        {
+          "name": "ITT-19 partial $100M BNP election",
+          "expected": "UNSAT",
+          "actual": "UNSAT",
+          "passed": true
+        },
+        {
+          "name": "ITT $0 election + $220M prepay",
+          "expected": "SAT",
+          "actual": "SAT",
+          "passed": true
+        },
+        {
+          "name": "ITT $220M full BNP election",
+          "expected": "SAT",
+          "actual": "SAT",
+          "passed": true
+        },
+        {
+          "name": "ITT partial $50M BNP election",
+          "expected": "UNSAT",
+          "actual": "UNSAT",
+          "passed": true
+        },
+        {
+          "name": "ITT negative prepayment",
+          "expected": "UNSAT",
+          "actual": "UNSAT",
+          "passed": true
+        },
+        {
+          "name": "SaaS MSA Track Changes ($1M sublimit > $500K cap)",
+          "expected": "UNSAT",
+          "actual": "UNSAT",
+          "passed": true
+        },
+        {
+          "name": "SaaS MSA 2-Doc Silent-Edit Diff ($1M > $500K)",
+          "expected": "UNSAT",
+          "actual": "UNSAT",
+          "passed": true
+        },
+        {
+          "name": "Lease amended internal consistency",
+          "expected": "SAT",
+          "actual": "SAT",
+          "passed": true
+        },
+        {
+          "name": "Lease 18% billed rate vs 12% cap",
+          "expected": "UNSAT",
+          "actual": "UNSAT",
+          "passed": true
+        },
+        {
+          "name": "Lease 12% billed rate vs 12% cap",
+          "expected": "SAT",
+          "actual": "SAT",
+          "passed": true
+        },
+        {
+          "name": "Synthetic sublimit > aggregate cap",
+          "expected": "UNSAT",
+          "actual": "UNSAT",
+          "passed": true
+        }
+      ]
+    },
+    "blackboardMutation": {
+      "schemaCompat": "@iqidis/blackboard-mcp@0.2.4",
+      "schemaValid": true,
+      "entries_total": 26,
+      "v1_active_before": 24,
+      "v1_entries_original": 24,
+      "superseded": 2,
+      "superseded_ids": [
+        "e1",
+        "e2"
+      ],
+      "cascaded_stale": 4,
+      "cascaded_stale_ids": [
+        "e15",
+        "e16",
+        "e17",
+        "e18"
+      ],
+      "appended_v2": 2,
+      "emitted_signals": 6,
+      "preserved_warm": 18,
+      "preserved_warm_ids": [
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ],
+      "recompute_saved_pct": 75,
+      "elapsed_ms": 2.06
+    },
+    "docxAnnotation": {
+      "commentsInjected": 3,
+      "anchorRefs": 3,
+      "roundTripValid": true,
+      "outputBytes": 2655,
+      "elapsedMs": 7.3
     }
   }
 };

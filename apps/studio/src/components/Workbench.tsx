@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactElement } from "react";
+import { useEffect, useMemo, useState, type ReactElement } from "react";
 import {
   AUTODESK_RATING_TIERS,
   evaluateAmendmentGraph,
@@ -7,10 +7,15 @@ import { decodeBase64Slices, STUDIO_BUNDLE } from "../data/studio-bundle";
 import { BlastRadiusView } from "./BlastRadiusView";
 import { DagCanvas, type DealKey } from "./DagCanvas";
 import { OracleAblationView } from "./OracleAblationView";
+import { ReceiptVerifierModal } from "./ReceiptVerifierModal";
 import { RedlineSandboxView } from "./RedlineSandboxView";
 import { SpanInspector } from "./SpanInspector";
-import { UniversalCompilerView } from "./UniversalCompilerView";
+import { UniversalCompilerView, type EngineStatus } from "./UniversalCompilerView";
 import { Z3ProverView } from "./Z3ProverView";
+
+const ENGINE_URL = (
+  import.meta.env.VITE_ENGINE_API_URL as string | undefined
+)?.replace(/\/$/, "") || "https://redlinevm-engine.vercel.app";
 
 export type WorkbenchTab = "itt" | "autodesk" | "blast" | "sandbox" | "universal" | "z3" | "oracle";
 
@@ -49,6 +54,56 @@ export function Workbench({
   const [ratingRate, setRatingRate] = useState<string>("0.00100");
   const [injectTrap, setInjectTrap] = useState<boolean>(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string>("itt_v2_amended_2028_wall");
+  const [engineStatus, setEngineStatus] = useState<EngineStatus>("waking");
+  const [engineCaps, setEngineCaps] = useState<string>("");
+  const [verifierOpen, setVerifierOpen] = useState<boolean>(false);
+
+  // Pre-warm cloud engine immediately on mount (15s timeout + 1 auto-retry).
+  useEffect(() => {
+    let cancelled = false;
+    let activeCtrl: AbortController | null = null;
+    let timerId = 0;
+
+    async function probe(attempt: number): Promise<void> {
+      if (cancelled) return;
+      const ctrl = new AbortController();
+      activeCtrl = ctrl;
+      timerId = window.setTimeout(() => ctrl.abort(), 15_000);
+      try {
+        const res = await fetch(`${ENGINE_URL}/health`, { signal: ctrl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as {
+          status?: string;
+          capabilities?: Record<string, unknown>;
+        };
+        if (cancelled) return;
+        if (data.status === "ok") {
+          setEngineStatus("online");
+          setEngineCaps(`PyMuPDF · OOXML · Z3 · BB v${String(data.capabilities?.blackboard_mcp_schema ?? "0.2.4")}`);
+          return;
+        }
+        throw new Error("unhealthy");
+      } catch {
+        window.clearTimeout(timerId);
+        if (cancelled) return;
+        if (attempt === 0) {
+          setEngineStatus("waking");
+          window.setTimeout(() => void probe(1), 1200);
+        } else {
+          setEngineStatus("offline");
+        }
+      } finally {
+        window.clearTimeout(timerId);
+      }
+    }
+
+    void probe(0);
+    return () => {
+      cancelled = true;
+      activeCtrl?.abort();
+      window.clearTimeout(timerId);
+    };
+  }, []);
 
   const rawByteSlices = useMemo(
     () => decodeBase64Slices(STUDIO_BUNDLE.rawSliceBase64),
@@ -155,7 +210,7 @@ export function Workbench({
   const adskV2Fee = report.nodes["adsk_v2_facility_fee_365"];
   const adskLift = report.nodes["adsk_v2_nominal_annual_lift"];
 
-  function handleExportReceipt(): void {
+  function buildCurrentReceipt() {
     const dealId =
       effectiveDeal === "itt"
         ? STUDIO_BUNDLE.deals.itt.dealId
@@ -206,7 +261,7 @@ export function Workbench({
         };
       });
 
-    const receipt = {
+    return {
       schemaVersion: "1.0.0",
       dealId,
       activeVersion,
@@ -218,7 +273,10 @@ export function Workbench({
       scenarioInputs,
       clauses,
     };
+  }
 
+  function handleExportReceipt(): void {
+    const receipt = buildCurrentReceipt();
     const blob = new Blob([JSON.stringify(receipt, null, 2) + "\n"], {
       type: "application/json",
     });
@@ -284,6 +342,18 @@ export function Workbench({
         <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono-tabular">
           <button
             type="button"
+            onClick={() => setVerifierOpen(true)}
+            className="px-2.5 py-0.5 cursor-pointer transition hover:brightness-110 whitespace-nowrap"
+            style={{
+              backgroundColor: "#1c1713",
+              color: "#e7bd64",
+              border: "1px solid rgba(231,189,100,0.28)",
+            }}
+          >
+            Verify Receipt
+          </button>
+          <button
+            type="button"
             onClick={handleExportReceipt}
             className="px-2.5 py-0.5 cursor-pointer transition hover:brightness-110 whitespace-nowrap"
             style={{
@@ -321,7 +391,7 @@ export function Workbench({
               border: "1px solid rgba(231,189,100,0.14)",
             }}
           >
-            31/31 Tests
+            33 TS · 18 Py
           </span>
         </div>
       </div>
@@ -426,9 +496,13 @@ export function Workbench({
           {tab === "oracle" ? (
             <OracleAblationView />
           ) : tab === "universal" ? (
-            <UniversalCompilerView />
+            <UniversalCompilerView
+              engineStatus={engineStatus}
+              engineCaps={engineCaps}
+              engineUrl={ENGINE_URL}
+            />
           ) : tab === "z3" ? (
-            <Z3ProverView />
+            <Z3ProverView engineStatus={engineStatus} engineUrl={ENGINE_URL} />
           ) : tab === "sandbox" ? (
             <RedlineSandboxView />
           ) : tab === "blast" ? (
@@ -880,6 +954,13 @@ export function Workbench({
           )}
         </div>
       </div>
+
+      {verifierOpen && (
+        <ReceiptVerifierModal
+          currentReceipt={buildCurrentReceipt()}
+          onClose={() => setVerifierOpen(false)}
+        />
+      )}
     </div>
   );
 }

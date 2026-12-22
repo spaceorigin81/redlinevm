@@ -10,15 +10,20 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from redline_engine.blackboard import StatefulBlackboard
+from redline_engine.blackboard import StatefulBlackboard, mutate_blackboard_from_redline
 from redline_engine.contract_ir import ContractIR, IRConstraint
+from redline_engine.diff_comparator import compare_document_files
+from redline_engine.docx_ooxml import parse_docx_file
 from redline_engine.nli_shift import classify_legal_shift
 from redline_engine.pdf_vector import parse_pdf_vector_file
+from redline_engine.schema import build_unified_document
 from redline_engine.symbol_graph import build_symbol_graph
 from redline_engine.z3_prover import (
+    audit_document_z3,
     build_itt_amendment1_ir,
     find_contract_contradictions,
     iso_to_epoch_day,
+    prove_dynamic_scenario,
     prove_scenario,
 )
 
@@ -145,6 +150,33 @@ def main() -> None:
     total_nodes = len(after_snapshot)
     recompute_savings_pct = round((len(tb_report.warm_preserved_ids) / total_nodes) * 100, 1)
 
+    # 5. Real v1.0 fixture snapshots (SaaS MSA .docx, Lease .docx, 2-Doc Silent-Edit Diff, @iqidis/blackboard-mcp 24-entry mutator)
+    examples_dir = ROOT / "examples"
+    msa_doc = parse_docx_file(examples_dir / "saas_msa_redline.docx", doc_id="saas_msa_redline.docx")
+    msa_audit = audit_document_z3(msa_doc)
+    lease_doc = parse_docx_file(examples_dir / "lease_fee_amendment.docx", doc_id="lease_fee_amendment.docx")
+    lease_audit = audit_document_z3(lease_doc)
+    lease_18_unsat = prove_dynamic_scenario(lease_audit["ir"], {"billed_rate_bps": 18}).model_dump()
+    diff_doc, diff_meta = compare_document_files(
+        examples_dir / "saas_msa_v1_clean.docx",
+        examples_dir / "saas_msa_v2_clean.docx",
+    )
+    diff_audit = audit_document_z3(diff_doc)
+
+    bb_v1_raw = json.loads((examples_dir / "autodesk_v1_blackboard.json").read_text(encoding="utf-8"))
+    incoming_adsk = build_unified_document(
+        doc_id="autodesk_amendment1_20260615",
+        source_format="html",
+        raw_bytes=b"autodesk_am1_snapshot",
+        raw_tokens=[
+            {"text": "1,500,000,000", "markup": "DELETED", "evidence": "del"},
+            {"text": "2,000,000,000", "markup": "INSERTED", "evidence": "ins"},
+            {"text": "200,000,000 or less", "markup": "DELETED", "evidence": "del"},
+            {"text": "that is not a Significant Subsidiary", "markup": "INSERTED", "evidence": "ins"},
+        ],
+    )
+    bb_mutated, bb_metrics = mutate_blackboard_from_redline(bb_v1_raw, incoming_adsk)
+
     payload = {
         "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
         "autodeskPdfOracle": {
@@ -176,6 +208,39 @@ def main() -> None:
             "afterSnapshot": after_snapshot,
             "totalNodes": total_nodes,
             "recomputeSavingsPct": recompute_savings_pct,
+        },
+        "v1Presets": {
+            "saasMsa": {
+                "docId": msa_doc.doc_id,
+                "docSha256": msa_doc.doc_sha256,
+                "stats": msa_doc.stats(),
+                "sampleDeleted": [s.text.strip() for s in msa_doc.spans if s.markup == "DELETED" and s.text.strip()][:6],
+                "sampleInserted": [s.text.strip() for s in msa_doc.spans if s.markup == "INSERTED" and s.text.strip()][:6],
+                "z3Audit": msa_audit,
+            },
+            "leaseFee": {
+                "docId": lease_doc.doc_id,
+                "docSha256": lease_doc.doc_sha256,
+                "stats": lease_doc.stats(),
+                "sampleDeleted": [s.text.strip() for s in lease_doc.spans if s.markup == "DELETED" and s.text.strip()][:6],
+                "sampleInserted": [s.text.strip() for s in lease_doc.spans if s.markup == "INSERTED" and s.text.strip()][:6],
+                "z3Audit": lease_audit,
+                "rate18Unsat": lease_18_unsat,
+            },
+            "silentEditDiff": {
+                "docId": diff_doc.doc_id,
+                "docSha256": diff_doc.doc_sha256,
+                "stats": diff_doc.stats(),
+                "meta": diff_meta,
+                "sampleDeleted": [s.text.strip() for s in diff_doc.spans if s.markup == "DELETED" and s.text.strip()][:6],
+                "sampleInserted": [s.text.strip() for s in diff_doc.spans if s.markup == "INSERTED" and s.text.strip()][:6],
+                "z3Audit": diff_audit,
+            },
+        },
+        "iqidisBlackboard": {
+            "before": bb_v1_raw,
+            "after": bb_mutated,
+            "metrics": bb_metrics,
         },
     }
 
