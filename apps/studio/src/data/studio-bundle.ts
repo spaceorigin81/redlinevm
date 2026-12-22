@@ -109,7 +109,7 @@ export interface StudioBundle {
 }
 
 export const STUDIO_BUNDLE: StudioBundle = {
-  "generatedAtUtc": "2026-12-21T17:06:52.582Z",
+  "generatedAtUtc": "2026-12-22T05:18:13.179Z",
   "docs": {
     "itt_base": {
       "docId": "itt_base",
@@ -1198,11 +1198,11 @@ export const STUDIO_BUNDLE: StudioBundle = {
     ]
   },
   "ablationSummary": {
-    "runFilesFound": 16,
+    "runFilesFound": 18,
     "activeCriteriaCount": 40,
     "pendingBlindPeerCount": 20,
     "caseStudyDisclaimer": "2-deal case study across ITT Inc. and Autodesk, Inc. — NOT a general legal benchmark.",
-    "message": "Scored 16 run file(s) across 4 cell(s).",
+    "message": "Scored 18 run file(s) across 6 cell(s).",
     "cells": [
       {
         "cell": "plainText__gateOff",
@@ -1287,6 +1287,48 @@ export const STUDIO_BUNDLE: StudioBundle = {
         "labAaZeroHallucinationPassRatePct": 100,
         "totalInputTokens": 36270,
         "totalOutputTokens": 12277
+      },
+      {
+        "cell": "irys_web",
+        "modelVersions": [
+          "irys-web-trial (2026-12-21)"
+        ],
+        "runFiles": 1,
+        "trials": 1,
+        "dealRuns": 1,
+        "gradedResponses": 40,
+        "correct": 39,
+        "abstained": 0,
+        "wrong": 1,
+        "gateRejected": 0,
+        "repairs": 0,
+        "materialHallucinations": 0,
+        "accuracyPct": 97.5,
+        "answeredAccuracyPct": 97.5,
+        "labAaZeroHallucinationPassRatePct": 100,
+        "totalInputTokens": 0,
+        "totalOutputTokens": 0
+      },
+      {
+        "cell": "frontier_chat",
+        "modelVersions": [
+          "claude-web (exact build not displayed)"
+        ],
+        "runFiles": 1,
+        "trials": 1,
+        "dealRuns": 1,
+        "gradedResponses": 40,
+        "correct": 39,
+        "abstained": 1,
+        "wrong": 0,
+        "gateRejected": 0,
+        "repairs": 0,
+        "materialHallucinations": 0,
+        "accuracyPct": 97.5,
+        "answeredAccuracyPct": 100,
+        "labAaZeroHallucinationPassRatePct": 100,
+        "totalInputTokens": 0,
+        "totalOutputTokens": 0
       }
     ]
   },

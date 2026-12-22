@@ -84,18 +84,15 @@ export function OracleAblationView(): ReactElement {
                     {c.labAaZeroHallucinationPassRatePct.toFixed(2)}%
                   </td>
                   <td className="p-2 text-right" style={{ color: "rgba(245,244,247,0.62)" }}>
-                    {c.totalInputTokens.toLocaleString("en-US")}
+                    {c.totalInputTokens > 0 ? c.totalInputTokens.toLocaleString("en-US") : "N/A"}
                   </td>
                 </tr>
               ))}
-              <tr style={{ borderTop: "1px solid rgba(231,189,100,0.1)", color: "rgba(245,244,247,0.38)" }}>
-                <td className="p-2 whitespace-nowrap">irys_web / frontier_chat</td>
-                <td className="p-2" colSpan={10}>
-                  Pending manual UI import via <code className="font-mono-tabular">eval/run-ablation.ts --import &lt;file.json&gt;</code>
-                </td>
-              </tr>
             </tbody>
           </table>
+        </div>
+        <div className="text-[10px] leading-relaxed" style={{ color: "rgba(245,244,247,0.48)" }}>
+          External UI runs (<code className="font-mono-tabular">irys_web</code>, <code className="font-mono-tabular">frontier_chat</code>) used PDFs printed with Background graphics ON (<code className="font-mono-tabular">itt_am1.pdf</code> stripped remote <code className="font-mono-tabular">&lt;img&gt;</code> &amp; converted white OCR to black, driving <code className="font-mono-tabular">ITT-20</code>: Irys <span style={{ color: "#fca5a5" }}>FALSE</span> vs. Claude <span style={{ color: "#fde68a" }}>ABSTAIN</span>). UIs do not expose token counts.
         </div>
       </section>
 
@@ -274,7 +271,7 @@ export function OracleAblationView(): ReactElement {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1.5 text-[10.5px] leading-relaxed" style={{ color: "rgba(245,244,247,0.68)" }}>
           <div><strong style={{ color: "#ef4444" }}>ADSK-05 Hallucination:</strong> Plain-text Gate-OFF claimed deleted $200M threshold was active (2/2 trials).</div>
           <div><strong style={{ color: "#e7bd64" }}>2× Token Cost:</strong> Gate-ON repair doubled input tokens (18,430 → 36,270) and dropped raw recall 92.5% → 80.0%.</div>
-          <div><strong style={{ color: "#fde68a" }}>DecimalVM False Reject:</strong> Valid unrounded fee math &amp; <code>DateDiff</code> rejected due to missing DSL hint in prompt.</div>
+          <div><strong style={{ color: "#fde68a" }}>ITT-19 Legal Nuance (Irys &amp; Claude Win):</strong> Both flagged §2.01(d) all-or-nothing lender rule missed by our continuous slider.</div>
           <div><strong style={{ color: "#fca5a5" }}>ITT-01 Semantic Gap:</strong> Wrong answer backed by a <em>real verbatim</em> sub-definition quote ($2.375B vs $2.875B).</div>
         </div>
       </section>

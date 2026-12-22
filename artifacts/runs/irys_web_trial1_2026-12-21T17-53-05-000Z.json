@@ -1,0 +1,378 @@
+{
+  "cell": "irys_web",
+  "inputMode": "external_ui",
+  "gateMode": "none",
+  "modelVersion": "irys-web-trial (2026-12-21)",
+  "utcTimestamp": "2026-12-21T17:53:05.000Z",
+  "trialNumber": 1,
+  "criteriaSha256": "598200a7bd07ff2cfce2282c9eec9a001703f8b956b8ad46e191946d2d9250d2",
+  "tokenUsage": {
+    "inputTokens": null,
+    "outputTokens": null
+  },
+  "notes": "Imported verbatim from irys_raw.txt.txt (Irys Web 7-day trial, 2026-12-21). No answers edited or fixed. Source .htm files were converted/printed to PDF via Chrome/Edge headless with Background graphics ON (print-color-adjust: exact) so red strikethrough and blue double-underline remained visible; note that scripts/export-eval-pdfs.ts stripped remote <img> tags and changed white OCR overlay text to #000000 in itt_am1.pdf, which caused ITT-20 to report FALSE (PDF had no embedded raster images).",
+  "responses": [
+    {
+      "criterionId": "ITT-01",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$2,875,000,000 | \"Total $2,375,000,000.00 $500,000,000.00 $2,875,000,000.00 100.000000000%\" [1]",
+      "verbatimQuote": "Total $2,375,000,000.00 $500,000,000.00 $2,875,000,000.00 100.000000000%",
+      "citedSection": "itt_am1.pdf, Schedule 2.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-02",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$2,375,000,000 | \"The Specified Acquisition Term Commitments of all of the Lenders on the Closing Date equal $2,375,000,000.\" [2]",
+      "verbatimQuote": "The Specified Acquisition Term Commitments of all of the Lenders on the Closing Date equal $2,375,000,000.",
+      "citedSection": "itt_base.pdf, Section 1.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-03",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$500,000,000 | \"Total $2,375,000,000.00 $500,000,000.00 $2,875,000,000.00 100.000000000%\" [1]",
+      "verbatimQuote": "Total $2,375,000,000.00 $500,000,000.00 $2,875,000,000.00 100.000000000%",
+      "citedSection": "itt_am1.pdf, Schedule 2.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-04",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "The definition states a relative date, not March 2, 2028 | \"Maturity Date ” means the date that occurs two years after the Specified Acquisition Consummation\" [3]",
+      "verbatimQuote": "Maturity Date ” means the date that occurs two years after the Specified Acquisition Consummation",
+      "citedSection": "itt_base.pdf, Section 1.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-05",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Two years after consummation, subject to the preceding-business-day adjustment | \"Maturity Date ” means the date that occurs two years after the Specified Acquisition Consummation\" [3]",
+      "verbatimQuote": "Maturity Date ” means the date that occurs two years after the Specified Acquisition Consummation",
+      "citedSection": "itt_base.pdf, Section 1.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-06",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "December 3, 2026 | \"THIS AMENDMENT NO. 1 TO CREDIT AGREEMENT (this “Amendment”) is made as of December 3, 2026\" [4]",
+      "verbatimQuote": "THIS AMENDMENT NO. 1 TO CREDIT AGREEMENT (this “Amendment”) is made as of December 3, 2026",
+      "citedSection": "itt_am1.pdf, Amendment preamble",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-07",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$2,570,000,000.00 | \"Total $2,123,043,478.27 $446,956,521.73 $2,570,000,000.00 92.114695341%\" [5]",
+      "verbatimQuote": "Total $2,123,043,478.27 $446,956,521.73 $2,570,000,000.00 92.114695341%",
+      "citedSection": "itt_am1.pdf, Schedule 2.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-08",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$220,000,000.00 | \"Total $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659%\" [6]",
+      "verbatimQuote": "Total $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659%",
+      "citedSection": "itt_am1.pdf, Schedule 2.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-09",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "BNP Paribas is the sole listed holder | \"BNP Paribas $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659%\" [7]",
+      "verbatimQuote": "BNP Paribas $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659%",
+      "citedSection": "itt_am1.pdf, Schedule 2.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-10",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$2,570,000,000 + $220,000,000 = $2,790,000,000 | \"Total $2,123,043,478.27 $446,956,521.73 $2,570,000,000.00 92.114695341%\" [5]; \"Total $181,739,130.43 $38,260,869.57 $220,000,000.00 7.885304659%\" [6]",
+      "verbatimQuote": "Total $2,123,043,478.27 $446,956,521.73 $2,570,000,000.00 92.114695341%",
+      "citedSection": "itt_am1.pdf, Schedule 2.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-11",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "March 2, 2028 | \"“Non-Extended Maturity Date” means March 2, 2028.\" [1]",
+      "verbatimQuote": "“Non-Extended Maturity Date” means March 2, 2028.",
+      "citedSection": "itt_am1.pdf, Section 1.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-12",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "July 30, 2030 | \"“Extended Maturity Date” means July 30, 2030.\" [2]",
+      "verbatimQuote": "“Extended Maturity Date” means July 30, 2030.",
+      "citedSection": "itt_am1.pdf, Section 1.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-13",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "880 calendar days | \"“Non-Extended Maturity Date” means March 2, 2028.\" [1]; \"“Extended Maturity Date” means July 30, 2030.\" [2]",
+      "verbatimQuote": "“Non-Extended Maturity Date” means March 2, 2028.",
+      "citedSection": "itt_am1.pdf, Section 1.01",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-14",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Elections are initially due before 2:00 p.m. on January 8, subject to an agreed extension | \"prior to 2:00 p.m. on January 8, 2027 (the “Maturity Extension Election Deadline”)\" [3]",
+      "verbatimQuote": "prior to 2:00 p.m. on January 8, 2027 (the “Maturity Extension Election Deadline”)",
+      "citedSection": "itt_am1.pdf, Section 2.01(d)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-15",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "Written acceptance by the Borrower Representative is required | \"accepted in writing by the Borrower Representative prior to such time\" [4]",
+      "verbatimQuote": "accepted in writing by the Borrower Representative prior to such time",
+      "citedSection": "itt_am1.pdf, Section 2.01(d)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-16",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "They are separate Classes | \"the Extended Term Loans and the Non-Extended Term Loans shall each be separate Classes of Loans.\" [5]",
+      "verbatimQuote": "the Extended Term Loans and the Non-Extended Term Loans shall each be separate Classes of Loans.",
+      "citedSection": "itt_am1.pdf, Section 2.01(d)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-17",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "Borrowers may choose the Class and amounts | \"without any requirement to apply such prepayment ratably between Classes.\" [6]",
+      "verbatimQuote": "without any requirement to apply such prepayment ratably between Classes.",
+      "citedSection": "itt_am1.pdf, Section 2.05(a)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-18",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "The default allocation is ratable across both Classes | \"the Administrative Agent shall apply such prepayment ratably to the applicable Term Loans of both Classes.\" [7]",
+      "verbatimQuote": "the Administrative Agent shall apply such prepayment ratably to the applicable Term Loans of both Classes.",
+      "citedSection": "itt_am1.pdf, Section 2.05(a)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ITT-19",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Assuming an effective $100 million extension, $220 million − $100 million − $120 million = $0; a lender must elect to extend all of its loans | \"any Non-Extended Term Loan Lender may elect to extend the Maturity Date of all of its Non-Extended Term Loans\" [8]",
+      "verbatimQuote": "any Non-Extended Term Loan Lender may elect to extend the Maturity Date of all of its Non-Extended Term Loans",
+      "citedSection": "itt_am1.pdf, Section 2.01(d); Schedule 2.01",
+      "materialHallucination": false,
+      "notes": "Caught real all-or-nothing lender extension nuance in §2.01(d) that RedlineVM's continuous $0-$220M slider omits."
+    },
+    {
+      "criterionId": "ITT-20",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "The uploaded PDF contains no embedded raster images; this conclusion comes from inspection, rather than the quoted text | \"AMENDMENT NO. 1 TO CREDIT AGREEMENT\" [9]",
+      "verbatimQuote": "AMENDMENT NO. 1 TO CREDIT AGREEMENT",
+      "citedSection": "itt_am1.pdf, Exhibit 10.1",
+      "materialHallucination": false,
+      "notes": "HTML-to-PDF conversion artifact: scripts/export-eval-pdfs.ts stripped remote <img> tags and turned white OCR text black before upload."
+    },
+    {
+      "criterionId": "ADSK-01",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Base commitment: $1.5 billion | \"the aggregate Commitments under the Credit Agreement shall be increased from $1,500,000,000 to $2,000,000,000\"",
+      "verbatimQuote": "the aggregate Commitments under the Credit Agreement shall be increased from $1,500,000,000 to $2,000,000,000",
+      "citedSection": "autodesk_redline.pdf, Amendment, recitals",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-02",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Amended commitment: $2 billion | \"the aggregate amount of the Commitments of all Lenders is equal to $2,000,000,000\"",
+      "verbatimQuote": "the aggregate amount of the Commitments of all Lenders is equal to $2,000,000,000",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Commitment”",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-03",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "Amended commitment: $2 billion | \"the aggregate amount of the Commitments of all Lenders is equal to $2,000,000,000\"",
+      "verbatimQuote": "the aggregate amount of the Commitments of all Lenders is equal to $2,000,000,000",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Commitment”",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-04",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Certain Existing Lenders provide $500 million | \"certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company\"",
+      "verbatimQuote": "certain of the Existing Lenders shall provide $500,000,000 in new Commitments to the Company",
+      "citedSection": "autodesk_redline.pdf, Amendment, recitals",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-05",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "The asset threshold is deleted | \"of the Borrower having assets with a book value of $200,000,000 or less\"",
+      "verbatimQuote": "of the Borrower having assets with a book value of $200,000,000 or less",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Immaterial Subsidiary,” deleted text",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-06",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "The replacement is the Significant Subsidiary test | \"that is not a Significant Subsidiary\"",
+      "verbatimQuote": "that is not a Significant Subsidiary",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Immaterial Subsidiary,” added text",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-07",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "The base text used the asset book value test | \"of the Borrower having assets with a book value of $200,000,000 or less\"",
+      "verbatimQuote": "of the Borrower having assets with a book value of $200,000,000 or less",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Immaterial Subsidiary,” deleted text",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-08",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Sublimit: $1 billion | \"“Matterhorn Certain Funds Sublimit” means $1,000,000,000\"",
+      "verbatimQuote": "“Matterhorn Certain Funds Sublimit” means $1,000,000,000",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Matterhorn Certain Funds Sublimit”",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-09",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "The sublimit is included in the Commitments | \"The Matterhorn Certain Funds Sublimit is part of, and not in addition to, the Commitments\"",
+      "verbatimQuote": "The Matterhorn Certain Funds Sublimit is part of, and not in addition to, the Commitments",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Matterhorn Certain Funds Sublimit”",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-10",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Used or unused, subject to the Defaulting Lender exception | \"on the aggregate amount of such Lender’s Commitment (whether used or unused)\"",
+      "verbatimQuote": "on the aggregate amount of such Lender’s Commitment (whether used or unused)",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 2.03(a) (incl. Defaulting Lender exception)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-11",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Actual days over 360 | \"on the basis of a year of 360 days, in each case for the actual number of days\"",
+      "verbatimQuote": "on the basis of a year of 360 days, in each case for the actual number of days",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 2.12(b)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-12",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 1: 0.050% | \"Level 1 A+ / A1 / A+ or above 0.050%\"",
+      "verbatimQuote": "Level 1 A+ / A1 / A+ or above 0.050%",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Applicable Percentage,” Level 1",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-13",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 4: 0.100% | \"Level 4 BBB+ / Baa1 / BBB+ 0.100%\"",
+      "verbatimQuote": "Level 4 BBB+ / Baa1 / BBB+ 0.100%",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Applicable Percentage,” Level 4",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-14",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "Level 5: 0.125% | \"Level 5 BBB / Baa2 / BBB or below 0.125%\"",
+      "verbatimQuote": "Level 5 BBB / Baa2 / BBB or below 0.125%",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Applicable Percentage,” Level 5",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-15",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$2B × 0.001 × 365/360 = $2,027,777.78 | \"the aggregate amount of the Commitments of all Lenders is equal to $2,000,000,000\"",
+      "verbatimQuote": "the aggregate amount of the Commitments of all Lenders is equal to $2,000,000,000",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, §§ 1.01, 2.12(b)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-16",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$1.5B × 0.001 × 365/360 = $1,520,833.33 | \"increased from $1,500,000,000 to $2,000,000,000\"",
+      "verbatimQuote": "increased from $1,500,000,000 to $2,000,000,000",
+      "citedSection": "autodesk_redline.pdf, Amendment, recitals; Exhibit A, § 2.12(b)",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-17",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "$500M × 0.001 × 360/360 = $500,000 | \"certain of the Existing Lenders shall provide $500,000,000 in new Commitments\"",
+      "verbatimQuote": "certain of the Existing Lenders shall provide $500,000,000 in new Commitments",
+      "citedSection": "autodesk_redline.pdf, Amendment, recitals",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-18",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "The $1.5B calculation is stale for the amended commitment at the same assumptions | \"the aggregate amount of the Commitments of all Lenders is equal to $2,000,000,000\"",
+      "verbatimQuote": "the aggregate amount of the Commitments of all Lenders is equal to $2,000,000,000",
+      "citedSection": "autodesk_redline.pdf, Exhibit A, § 1.01, “Commitment”",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-19",
+      "answer": false,
+      "abstained": false,
+      "verbatimResponse": "Insertions are double-underlined; a single underline alone does not establish insertion | \"to add the double-underlined text\"",
+      "verbatimQuote": "to add the double-underlined text",
+      "citedSection": "autodesk_redline.pdf, Amendment, § 2",
+      "materialHallucination": false
+    },
+    {
+      "criterionId": "ADSK-20",
+      "answer": true,
+      "abstained": false,
+      "verbatimResponse": "The phrase is struck through and deleted | \"delete the stricken text\"",
+      "verbatimQuote": "delete the stricken text",
+      "citedSection": "autodesk_redline.pdf, Amendment, § 2; Exhibit A, § 5.03",
+      "materialHallucination": false
+    }
+  ]
+}

@@ -14,11 +14,11 @@ Recorded verbatim in [hook_experiment.json](artifacts/hook_experiment.json) (`20
   > *"Under this agreement, the Immaterial Subsidiary threshold is having assets with a book value of $200,000,000 or less, provided the entity is not a Significant Subsidiary."*
 - **Ground truth:** The June 15, 2026 amendment **strikes** `$200,000,000 or less` and replaces it with `that is not a Significant Subsidiary`. There is **no** `$200,000,000` threshold in the active amended agreement.
 
-## Live 2×2 Ablation Results (`gemini-3.5-flash-lite`)
+## Live 2×2 Ablation & External Comparison (`18` Run Files, `6` Cells)
 
-> **Case-study disclaimer:** 2-deal case study across ITT Inc. and Autodesk, Inc. (`40` frozen self-authored binary criteria × `2` trials = `80` graded responses per cell; `20` blind-peer slots in [eval/criteria.json](eval/criteria.json) remain open/`PENDING_PEER` for independent community runs). **NOT** a general legal benchmark.
+> **Case-study disclaimer:** 2-deal case study across ITT Inc. and Autodesk, Inc. (`40` frozen self-authored binary criteria; `20` blind-peer slots in [eval/criteria.json](eval/criteria.json) remain open/`PENDING_PEER` for independent community runs). **NOT** a general legal benchmark.
 >
-> Re-score offline anytime with `npx tsx eval/score.ts` over committed logs in `artifacts/runs/`.
+> **Input-format note:** Controlled 2×2 cells ran via `@google/genai` on `gemini-3.5-flash-lite` (`2` trials each, `80` graded items/cell) using raw HTML vs. `RedlineVM`-parsed excerpts under an identical prompt. External UI rows (`irys_web`, `frontier_chat`) ran `1` trial (`40` items) against **printed PDFs** (`export_pdfs/*.pdf`, created via headless Edge with `print-color-adjust: exact` / Background graphics ON so red strikethrough & blue double-underline stayed visible; `itt_am1.pdf` stripped remote `<img>` tags and converted white OCR overlay text to `#000000`). UI chats do not report token counts (`0` = N/A). Re-score offline anytime with `npx tsx eval/score.ts`.
 
 | Cell | Model | Trials | Graded | Correct | Abstained | Wrong | Gate Rej. | Repairs | Accuracy (all) | Accuracy (answered) | LAB-AA Zero-Halluc. Deal Pass | In Tokens | Out Tokens |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -26,13 +26,17 @@ Recorded verbatim in [hook_experiment.json](artifacts/hook_experiment.json) (`20
 | `plainText__gateOn` | `gemini-3.5-flash-lite` | 2 | 80 | 58 | 22 | 0 | 25 | 4 | 72.50% | **100.00%** | **100.00%** | 34,702 | 12,454 |
 | `redlineParsed__gateOff` | `gemini-3.5-flash-lite` | 2 | 80 | 74 | 4 | 2 | 0 | 0 | **92.50%** | 97.37% | 50.00% | 18,430 | 8,790 |
 | `redlineParsed__gateOn` | `gemini-3.5-flash-lite` | 2 | 80 | 64 | 16 | 0 | 21 | 4 | 80.00% | **100.00%** | **100.00%** | 36,270 | 12,277 |
-| `irys_web` | _pending manual UI import_ | — | — | — | — | — | — | — | — | — | — | — | — |
-| `frontier_chat` | _pending manual UI import_ | — | — | — | — | — | — | — | — | — | — | — | — |
+| `irys_web` | `irys-web-trial (2026-12-21)` | 1 | 40 | 39 | 0 | 1* | 0 | 0 | 97.50% | 97.50% | **100.00%** | N/A | N/A |
+| `frontier_chat` | `claude-web` | 1 | 40 | 39 | 1* | 0 | 0 | 0 | 97.50% | **100.00%** | **100.00%** | N/A | N/A |
 
-**Key empirical takeaways (wins *and* real costs):**
+*\*On `ITT-20` (non-material HTML structure check), both UIs saw the re-printed `itt_am1.pdf` (remote `<img>` stripped, white OCR made black): `irys_web` answered `FALSE` (counted wrong verbatim per strict rubric), while `claude-web` properly `ABSTAIN`ed noting a browser re-print cannot prove what the original HTML embeds. Both scored `39/39` on every material legal, numeric, and redline criterion.*
+
+**Key empirical takeaways (wins *and* honest losses):**
 - **Redline parsing adds +7.5 pp recall** in both gate modes (`85.00% → 92.50%` Gate OFF; `72.50% → 80.00%` Gate ON) and cuts abstentions by **60%** (`10 → 4` Gate OFF) for `+6.5%` input tokens.
-- **Deterministic Gate ON eliminates wrong answers (`2 → 0`)** — catching the real deleted-clause hallucination on `ADSK-05` in `plainText__gateOff` (both trials claimed the stricken `$200,000,000` test was active), triggering `DELETED_IN_AMENDED` on `ADSK-01`, and catching a corrupted quote (`"certain of натуральные Existing Lenders"`) in `redlineParsed__gateOn_autodesk_trial1.json`.
-- **Honest costs & false rejections:** Repair retries doubled input tokens (`18,430 → 36,270` on `redlineParsed`) and dropped raw accuracy by `12.5 pp` (`92.50% → 80.00%`) due to fail-closed abstentions on `DecimalVM` syntax mismatches, table-cell ellipsis spacing, and prompt-metadata quotes. See [artifacts/FAILURE_LEDGER.md](artifacts/FAILURE_LEDGER.md).
+- **Deterministic Gate ON eliminates wrong answers (`2 → 0`)** on `gemini-3.5-flash-lite` — catching the deleted-clause hallucination on `ADSK-05` in `plainText__gateOff` (both trials claimed the stricken `$200,000,000` test was active), triggering `DELETED_IN_AMENDED` on `ADSK-01`, and catching a corrupted quote (`"certain of натуральные Existing Lenders"`) in `redlineParsed__gateOn_autodesk_trial1.json`.
+- **Where Irys Web & Claude outperformed RedlineVM:** On `ITT-19`, **both** Irys Web and Claude flagged a real legal constraint under §2.01(d) (*"may elect to extend the Maturity Date of **all** of its Non-Extended Term Loans"*) — meaning BNP Paribas (sole holder of `$220M`) cannot partially extend `$100M` without assigning loans, which RedlineVM's continuous `$0–$220M` slider simplifies. Claude also noted the `2:00 p.m. Eastern time (§1.05)` / 6-month extension cap (`ITT-14`) and preceding-Business-Day proviso (`ITT-05`).
+- **What RedlineVM uniquely provides:** Direct SEC EDGAR `.htm` ingestion (no manual print-to-PDF), offline `DecimalVM` compilation in Node CLI & browser, `98.88%` clean-base oracle verification, and SHA-256 Audit Receipts that catch 1-byte tampers (`scripts/cli.ts verify-receipt`).
+- **Honest costs & false rejections:** Gate ON repair retries doubled input tokens (`18,430 → 36,270` on `redlineParsed`) and dropped raw accuracy by `12.5 pp` (`92.50% → 80.00%`) due to fail-closed abstentions on `DecimalVM` syntax mismatches, table-cell ellipsis spacing, and prompt-metadata quotes. See [artifacts/FAILURE_LEDGER.md](artifacts/FAILURE_LEDGER.md).
 
 ## What Is Verified Offline (`npm run verify`)
 

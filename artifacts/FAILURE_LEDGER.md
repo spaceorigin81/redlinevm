@@ -2,7 +2,7 @@
 
 This ledger tracks real empirical defects, EDGAR filing anomalies, live LLM extraction errors, and **cases where RedlineVM itself loses or false-rejects**—never hidden.
 
-> **Status:** Live `gemini-3.8-flash` hook experiment ([hook_experiment.json](hook_experiment.json)) and 16-call `gemini-3.5-flash-lite` 2×2 ablation (`artifacts/runs/`) complete (`40` locked self-authored criteria × `2` trials; `20` blind-peer slots open/`PENDING_PEER`). Manual `Irys Web` and `Frontier Chat` external runs are not yet imported.
+> **Status:** Live `gemini-3.8-flash` hook experiment ([hook_experiment.json](hook_experiment.json)), 16-call `gemini-3.5-flash-lite` 2×2 ablation, and 2 external UI runs (`irys_web`, `frontier_chat` / Claude Web) complete (`18` run files in `artifacts/runs/`; `40` locked self-authored criteria; `20` blind-peer slots open/`PENDING_PEER`).
 
 ---
 
@@ -78,5 +78,8 @@ This ledger tracks real empirical defects, EDGAR filing anomalies, live LLM extr
   - `redlineParsed__gateOn`: `36,270` in / `12,277` out (**`+96.8%` input tokens**, **`+39.7%` output tokens**)
 - **Takeaway:** Deterministic gating achieved `100.00%` answered accuracy and `100.00%` LAB-AA zero-hallucination deal pass, **but at ~2× token cost** and lower recall until the prompt specifies exact DSL syntax and tabular citation rules.
 
-### 12. External Comparison Slots Pending (`irys_web`, `frontier_chat`)
-- Commercial legal-AI tools and frontier chat UIs may outperform RedlineVM's rule-based pipeline on broad legal synthesis, cross-clause reasoning, and unparsed PDFs. Once manual `Irys Web` and `Frontier Chat` results are imported into `artifacts/runs/`, their exact comparison rows and wins will be recorded here without spin.
+### 12. Real Cases Where Irys Web & Claude Outperformed RedlineVM (`ITT-19`, Legal Nuance)
+- **Files:** `artifacts/runs/irys_web_trial1_2026-12-21T17-53-05-000Z.json`, `artifacts/runs/frontier_chat_trial1_2026-12-21T18-06-08-000Z.json`
+- **All-or-nothing lender election constraint (`ITT-19`):** Both **Irys Web** and **Claude Web** caught §2.01(d)'s phrasing: *"any Non-Extended Term Loan Lender may elect to extend the Maturity Date of **all** of its Non-Extended Term Loans."* Because Schedule 2.01 lists BNP Paribas as the sole holder of `$220,000,000`, BNP cannot partially extend `$100M` unless it first assigns part of its holding. RedlineVM's continuous `$0–$220M` slider simplifies this to an aggregate dollar election.
+- **Additional legal nuance surfaced by Claude Web:** Preceding-Business-Day proviso (`ITT-05`), `2:00 p.m. Eastern time (§1.05)` and 6-month extension cap (`ITT-14`), exact `+$506,944.44` 365/360 fee delta (`ADSK-18`), and automatic `$0` step-down of the Matterhorn Certain Funds Sublimit (`ADSK-08`).
+- **Why `ITT-20` differs between Irys Web and Claude Web:** Both received `export_pdfs/itt_am1.pdf` (remote `<img>` stripped and white OCR turned `#000000` by `scripts/export-eval-pdfs.ts`). Per strict verbatim grading, `irys_web` answered `FALSE` (`39/40 = 97.50%`, `1` wrong — non-material conversion artifact), whereas Claude properly **`ABSTAIN`ed** (`39/40 = 97.50%`, `100.00%` answered accuracy, `0` wrong), explicitly noting that *"a browser re-print of an HTML file cannot show what the original exhibit embeds."*
